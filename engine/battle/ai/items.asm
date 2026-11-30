@@ -709,6 +709,13 @@ AI_Switch:
 	ld a, [wLinkMode]
 	and a
 	ret nz
+	; Link battles check entry effects after AI_Switch returns.
+	ldh a, [hBattleTurn]
+	push af
+	call SetEnemyTurn
+	farcall _DittoEntryTransform
+	pop af
+	ldh [hBattleTurn], a
 	scf
 	ret
 

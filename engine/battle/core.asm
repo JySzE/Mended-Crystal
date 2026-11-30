@@ -118,6 +118,7 @@ DoBattle:
 	call SpikesDamage
 
 .not_linked_2
+	call DittoEntryTransform_BothSides
 	jp BattleTurn
 
 .tutorial_debug
@@ -515,7 +516,7 @@ DetermineMoveOrder:
 .switch
 	callfar AI_Switch
 	call SetEnemyTurn
-	call SpikesDamage
+	call EntryEffects
 	jp .enemy_first
 
 .use_move
@@ -2146,6 +2147,9 @@ DoubleSwitch:
 	call PlayerPartyMonEntrance
 
 .done
+	; The first mon to enter saw a fainted opponent, so check again
+	; now that both new mons are out.
+	call DittoEntryTransform_BothSides
 	xor a ; BATTLEPLAYERACTION_USEMOVE
 	ld [wBattlePlayerAction], a
 	ret
@@ -2323,7 +2327,7 @@ EnemyPartyMonEntrance:
 .done_switch
 	call ResetBattleParticipants
 	call SetEnemyTurn
-	call SpikesDamage
+	call EntryEffects
 	xor a
 	ld [wEnemyMoveStruct + MOVE_ANIM], a
 	ld [wBattlePlayerAction], a
@@ -2769,7 +2773,7 @@ ForcePlayerMonChoice:
 	call EmptyBattleTextbox
 	call LoadTilemapToTempTilemap
 	call SetPlayerTurn
-	call SpikesDamage
+	call EntryEffects
 	ld a, $1
 	and a
 	ld c, a
@@ -2790,7 +2794,7 @@ PlayerPartyMonEntrance:
 	call EmptyBattleTextbox
 	call LoadTilemapToTempTilemap
 	call SetPlayerTurn
-	jp SpikesDamage
+	jp EntryEffects
 
 CheckMobileBattleError:
 	ld a, [wLinkMode]
@@ -4161,6 +4165,19 @@ SpikesDamage:
 .hl
 	jp hl
 
+EntryEffects:
+; Effects for the mon on the hBattleTurn side entering battle.
+	call SpikesDamage
+	; fallthrough
+
+DittoEntryTransform:
+	farcall _DittoEntryTransform
+	ret
+
+DittoEntryTransform_BothSides:
+	farcall _DittoEntryTransform_BothSides
+	ret
+
 PursuitSwitch:
 	ld a, BATTLE_VARS_MOVE
 	call GetBattleVar
@@ -5221,6 +5238,7 @@ PlayerSwitch:
 
 .switch
 	call BattleMonEntrance
+	call DittoEntryTransform
 	and a
 	ret
 
@@ -5243,12 +5261,15 @@ PlayerSwitch:
 	jr z, .player_1
 	call BattleMonEntrance
 	call EnemyMonEntrance
+	; Both sides switched, so Ditto waits until both new mons are out.
+	call DittoEntryTransform_BothSides
 	and a
 	ret
 
 .player_1
 	call EnemyMonEntrance
 	call BattleMonEntrance
+	call DittoEntryTransform_BothSides
 	and a
 	ret
 

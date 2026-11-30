@@ -6,6 +6,8 @@ BattleCommand_Transform:
 	jp nz, BattleEffect_ButItFailed
 	call CheckHiddenOpponent
 	jp nz, BattleEffect_ButItFailed
+	call CheckBothMonsAreDitto
+	jp z, BattleEffect_ButItFailed
 	xor a
 	ld [wNumHits], a
 	ld [wFXAnimID + 1], a
@@ -72,7 +74,7 @@ BattleCommand_Transform:
 	pop hl
 	ld bc, wBattleMonStructEnd - wBattleMonStats
 	call CopyBytes
-; init the power points
+; init the power points to each move's base PP
 	ld bc, wBattleMonMoves - wBattleMonStructEnd
 	add hl, bc
 	push de
@@ -87,10 +89,11 @@ BattleCommand_Transform:
 	inc de
 	and a
 	jr z, .done_move
-	cp SKETCH
-	ld a, 1
-	jr z, .done_move
-	ld a, 5
+	push hl
+	dec a
+	ld hl, Moves + MOVE_PP
+	call GetMoveAttr
+	pop hl
 .done_move
 	ld [hli], a
 	dec b
@@ -134,6 +137,93 @@ BattleCommand_Transform:
 	call nz, LoadAnim
 	ld hl, TransformedText
 	jp StdBattleTextbox
+
+_DittoEntryTransform:
+; Ditto transforms into its opponent as soon as it enters battle.
+; The mon on the hBattleTurn side is the one that just entered.
+	ld hl, wBattleMonSpecies
+	ld de, wBattleMonHP
+	ld bc, wEnemyMonHP
+	ldh a, [hBattleTurn]
+	and a
+	jr z, .got_mons
+	ld hl, wEnemyMonSpecies
+	ld de, wEnemyMonHP
+	ld bc, wBattleMonHP
+.got_mons
+	ld a, [hl]
+	cp DITTO
+	ret nz
+
+; Neither mon can have fainted (e.g. from Spikes, or during a double switch).
+	ld a, [de]
+	ld h, a
+	inc de
+	ld a, [de]
+	or h
+	ret z
+	ld a, [bc]
+	ld h, a
+	inc bc
+	ld a, [bc]
+	or h
+	ret z
+
+; Fail silently in the cases where Transform would fail.
+	ld a, BATTLE_VARS_SUBSTATUS5
+	call GetBattleVar
+	bit SUBSTATUS_TRANSFORMED, a
+	ret nz
+	ld a, BATTLE_VARS_SUBSTATUS5_OPP
+	call GetBattleVar
+	bit SUBSTATUS_TRANSFORMED, a
+	ret nz
+	ld a, BATTLE_VARS_SUBSTATUS3_OPP
+	call GetBattleVar
+	and 1 << SUBSTATUS_FLYING | 1 << SUBSTATUS_UNDERGROUND
+	ret nz
+	call CheckBothMonsAreDitto
+	ret z
+
+; Reuse the Transform move effect, playing the Transform animation
+; regardless of whichever move is currently loaded.
+	ld a, BATTLE_VARS_MOVE_ANIM
+	call GetBattleVarAddr
+	push hl
+	push af
+	ld [hl], TRANSFORM
+	call BattleCommand_Transform
+	pop af
+	pop hl
+	ld [hl], a
+	ret
+
+CheckBothMonsAreDitto:
+; Two Dittos can't transform into each other.
+; Returns z if both mons in battle are (untransformed) Ditto.
+	ld a, [wBattleMonSpecies]
+	cp DITTO
+	ret nz
+	ld a, [wEnemyMonSpecies]
+	cp DITTO
+	ret
+
+_DittoEntryTransform_BothSides:
+; Check both sides, for when both mons entered at the same time.
+; The internal clock's mon goes first so link battles stay in sync.
+	ldh a, [hSerialConnectionStatus]
+	cp USING_EXTERNAL_CLOCK
+	jr z, .enemy_first
+	call SetPlayerTurn
+	call _DittoEntryTransform
+	call SetEnemyTurn
+	jp _DittoEntryTransform
+
+.enemy_first
+	call SetEnemyTurn
+	call _DittoEntryTransform
+	call SetPlayerTurn
+	jp _DittoEntryTransform
 
 BattleSideCopy:
 ; Copy bc bytes from hl to de if it's the player's turn.

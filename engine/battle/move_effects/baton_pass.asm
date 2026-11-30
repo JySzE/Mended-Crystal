@@ -40,7 +40,8 @@ BattleCommand_BatonPass:
 	call CallBattleCore
 
 	call ResetBatonPassStatus
-	ret
+	; After ResetBatonPassStatus, since it clears SUBSTATUS_TRANSFORMED.
+	jp _DittoEntryTransform
 
 .Enemy:
 ; Wildmons don't have anything to switch to
@@ -74,7 +75,8 @@ BattleCommand_BatonPass:
 	ld hl, SpikesDamage
 	call CallBattleCore
 
-	jr ResetBatonPassStatus
+	call ResetBatonPassStatus
+	jp _DittoEntryTransform
 
 BatonPass_LinkPlayerSwitch:
 	ld a, [wLinkMode]

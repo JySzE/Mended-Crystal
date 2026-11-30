@@ -5091,7 +5091,11 @@ BattleCommand_ForceSwitch:
 	call StdBattleTextbox
 
 	ld hl, SpikesDamage
-	jp CallBattleCore
+	call CallBattleCore
+	; The dragged-out mon is the opponent of the Roar/Whirlwind user.
+	call BattleCommand_SwitchTurn
+	call _DittoEntryTransform
+	jp BattleCommand_SwitchTurn
 
 .switch_fail
 	jp .fail
@@ -5188,7 +5192,11 @@ BattleCommand_ForceSwitch:
 	call StdBattleTextbox
 
 	ld hl, SpikesDamage
-	jp CallBattleCore
+	call CallBattleCore
+	; The dragged-out mon is the opponent of the Roar/Whirlwind user.
+	call BattleCommand_SwitchTurn
+	call _DittoEntryTransform
+	jp BattleCommand_SwitchTurn
 
 .fail
 	call BattleCommand_LowerSub
