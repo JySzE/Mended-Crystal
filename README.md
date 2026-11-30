@@ -98,6 +98,17 @@ Here’s a summary of the features and improvements:
 - Quagsire can learn Waterfall
 - TM09 (Psych Up) sold in the 3F Celadon Store.
 - Twisted Spoons can be found in the Saffron Mart.
+- <details>
+  <summary>Ditto now transforms automatically when it enters battle instead of wasting a turn using Transform.</summary>
+  <ul>
+    <li>Works for your Ditto and for wild and trainer Ditto.</li>
+    <li>Ditto transforms whenever it enters battle: as your lead, when switched in, when replacing a fainted Pokémon, when dragged out by Roar or Whirlwind, or when receiving a Baton Pass.</li>
+    <li>When receiving a Baton Pass, Ditto copies the opponent's stat changes instead of keeping the passed ones. Other passed effects like Substitute, Focus Energy, and confusion are still kept.</li>
+    <li>Transformed Pokémon now get each copied move's normal PP instead of only 5 PP per move. This also applies to other Pokémon that use Transform, like Mew.</li>
+    <li>Ditto will not transform if the opponent is already transformed or is in the middle of Fly or Dig. It stays as Ditto and can still use Transform manually.</li>
+    <li>Two Dittos cannot transform into each other. Using Transform will fail until it runs out of PP, and then Ditto is forced to use Struggle.</li>
+  </ul>
+</details>
 
 ### Wild Levels
 
