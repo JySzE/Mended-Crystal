@@ -477,13 +477,9 @@ AnimateFastExpBar::
 	ret
 
 TextCommand_SOUND_Banked::
+; e = TX_SOUND_* command byte
 	push bc
-	ld h, d
-	ld l, e
-	dec hl
-	ld a, [hli]
-	ld b, a
-	push hl
+	ld b, e
 	ld hl, TextSFX
 .loop
 	ld a, [hli]
@@ -496,20 +492,16 @@ TextCommand_SOUND_Banked::
 	jr .loop
 
 .play
-	push de
 	ld e, [hl]
 	inc hl
 	ld d, [hl]
 	call PlaySFX
 	ld a, [wTextboxFlags]
 	bit SKIP_TEXT_SFX_WAIT_F, a
-	jr nz, .skip_wait
+	jr nz, .done
 	call WaitSFX
-.skip_wait
-	pop de
 
 .done
-	pop hl
 	pop bc
 	ret
 
@@ -538,6 +530,9 @@ PlayEnemyVictoryAnimation::
 	ld a, [wEnemyMonStatus]
 	and 1 << FRZ | SLP_MASK
 	ret nz
+	; Respect Battle Scene: Off.
+	farcall CheckBattleScene
+	ret c
 	ld a, [wTempEnemyMonSpecies]
 	ld [wCurPartySpecies], a
 	hlcoord 12, 0

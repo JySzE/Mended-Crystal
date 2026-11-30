@@ -908,10 +908,14 @@ TextCommand_PAUSE::
 	ret
 
 TextCommand_SOUND::
+; Read the TX_SOUND_* command byte here, while the text's bank is still
+; mapped in; the farcall switches banks.
 	push de
-	ld d, h
-	ld e, l
+	push hl
+	dec hl
+	ld e, [hl]
 	farcall TextCommand_SOUND_Banked
+	pop hl
 	pop de
 	ret
 

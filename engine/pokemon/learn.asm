@@ -114,6 +114,10 @@ LearnMove:
 
 .learned
 	ld hl, LearnedMoveText
+	; Only skip the jingle wait in battle; TMs and the Move Relearner keep it.
+	ld a, [wBattleMode]
+	and a
+	jr z, .print_learned_move
 	ld a, [wOptions2]
 	bit BATTLE_ANIM_SPEED, a
 	jr z, .print_learned_move
