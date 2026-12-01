@@ -1,8 +1,8 @@
 ![Image of Pokémon Mended Crystal Title Screen](https://github.com/JySzE/Mended-Crystal/assets/70117278/8c78b3e2-d2bc-47f0-b3a3-fceb3b7b0c1e)
 
-Mended Crystal is inspired by **UberMedic7's Patched-Crystal**. 
+Mended Crystal is inspired by **UberMedic7's Patched-Crystal**.
 
-While there are notable differences, both projects enhance Pokémon Crystal while preserving the essence of Generation 2.
+While differences are notable, both projects enhance Pokémon Crystal while preserving the essence of Generation 2.
 
 This ROM hack includes numerous quality of life changes without altering the original story. 
 
