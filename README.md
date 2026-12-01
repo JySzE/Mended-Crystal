@@ -10,7 +10,9 @@ Here’s a summary of the features and improvements:
 
 ## 1. Bug Fixes
 
-- [All documented bugs from the pret repo fixed.](https://github.com/pret/pokecrystal/blob/master/docs/bugs_and_glitches.md)
+- [All documented bugs from the pret repo fixed, except:](https://github.com/pret/pokecrystal/blob/master/docs/bugs_and_glitches.md)
+  - [Saves corrupted by mid-save shutoff are not handled.](https://github.com/pret/pokecrystal/blob/master/docs/bugs_and_glitches.md#saves-corrupted-by-mid-save-shutoff-are-not-handled) (No simple fix, it would require redesigning parts of the save system.)
+  - [Some trainer NPCs have inconsistent overworld sprites.](https://github.com/pret/pokecrystal/blob/master/docs/bugs_and_glitches.md#some-trainer-npcs-have-inconsistent-overworld-sprites) (Left as is, some of these may be intentional.)
 
 ## 2. Gameplay Improvements
 

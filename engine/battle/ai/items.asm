@@ -738,6 +738,8 @@ AI_HealStatus:
 	ld [hl], a
 	ld [wEnemyMonStatus], a
 	ld [wEnemyConfuseCount], a
+	ld hl, wEnemySubStatus1
+	res SUBSTATUS_NIGHTMARE, [hl]
 	ld hl, wEnemySubStatus3
 	res SUBSTATUS_CONFUSED, [hl]
 	ld hl, wEnemySubStatus5
