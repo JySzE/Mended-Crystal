@@ -661,7 +661,7 @@ ParsePlayerAction:
 .not_encored
 	ld a, [wBattlePlayerAction]
 	cp BATTLEPLAYERACTION_SWITCH
-	jr z, .reset_rage
+	jp z, .reset_rage
 	and a
 	jr nz, .reset_bide
 	ld a, [wPlayerSubStatus3]
@@ -673,6 +673,7 @@ ParsePlayerAction:
 	ld [wFXAnimID], a
 	call MoveSelectionScreen
 	push af
+	farcall HideMoveEffectiveness
 	call SafeLoadTempTilemapToTilemap
 	call UpdateBattleHuds
 	ld a, [wCurPlayerMove]
@@ -5743,6 +5744,7 @@ MoveInfoBox:
 	predef PrintMoveType
 
 .done
+	farcall ShowMoveEffectiveness
 	ret
 
 .Disabled:
@@ -5751,12 +5753,7 @@ MoveInfoBox:
 	db "TYPE/@"
 
 .PrintPP:
-	hlcoord 5, 11
-	ld a, [wLinkMode] ; What's the point of this check?
-	cp LINK_MOBILE
-	jr c, .ok
-	hlcoord 5, 11
-.ok
+	hlcoord 5, 11 ; (removed a link mode check whose branches did the same thing)
 	push hl
 	ld de, wStringBuffer1
 	lb bc, 1, 2

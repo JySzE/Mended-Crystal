@@ -2,11 +2,30 @@ LoadBattleMenu:
 	ld hl, BattleMenuHeader
 	call LoadMenuHeader
 .loop
+	farcall ShowBattleMenuBall
 	ld a, [wBattleMenuCursorPosition]
 	ld [wMenuCursorPosition], a
 	call InterpretBattleMenu
+	push af
+	farcall HideBattleMenuBall
+	pop af
 	jr c, .select_or_b
+	call GetMenuJoypad
+	bit START_F, a
+	jr nz, .throw_ball
 	ld a, [wMenuCursorPosition]
+	ld [wBattleMenuCursorPosition], a
+	call ExitMenu
+	ret
+
+.throw_ball
+; START throws the ball that was shown (START only works while one is).
+; Act like PACK was chosen; BattlePack sees wQuickBallCursor and throws it.
+	ld a, [wMenuCursorPosition]
+	ld [wQuickBallCursor], a ; restored after the throw
+	ld a, [wLastBallThrown]
+	ld [wCurItem], a
+	ld a, 3 ; PACK
 	ld [wBattleMenuCursorPosition], a
 	call ExitMenu
 	ret

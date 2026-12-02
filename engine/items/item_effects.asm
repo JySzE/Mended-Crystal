@@ -1124,6 +1124,13 @@ AskGiveNicknameText:
 	text_end
 
 ReturnToBattle_UseBall:
+; Remember the ball, so START on the battle menu can throw another.
+	ld a, [wCurItem]
+	ld [wLastBallThrown], a
+; A ball thrown with START never left the battle screen.
+	ld a, [wQuickBallCursor]
+	and a
+	ret nz
 	farcall _ReturnToBattle_UseBall
 	ret
 

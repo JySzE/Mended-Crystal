@@ -695,6 +695,16 @@ SECTION "Battle Type Chart", ROMX
 INCLUDE "engine/battle/type_chart.asm"
 
 
+SECTION "Battle Menu Ball", ROMX
+
+INCLUDE "engine/battle/menu_ball.asm"
+
+
+SECTION "Move Effectiveness", ROMX
+
+INCLUDE "engine/battle/move_effectiveness.asm"
+
+
 SECTION "Stadium 2 Checksums", ROMX[$7DE0], BANK[$7F]
 
 ; The end of the ROM is taken up by checksums of the content, apparently used

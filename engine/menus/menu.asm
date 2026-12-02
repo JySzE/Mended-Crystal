@@ -18,8 +18,17 @@ _InterpretBattleMenu::
 	farcall MobileTextBorder
 	call UpdateSprites
 	call ApplyTilemap
-	call Get2DMenuSelection
-	ret
+	call Init2DMenuCursorPosition
+	ld a, [wBattleMenuBallShown]
+	and a
+	jr z, .no_start
+	; START throws the ball shown beside the menu
+	ld hl, wMenuJoypadFilter
+	set START_F, [hl]
+.no_start
+	call StaticMenuJoypad
+	call MenuClickSound
+	jp Mobile_GetMenuSelection
 
 _InterpretMobileMenu::
 	ld hl, CopyMenuData
@@ -343,6 +352,11 @@ MenuJoypadLoop:
 Do2DMenuRTCJoypad:
 .loopRTC
 	call UpdateTimeAndPals
+	ld a, [wBattleMenuBallShown]
+	and a
+	jr z, .no_ball
+	farcall AnimateBattleMenuBall
+.no_ball
 	call Menu_WasButtonPressed
 	ret c
 	ld a, [w2DMenuFlags1]

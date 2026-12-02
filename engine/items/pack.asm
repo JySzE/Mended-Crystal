@@ -644,6 +644,9 @@ QuitItemSubmenu:
 	ret
 
 BattlePack:
+	ld a, [wQuickBallCursor]
+	and a
+	jr nz, .QuickBall
 	ld hl, wOptions
 	set NO_TEXT_SCROLL, [hl]
 	call InitPackBuffers
@@ -661,6 +664,22 @@ BattlePack:
 	ld [wLastPocket], a
 	ld hl, wOptions
 	res NO_TEXT_SCROLL, [hl]
+	ret
+
+.QuickBall:
+; START on the battle menu: throw the ball in wCurItem without opening the Pack.
+	call ClearSprites
+	call DoItemEffect
+	ld a, [wItemEffectSucceeded]
+	cp $2 ; the box is full, so the ball wasn't used
+	jr nz, .threw_ball
+	xor a
+	ld [wItemEffectSucceeded], a
+.threw_ball
+	ld a, [wQuickBallCursor]
+	ld [wBattleMenuCursorPosition], a
+	xor a
+	ld [wQuickBallCursor], a
 	ret
 
 .RunJumptable:

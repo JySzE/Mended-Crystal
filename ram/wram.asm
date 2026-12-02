@@ -580,7 +580,12 @@ wLastEnemyMove:: db
 wPlayerFutureSightCount:: db
 wEnemyFutureSightCount:: db
 
-	ds 8
+; last ball shown on the battle menu (engine/battle/menu_ball.asm)
+wBattleMenuBallTimer:: db
+wBattleMenuBallLastVBlank:: db
+wBattleMenuBallSavedPal:: ds 2 * PAL_COLOR_SIZE
+wQuickBallCursor:: db ; battle menu cursor to restore after a START throw; nonzero while throwing
+wLastBallThrown:: db ; this battle only (battle data is cleared when a battle starts)
 
 wPlayerFutureSightDamage:: dw
 wEnemyFutureSightDamage:: dw
@@ -1810,6 +1815,13 @@ wSecondsSince:: db
 wMinutesSince:: db
 wHoursSince:: db
 wDaysSince:: db
+
+
+SECTION "Battle Menu Ball RAM", WRAM0
+
+; nonzero while the last ball is shown on the battle menu; kept outside the
+; battle union so the menu code can check it safely outside of battle
+wBattleMenuBallShown:: db
 
 
 SECTION "WRAM 1", WRAMX
@@ -3526,7 +3538,12 @@ wMagnetTrainHoldPosition:: db
 wMagnetTrainFinalPosition:: db
 wMagnetTrainPlayerSpriteInitX:: db
 
-	ds 106
+; move effectiveness marker (engine/battle/move_effectiveness.asm);
+; in the same bank as wOBPals2, whose color it borrows
+wMoveEffectivenessShown:: db
+wMoveEffectivenessSavedColor:: ds PAL_COLOR_SIZE
+
+	ds 103
 
 	align 8
 wLYOverridesBackup:: ds SCREEN_HEIGHT_PX
