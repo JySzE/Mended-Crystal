@@ -133,240 +133,139 @@ Script_WalkToBattleTowerElevator:
 	;end
 
 Script_GivePlayerHisPrize:
-    setval BATTLETOWERACTION_1C
-    special BattleTowerAction
-    random 18 ; any number really
-    ifequal 0, MasterBall
-    ifequal 1, Revive
-    ifequal 2, MaxPotion
-    ifequal 3, FullRestore
-    ifequal 4, HpUp
-    ifequal 5, Protein
-    ifequal 6, Iron
-    ifequal 7, Carbos
-    ifequal 8, Calcium
-    ifequal 9, RareCandy
-    ifequal 10, FullHeal
-    ifequal 11, PP_Up
-    ifequal 12, DireHit
-    ifequal 13, GuardSpec
-    ifequal 14, BerserkGene
-    ifequal 15, NormalBox
-    ifequal 16, GorgeousBox
-    ifequal 17, GoldLeaf
-    ifequal 18, SilverLeaf
-    end
-	
-MasterBall:
-	checkitem MASTER_BALL, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, MASTER_BALL
-    giveitem MASTER_BALL, 1
-    writetext Text_PlayerGotOne
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
-Revive:
-	checkitem REVIVE, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, REVIVE
-    giveitem REVIVE, 5
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
+	setval BATTLETOWERACTION_1C
+	special BattleTowerAction
+	random 19 ; one for each prize below
+	ifequal 0, MasterBall
+	ifequal 1, MaxRevive
+	ifequal 2, HpUp
+	ifequal 3, Protein
+	ifequal 4, Iron
+	ifequal 5, Carbos
+	ifequal 6, Calcium
+	ifequal 7, RareCandy
+	ifequal 8, Nugget
+	ifequal 9, PP_Up
+	ifequal 10, DireHit
+	ifequal 11, GuardSpec
+	ifequal 12, BerserkGene
+	ifequal 13, ScopeLens
+	ifequal 14, LuckyPunch
+	ifequal 15, LightBall
+	ifequal 16, TwistedSpoon
+	ifequal 17, NormalBox
+	ifequal 18, GorgeousBox
+	end
 
-MaxPotion:
-	checkitem MAX_POTION, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, MAX_POTION
-    giveitem MAX_POTION, 5
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
-FullRestore:
-    checkitem FULL_RESTORE, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, FULL_RESTORE
-    giveitem FULL_RESTORE, 5
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
+MasterBall:
+	getitemname STRING_BUFFER_3, MASTER_BALL
+	giveitem MASTER_BALL, 1
+	sjump BattleTowerGaveOnePrize
+
+MaxRevive:
+	getitemname STRING_BUFFER_3, MAX_REVIVE
+	giveitem MAX_REVIVE, 5
+	sjump BattleTowerGaveFivePrizes
+
 HpUp:
-    checkitem HP_UP, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, HP_UP
-    giveitem HP_UP, 5
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
+	getitemname STRING_BUFFER_3, HP_UP
+	giveitem HP_UP, 5
+	sjump BattleTowerGaveFivePrizes
 
 Protein:
-    checkitem PROTEIN, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, PROTEIN
-    giveitem PROTEIN, 5
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
+	getitemname STRING_BUFFER_3, PROTEIN
+	giveitem PROTEIN, 5
+	sjump BattleTowerGaveFivePrizes
+
 Iron:
-    checkitem IRON, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, IRON
-    giveitem IRON, 5
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
+	getitemname STRING_BUFFER_3, IRON
+	giveitem IRON, 5
+	sjump BattleTowerGaveFivePrizes
 
 Carbos:
-    checkitem CARBOS, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, CARBOS
-    giveitem CARBOS, 5
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
+	getitemname STRING_BUFFER_3, CARBOS
+	giveitem CARBOS, 5
+	sjump BattleTowerGaveFivePrizes
 
 Calcium:
-    checkitem CALCIUM, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, CALCIUM
-    giveitem CALCIUM, 5
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
+	getitemname STRING_BUFFER_3, CALCIUM
+	giveitem CALCIUM, 5
+	sjump BattleTowerGaveFivePrizes
+
 RareCandy:
-    checkitem RARE_CANDY, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, RARE_CANDY
-    giveitem RARE_CANDY, 5
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
-FullHeal:
-    checkitem FULL_HEAL, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, FULL_HEAL
-    giveitem FULL_HEAL, 5
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
+	getitemname STRING_BUFFER_3, RARE_CANDY
+	giveitem RARE_CANDY, 5
+	sjump BattleTowerGaveFivePrizes
+
+Nugget:
+	getitemname STRING_BUFFER_3, NUGGET
+	giveitem NUGGET, 5
+	sjump BattleTowerGaveFivePrizes
+
 PP_Up:
-    checkitem PP_UP, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, PP_UP
-    giveitem PP_UP, 5
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
+	getitemname STRING_BUFFER_3, PP_UP
+	giveitem PP_UP, 5
+	sjump BattleTowerGaveFivePrizes
+
 DireHit:
-	checkitem DIRE_HIT, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, DIRE_HIT
-    giveitem DIRE_HIT, 5
-    writetext Text_PlayerGotOne
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
+	getitemname STRING_BUFFER_3, DIRE_HIT
+	giveitem DIRE_HIT, 5
+	sjump BattleTowerGaveFivePrizes
+
 GuardSpec:
-	checkitem GUARD_SPEC, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, GUARD_SPEC
-    giveitem GUARD_SPEC, 5
-    writetext Text_PlayerGotOne
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
+	getitemname STRING_BUFFER_3, GUARD_SPEC
+	giveitem GUARD_SPEC, 5
+	sjump BattleTowerGaveFivePrizes
 
 BerserkGene:
-    checkitem BERSERK_GENE, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, BERSERK_GENE
-    giveitem BERSERK_GENE, 1
-    writetext Text_PlayerGotFive
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
+	getitemname STRING_BUFFER_3, BERSERK_GENE
+	giveitem BERSERK_GENE, 1
+	sjump BattleTowerGaveOnePrize
+
+ScopeLens:
+	getitemname STRING_BUFFER_3, SCOPE_LENS
+	giveitem SCOPE_LENS, 1
+	sjump BattleTowerGaveOnePrize
+
+LuckyPunch:
+	getitemname STRING_BUFFER_3, LUCKY_PUNCH
+	giveitem LUCKY_PUNCH, 1
+	sjump BattleTowerGaveOnePrize
+
+LightBall:
+	getitemname STRING_BUFFER_3, LIGHT_BALL
+	giveitem LIGHT_BALL, 1
+	sjump BattleTowerGaveOnePrize
+
+TwistedSpoon:
+	getitemname STRING_BUFFER_3, TWISTEDSPOON
+	giveitem TWISTEDSPOON, 1
+	sjump BattleTowerGaveOnePrize
+
 NormalBox:
-    checkitem NORMAL_BOX, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, NORMAL_BOX
-    giveitem NORMAL_BOX, 1
-    writetext Text_PlayerGotOne
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
+	getitemname STRING_BUFFER_3, NORMAL_BOX
+	giveitem NORMAL_BOX, 1
+	sjump BattleTowerGaveOnePrize
+
 GorgeousBox:
-    checkitem GORGEOUS_BOX, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, GORGEOUS_BOX
-    giveitem GORGEOUS_BOX, 1
-    writetext Text_PlayerGotOne
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
-GoldLeaf:
-	checkitem GOLD_LEAF, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, GOLD_LEAF
-    giveitem GOLD_LEAF, 5
-    writetext Text_PlayerGotOne
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
-SilverLeaf:
-	checkitem SILVER_LEAF, 99
-	iftrue Script_YourPackIsStuffedFull
-    getitemname STRING_BUFFER_3, SILVER_LEAF
-    giveitem SILVER_LEAF, 5
-    writetext Text_PlayerGotOne
-    setval BATTLETOWERACTION_1D
-    special BattleTowerAction
-    closetext
-    end
-	
- 
+	getitemname STRING_BUFFER_3, GORGEOUS_BOX
+	giveitem GORGEOUS_BOX, 1
+	sjump BattleTowerGaveOnePrize
+
+BattleTowerGaveFivePrizes:
+	iffalse Script_YourPackIsStuffedFull ; no room for them
+	writetext Text_PlayerGotFive
+	sjump BattleTowerGavePrize
+
+BattleTowerGaveOnePrize:
+	iffalse Script_YourPackIsStuffedFull ; no room for it
+	writetext Text_PlayerGotOne
+BattleTowerGavePrize:
+	setval BATTLETOWERACTION_1D
+	special BattleTowerAction
+	closetext
+	end
+
 Script_YourPackIsStuffedFull:
 	writetext Text_YourPackIsStuffedFull
 	waitbutton
@@ -761,7 +660,7 @@ Text_AskRegisterRecord_Mobile: ; unreferenced
 Text_PlayerGotFive:
 	text "<PLAYER> got five"
 	line "@"
-	text_ram wStringBuffer4
+	text_ram wStringBuffer3
 	text "!@"
 	sound_item
 	text_promptbutton
