@@ -7,6 +7,26 @@ PlaceMenuItemName:
 	call PlaceString
 	ret
 
+PlaceMartMenuItemName:
+; Like PlaceMenuItemName, but TMs and HMs also show their move's name.
+	push de
+	ld a, [wMenuSelection]
+	ld [wNamedObjectIndex], a
+	call GetItemName
+	ld a, [wMenuSelection]
+	cp TM01
+	jr c, .place_string
+	ld hl, wStringBuffer1
+	ld de, wStringBuffer4
+	ld bc, STRING_BUFFER_LENGTH
+	call CopyBytes
+	ld de, wStringBuffer4 + STRLEN("TM##")
+	callfar AppendTMHMMoveName
+	ld de, wStringBuffer4
+.place_string
+	pop hl
+	jp PlaceString
+
 PlaceMenuItemQuantity:
 	push de
 	ld a, [wMenuSelection]
