@@ -222,3 +222,21 @@ DoBadgeTypeBoosts:
 	ret
 
 INCLUDE "data/types/badge_type_boosts.asm"
+
+PrintGotAwaySafely:
+; Called after the run sound starts. In 2x, the text shows while the sound
+; plays, and the sound keeps playing into the fade out. It gets top priority
+; so the prompt's click (A or B) can't cut it off; that only lasts while the
+; sound is playing.
+	ld hl, BattleText_GotAwaySafely
+	ld a, [wOptions2]
+	bit BATTLE_ANIM_SPEED, a
+	jr nz, .fast
+	call WaitSFX
+	call StdBattleTextbox
+	jp WaitSFX
+
+.fast
+	xor a
+	ld [wCurSFX], a
+	jp StdBattleTextbox

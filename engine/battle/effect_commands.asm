@@ -2300,6 +2300,11 @@ BattleCommand_CriticalText:
 
 .wait
 	ld c, 20
+	ld a, [wOptions2]
+	bit BATTLE_ANIM_SPEED, a
+	jr z, .delay
+	ld c, 20 / 4
+.delay
 	jp DelayFrames
 
 .texts

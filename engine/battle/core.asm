@@ -3834,10 +3834,7 @@ TryToRunAwayFromBattle:
 	ld de, SFX_RUN
 	call WaitPlaySFX
 	pop de
-	call WaitSFX
-	ld hl, BattleText_GotAwaySafely
-	call StdBattleTextbox
-	call WaitSFX
+	farcall PrintGotAwaySafely
 	call LoadTilemapToTempTilemap
 	ld a, [wBattleMode]
 	cp WILD_BATTLE
