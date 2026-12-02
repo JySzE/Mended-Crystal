@@ -44,36 +44,24 @@ Here’s a summary of the features and improvements:
 - [Simplified clock reset (Down + B at title screen).](https://github.com/pret/pokecrystal/wiki/Simplify-the-Clock-Reset-Procedure)
 - [Instant text scrolling speed set as new default.](https://github.com/pret/pokecrystal/wiki/Add-a-new-text-scrolling-speed)
 - Optional 2× battle sequence speed setting (1× or 2×), configurable in the Options menu.
-- <details>
-  <summary>Type chart in battle (hold Select on the FIGHT / PKMN / PACK / RUN menu).</summary>
-  <ul>
-    <li>Shows every type matchup, with attacking types as rows and defending types as columns.</li>
-    <li>The opponent's types are highlighted as yellow columns.</li>
-    <li>Your Pokémon's types are highlighted as orange rows.</li>
-    <li>Where your row meets the opponent's column, any 2×, ½× or 0× cell flashes with a red outline.</li>
-    <li>Let go of Select to close the chart and return to the battle menu.</li>
-  </ul>
-  </details>
+- Type chart in battle (hold Select on the FIGHT / PKMN / PACK / RUN menu).
+  - Shows every type matchup, with attacking types as rows and defending types as columns.
+  - The opponent's types are highlighted as yellow columns.
+  - Your Pokémon's types are highlighted as orange rows.
+  - Where your row meets the opponent's column, any 2×, ½× or 0× cell flashes with a red outline.
+  - Let go of Select to close the chart and return to the battle menu.
 - Press B on the FIGHT / PKMN / PACK / RUN menu to move the cursor straight to RUN.
-- <details>
-  <summary>Quick ball throw in wild battles (press Start on the FIGHT / PKMN / PACK / RUN menu).</summary>
-  <ul>
-    <li>After you throw a ball, it appears in the bottom-left box with how many you have left.</li>
-    <li>Press Start to throw another of the same ball without opening the Pack.</li>
-    <li>If you run out of Poké Balls, Great Balls or Ultra Balls, it moves up to the next better one you have, and never back down or to a Master Ball.</li>
-    <li>Kurt's balls and the Master Ball are only repeated while you have them; once they run out, the icon goes away until you throw another ball.</li>
-    <li>The ball is forgotten when the battle ends.</li>
-  </ul>
-  </details>
-- <details>
-  <summary>Move effectiveness on the move menu.</summary>
-  <ul>
-    <li>The move info box shows ×4, ×2, ×1, ×½, ×¼ or ×0 against the opponent, colored green for good, black for neutral and red for bad.</li>
-    <li>Hidden Power uses its real type.</li>
-    <li>Fixed-damage moves (Seismic Toss, Night Shade, Dragon Rage, Sonic Boom, Super Fang, Psywave, OHKO moves) show ×1, or ×0 if the opponent is immune.</li>
-    <li>Nothing is shown for status moves, Counter, Mirror Coat, Future Sight or Beat Up.</li>
-  </ul>
-  </details>
+- Quick ball throw in wild battles (press Start on the FIGHT / PKMN / PACK / RUN menu).
+  - After you throw a ball, it appears in the bottom-left box with how many you have left.
+  - Press Start to throw another of the same ball without opening the Pack.
+  - If you run out of Poké Balls, Great Balls or Ultra Balls, it moves up to the next better one you have, and never back down or to a Master Ball.
+  - Kurt's balls and the Master Ball are only repeated while you have them; once they run out, the icon goes away until you throw another ball.
+  - The ball is forgotten when the battle ends.
+- Move effectiveness on the move menu.
+  - The move info box shows ×4, ×2, ×1, ×½, ×¼ or ×0 against the opponent, colored green for good, black for neutral and red for bad.
+  - Hidden Power uses its real type.
+  - Fixed-damage moves (Seismic Toss, Night Shade, Dragon Rage, Sonic Boom, Super Fang, Psywave, OHKO moves) show ×1, or ×0 if the opponent is immune.
+  - Nothing is shown for status moves, Counter, Mirror Coat, Future Sight or Beat Up.
 - [Removed save delay (overwrite confirmation retained).](https://github.com/pret/pokecrystal/wiki/Remove-the-artificial-save-delay)
 - [Automatically reuse Repel.](https://github.com/pret/pokecrystal/wiki/Automatically-reuse-Repel)
 - [Change the speed of healing at a Pokemon Center.](https://github.com/pret/pokecrystal/wiki/Tips-and-tricks#change-the-speed-of-healing-at-a-pok%C3%A9mon-center)
