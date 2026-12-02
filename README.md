@@ -27,12 +27,12 @@ Here’s a summary of the features and improvements:
 - [Modify existing gender formula.](https://github.com/pret/pokecrystal/wiki/Modify-existing-gender-formula)
 - [Link Cord for trade evolutions available at Goldenrod Dept. Store.](https://github.com/UberMedic7/patched-crystal/blob/c0f43e61025627343a8153f11653817ebd9623cc/data/items/marts.asm#L127)
 - [Smashing rocks now yields items, including fossils.](https://github.com/pret/pokecrystal/wiki/Smashing-rocks-has-a-chance-to-contain-items)
-- [New battle rewards from Battle Tower and Buena’s Password.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/data/trainers/parties.asm)
+- [New battle rewards from Battle Tower and Buena’s Password.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/maps/BattleTower1F.asm)
 - Added an opponent taunt after a white out in any battle.
 - [New Berry Pocket for Berries and Apricorns.](https://github.com/pret/pokecrystal/wiki/Add-a-new-Pack-pocket#10-update-the-crystal-only-pack-engine)
 - [Move Relearner NPC added.](https://github.com/pret/pokecrystal/wiki/Add-a-Move-Reminder)
 - [Correct grammar for plural trainers like Twins.](https://github.com/pret/pokecrystal/wiki/Correct-grammar-for-plural-trainers-like-Twins)
-- [Show move names when you receive a TM or HM.](https://github.com/pret/pokecrystal/wiki/Show-move-names-when-you-receive-a-TM-or-HM)
+- [Show move names when you receive or buy a TM or HM.](https://github.com/pret/pokecrystal/wiki/Show-move-names-for-TMs-and-HMs-when-receiving-or-buying)
 - [Reviving Pokemon from Fossils.](https://github.com/pret/pokecrystal/wiki/Reviving-Pok%C3%A9mon-from-Fossils-(Gen-I))
 - [Lottery Corner generates a lucky number daily instead of weekly.](https://github.com/pret/pokecrystal/wiki/Make-the-Lottery-Corner-generate-a-lucky-number-daily-instead-of-weekly)
 - [Short beeping noise for low HP.](https://github.com/pret/pokecrystal/wiki/Short-beeping-noise-for-low-HP)
@@ -64,7 +64,7 @@ Here’s a summary of the features and improvements:
   - Nothing is shown for status moves, Counter, Mirror Coat, Future Sight or Beat Up.
 - [Removed save delay (overwrite confirmation retained).](https://github.com/pret/pokecrystal/wiki/Remove-the-artificial-save-delay)
 - [Automatically reuse Repel.](https://github.com/pret/pokecrystal/wiki/Automatically-reuse-Repel)
-- [Change the speed of healing at a Pokemon Center.](https://github.com/pret/pokecrystal/wiki/Tips-and-tricks#change-the-speed-of-healing-at-a-pok%C3%A9mon-center)
+- [Change the speed of healing at a Pokemon Center.](https://github.com/pret/pokecrystal/wiki/Speed-up-Pok%C3%A9mon-Center-Healing#2-speed-up-pok%C3%A9ball-animation)
 - Make ALL eggs 30% easier to hatch.
 - [Pokemon can now use Field moves without learning them.](https://github.com/pret/pokecrystal/wiki/Allow-using-a-field-move-if-the-Pokemon-can-learn-it)
 - <details>
@@ -208,24 +208,28 @@ Here’s a summary of the features and improvements:
     </thead>
     <tbody>
       <tr>
-        <td>01 - 10</td>
-        <td>18 - 20</td>
+        <td>05 - 10</td>
+        <td>20 - 30</td>
       </tr>
       <tr>
         <td>15 - 15</td>
-        <td>25 - 26</td>
+        <td>18 - 32</td>
       </tr>
       <tr>
         <td>20 - 20</td>
-        <td>30 - 32</td>
+        <td>24 - 36</td>
+      </tr>
+      <tr>
+        <td>25 - 25</td>
+        <td>24 - 32</td>
       </tr>
       <tr>
         <td>35 - 35</td>
-        <td>44 - 46</td>
+        <td>44 - 50</td>
       </tr>
       <tr>
         <td>40 - 40</td>
-        <td>50 - 52</td>
+        <td>52 - 52</td>
       </tr>
     </tbody>
   </table>
@@ -453,21 +457,24 @@ Here’s a summary of the features and improvements:
   <summary>What rewards can I get from the Battle Tower?</summary>
   <ul>
     <li>Master Ball x1</li>
-    <li>Revive x5</li>
-    <li>Max Potion x5</li>
-    <li>Full Restore x5</li>
+    <li>Max Revive x5</li>
     <li>HP Up x5</li>
     <li>Protein x5</li>
     <li>Iron x5</li>
     <li>Carbos x5</li>
     <li>Calcium x5</li>
     <li>Rare Candy x5</li>
-    <li>Full Heal x5</li>
+    <li>Nugget x5</li>
     <li>PP Up x5</li>
-    <li>Berserk Gene x5</li>
+    <li>Dire Hit x5</li>
+    <li>Guard Spec x5</li>
+    <li>Berserk Gene x1</li>
+    <li>Scope Lens x1</li>
+    <li>Lucky Punch x1</li>
+    <li>Light Ball x1</li>
+    <li>Twisted Spoon x1</li>
     <li>Normal Box x1</li>
     <li>Gorgeous Box x1</li>
-    <li>Gold & Silver Leafs x5</li>
   </ul>
 </details>
 
