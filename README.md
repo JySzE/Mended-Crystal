@@ -44,6 +44,17 @@ Here’s a summary of the features and improvements:
 - [Simplified clock reset (Down + B at title screen).](https://github.com/pret/pokecrystal/wiki/Simplify-the-Clock-Reset-Procedure)
 - [Instant text scrolling speed set as new default.](https://github.com/pret/pokecrystal/wiki/Add-a-new-text-scrolling-speed)
 - Optional 2× battle sequence speed setting (1× or 2×), configurable in the Options menu.
+- <details>
+  <summary>Type chart in battle (hold Select on the FIGHT / PKMN / PACK / RUN menu).</summary>
+  <ul>
+    <li>Shows every type matchup, with attacking types as rows and defending types as columns.</li>
+    <li>The opponent's types are highlighted as yellow columns.</li>
+    <li>Your Pokémon's types are highlighted as orange rows.</li>
+    <li>Where your row meets the opponent's column, any 2×, ½× or 0× cell flashes with a red outline.</li>
+    <li>Let go of Select to close the chart and return to the battle menu.</li>
+  </ul>
+  </details>
+- Press B on the FIGHT / PKMN / PACK / RUN menu to move the cursor straight to RUN.
 - [Removed save delay (overwrite confirmation retained).](https://github.com/pret/pokecrystal/wiki/Remove-the-artificial-save-delay)
 - [Automatically reuse Repel.](https://github.com/pret/pokecrystal/wiki/Automatically-reuse-Repel)
 - [Change the speed of healing at a Pokemon Center.](https://github.com/pret/pokecrystal/wiki/Tips-and-tricks#change-the-speed-of-healing-at-a-pok%C3%A9mon-center)
