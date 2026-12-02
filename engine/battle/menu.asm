@@ -1,13 +1,36 @@
 LoadBattleMenu:
 	ld hl, BattleMenuHeader
 	call LoadMenuHeader
+.loop
 	ld a, [wBattleMenuCursorPosition]
 	ld [wMenuCursorPosition], a
 	call InterpretBattleMenu
+	jr c, .select_or_b
 	ld a, [wMenuCursorPosition]
 	ld [wBattleMenuCursorPosition], a
 	call ExitMenu
 	ret
+
+.select_or_b
+	call GetMenuJoypad
+	bit SELECT_F, a
+	jr nz, .type_chart
+; B moves the cursor to RUN, so A can run away without using the D-pad.
+	ld a, 4 ; RUN
+	ld [wBattleMenuCursorPosition], a
+	jr .loop
+
+.type_chart
+; Remember where the cursor was, then show the type chart while Select is held.
+	ld a, [wMenuCursorY]
+	dec a
+	add a ; 2 columns
+	ld b, a
+	ld a, [wMenuCursorX]
+	add b
+	ld [wBattleMenuCursorPosition], a
+	farcall ShowTypeChart
+	jr .loop
 
 SafariBattleMenu: ; unreferenced
 	ld hl, SafariBattleMenuHeader
@@ -35,7 +58,7 @@ BattleMenuHeader:
 	db 1 ; default option
 
 .MenuData:
-	db STATICMENU_CURSOR | STATICMENU_DISABLE_B ; flags
+	db STATICMENU_CURSOR | STATICMENU_ENABLE_SELECT ; flags (B is handled by LoadBattleMenu)
 	dn 2, 2 ; rows, columns
 	db 6 ; spacing
 	dba .Text
