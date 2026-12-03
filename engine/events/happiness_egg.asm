@@ -197,18 +197,15 @@ DayCareStep::
 	ld [hl], a
 	callfar CheckBreedmonCompatibility
 	ld a, [wBreedingCompatibility]
-	cp 230
-	ld b, 31 percent + 1
+; Odds per check (see CheckBreedmonCompatibility), based on later generations.
+; Ditto counts as a different species.
+	cp 230 ; same species, different trainer
+	ld b, 70 percent
 	jr nc, .okay
-	ld a, [wBreedingCompatibility]
-	cp 170
-	ld b, 16 percent
+	cp 110 ; same species, same trainer / different species, different trainer
+	ld b, 50 percent
 	jr nc, .okay
-	ld a, [wBreedingCompatibility]
-	cp 110
-	ld b, 12 percent
-	jr nc, .okay
-	ld b, 4 percent
+	ld b, 30 percent ; different species, same trainer
 
 .okay
 	call Random

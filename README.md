@@ -66,6 +66,10 @@ Here’s a summary of the features and improvements:
 - [Automatically reuse Repel.](https://github.com/pret/pokecrystal/wiki/Automatically-reuse-Repel)
 - [Change the speed of healing at a Pokemon Center.](https://github.com/pret/pokecrystal/wiki/Speed-up-Pok%C3%A9mon-Center-Healing#2-speed-up-pok%C3%A9ball-animation)
 - Make ALL eggs 30% easier to hatch.
+- The Day Care finds eggs faster, with odds based on later generations (Ditto counts as a different species).
+  - Same species, different trainer: 70% per check (was 31%), about 260 steps per egg (was ~485).
+  - Same species, same trainer, or different species, different trainer: 50% (was 16% / 12%), about 335 steps (was ~895 / ~1,170).
+  - Different species, same trainer: 30% (was 4%), about 505 steps (was ~3,365).
 - [Pokemon can now use Field moves without learning them.](https://github.com/pret/pokecrystal/wiki/Allow-using-a-field-move-if-the-Pokemon-can-learn-it)
 - <details>
   <summary>Field move details</summary>
