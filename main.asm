@@ -705,6 +705,11 @@ SECTION "Move Effectiveness", ROMX
 INCLUDE "engine/battle/move_effectiveness.asm"
 
 
+SECTION "Shuckle Berry Juice", ROMX
+
+INCLUDE "engine/events/shuckle_juice.asm"
+
+
 SECTION "Stadium 2 Checksums", ROMX[$7DE0], BANK[$7F]
 
 ; The end of the ROM is taken up by checksums of the content, apparently used

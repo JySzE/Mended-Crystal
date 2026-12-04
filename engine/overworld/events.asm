@@ -259,6 +259,9 @@ PlayerEvents:
 	call RunSceneScript
 	jr c, .ok
 
+	call CheckShuckleBerryJuice
+	jr c, .ok
+
 	call CheckTimeEvents
 	jr c, .ok
 
@@ -445,6 +448,20 @@ endr
 .nope
 	xor a
 	ret
+
+CheckShuckleBerryJuice:
+; Shuckle made Berry Juice in the last battle (see ConvertBerriesToBerryJuice).
+; This waits until no script is running, so after the battle's event is over.
+	ld a, [wShuckleMadeBerryJuice]
+	and a
+	ret z
+	dec a
+	ld [wCurPartyMon], a
+	xor a
+	ld [wShuckleMadeBerryJuice], a
+	ld a, BANK(ShuckleMadeBerryJuiceScript)
+	ld hl, ShuckleMadeBerryJuiceScript
+	jp CallScript
 
 CheckTimeEvents:
 	ld a, [wLinkMode]

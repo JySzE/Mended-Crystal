@@ -1824,6 +1824,13 @@ SECTION "Battle Menu Ball RAM", WRAM0
 wBattleMenuBallShown:: db
 
 
+SECTION "Shuckle Berry Juice RAM", WRAM0
+
+; party index + 1 of a Shuckle that made Berry Juice in the last battle, to tell
+; the player once the battle's event is over (engine/events/shuckle_juice.asm)
+wShuckleMadeBerryJuice:: db
+
+
 SECTION "WRAM 1", WRAMX
 
 wGBCOnlyDecompressBuffer:: ; a $540-byte buffer that continues past this SECTION

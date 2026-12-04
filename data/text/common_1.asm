@@ -1346,6 +1346,34 @@ _UseAnotherRepelText::
 	para "Use another?"
 	done
 
+_ShuckleMadeBerryJuiceText::
+	text_ram wStringBuffer3
+	text " made"
+	line "BERRY JUICE!"
+	done
+
+_ShuckleGiveAnotherBerryText::
+	text "Give @"
+	text_ram wStringBuffer3
+	text_start
+	line "another BERRY?"
+	done
+
+_ShuckleTookBerryJuiceText::
+	text "Took @"
+	text_ram wStringBuffer3
+	text "'s"
+	line "BERRY JUICE and"
+
+	para "made it hold"
+	line "BERRY."
+	done
+
+_ShuckleNoRoomForBerryJuiceText::
+	text "There's no room"
+	line "for BERRY JUICE."
+	done
+
 _PlayerFoundItemText::
 	text "<PLAYER> found"
 	line "@"

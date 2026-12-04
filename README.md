@@ -70,6 +70,10 @@ Here’s a summary of the features and improvements:
   - Same species, different trainer: 70% per check (was 31%), about 260 steps per egg (was ~485).
   - Same species, same trainer, or different species, different trainer: 50% (was 16% / 12%), about 335 steps (was ~895 / ~1,170).
   - Different species, same trainer: 30% (was 4%), about 505 steps (was ~3,365).
+- Shuckle Berry Juice alert.
+  - When Shuckle turns its held Berry into Berry Juice, you're told once the battle and any event after it are over.
+  - If you have a Berry in the Pack, you're asked whether to give Shuckle another one (the Berry Juice goes to the Pack).
+  - Not shown after beating Lance or Red, since those go to the credits.
 - [Pokemon can now use Field moves without learning them.](https://github.com/pret/pokecrystal/wiki/Allow-using-a-field-move-if-the-Pokemon-can-learn-it)
 - <details>
   <summary>Field move details</summary>

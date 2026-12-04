@@ -158,4 +158,16 @@ ConvertBerriesToBerryJuice:
 	ld [hl], a
 	pop hl
 	pop af
+; Tell the player once the battle and its event are over (see
+; CheckShuckleBerryJuice), except after Lance or Red, which go to the credits.
+	ld b, a ; mons left, counting this one
+	ld a, [wOtherTrainerClass]
+	cp CHAMPION
+	ret z
+	cp RED
+	ret z
+	ld a, [wPartyCount]
+	sub b
+	inc a ; party index + 1
+	ld [wShuckleMadeBerryJuice], a
 	ret
