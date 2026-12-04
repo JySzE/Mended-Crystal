@@ -710,6 +710,11 @@ SECTION "Shuckle Berry Juice", ROMX
 INCLUDE "engine/events/shuckle_juice.asm"
 
 
+SECTION "Shiny Berry", ROMX
+
+INCLUDE "engine/items/shiny_berry.asm"
+
+
 SECTION "Stadium 2 Checksums", ROMX[$7DE0], BANK[$7F]
 
 ; The end of the ROM is taken up by checksums of the content, apparently used

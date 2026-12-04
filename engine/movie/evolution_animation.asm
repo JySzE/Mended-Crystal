@@ -79,6 +79,10 @@ EvolutionAnimation:
 	ld a, 1
 	ldh [hBGMapMode], a
 
+	ld a, [wShinyBerryActive]
+	and a
+	jp nz, .ShinyBerryAnimation
+
 	call .check_statused
 	jr c, .skip_cry
 	ld a, [wEvolutionOldSpecies]
@@ -160,6 +164,77 @@ EvolutionAnimation:
 .GetSGBLayout:
 	ld b, SCGB_EVOLUTION
 	jp GetSGBLayout
+
+.ShinyBerryAnimation:
+; A Shiny Berry's mon (see ShinyBerry_MakeShiny) animates with its cry, then
+; turns shiny as balls of light fly out, then animates again.
+; Its animated pic is the one loaded at tile 0 (the same species).
+	xor a
+	ldh [hGraphicStartTile], a
+	ldh [hBGMapMode], a
+	ld a, $1
+	ld [wBoxAlignment], a
+	hlcoord 7, 2
+	lb bc, 7, 7
+	predef PlaceGraphic
+	xor a
+	ld [wBoxAlignment], a
+	ld a, $1
+	ldh [hBGMapMode], a
+	call WaitBGMap
+
+	call .check_statused
+	jr c, .shiny_berry_no_intro
+	ld a, [wEvolutionOldSpecies]
+	call PlayMonCry2
+	ld e, ANIM_MON_MENU
+	call .AnimateShinyBerryMon
+	call WaitSFX
+.shiny_berry_no_intro
+	ld de, MUSIC_EVOLUTION
+	call PlayMusic
+	ld c, 60
+	call DelayFrames
+
+; Reload the balls of light, in case the mon's animation changed anything.
+	farcall ClearSpriteAnims
+	ld de, .GFX
+	ld hl, vTiles0
+	lb bc, BANK(.GFX), 8
+	call Request2bpp
+	ld a, %11100100
+	ldh [rOBP0], a
+
+; It turns shiny a frame before the balls of light fly out.
+	farcall ShinyBerry_ApplyDVs
+	ld a, [wEvolutionNewSpecies]
+	ld [wPlayerHPPal], a
+	ld c, FALSE
+	call .GetSGBLayout ; also the balls of light's colors
+	call DelayFrame
+
+	xor a
+	ld [wEvolutionCanceled], a
+	call .PlayEvolvedSFX
+	farcall ClearSpriteAnims
+
+	call .check_statused
+	ret c
+	ld e, ANIM_MON_EVOLVE
+	; fallthrough
+
+.AnimateShinyBerryMon:
+; e = ANIM_MON_* animation
+	ld a, [wBoxAlignment]
+	push af
+	ld a, $1
+	ld [wBoxAlignment], a
+	hlcoord 7, 2
+	ld d, $0
+	predef AnimateFrontpic
+	pop af
+	ld [wBoxAlignment], a
+	ret
 
 .PlaceFrontpic:
 	call GetBaseData

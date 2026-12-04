@@ -74,6 +74,13 @@ Here’s a summary of the features and improvements:
   - When Shuckle turns its held Berry into Berry Juice, you're told once the battle and any event after it are over.
   - If you have a Berry in the Pack, you're asked whether to give Shuckle another one (the Berry Juice goes to the Pack).
   - Not shown after beating Lance or Red, since those go to the credits.
+- New item: Shiny Berry.
+  - 1 in 256 chance to find one when picking Berries or Apricorns (empty tree never gives one).
+  - Use it on a party Pokémon to make it shiny.
+  - The Pokémon keeps its gender, its HP DV becomes 8, and its Attack DV stays as close as possible to what it was.
+  - Has no effect on eggs, Unown or Pokémon that are already shiny.
+  - Can't be sold.
+- Shiny Pokémon can now be either gender.
 - [Pokemon can now use Field moves without learning them.](https://github.com/pret/pokecrystal/wiki/Allow-using-a-field-move-if-the-Pokemon-can-learn-it)
 - <details>
   <summary>Field move details</summary>

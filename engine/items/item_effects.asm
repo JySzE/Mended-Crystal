@@ -154,7 +154,7 @@ ItemEffects:
 	dw NoEffect            ; CHARCOAL
 	dw RestoreHPEffect     ; BERRY_JUICE
 	dw NoEffect            ; SCOPE_LENS
-	dw NoEffect            ; ITEM_8D
+	dw ShinyBerryEffect    ; SHINY_BERRY
 	dw NoEffect            ; ITEM_8E
 	dw EvoStoneEffect      ; METAL_COAT
 	dw NoEffect            ; DRAGON_FANG
@@ -1163,6 +1163,25 @@ EvoStoneEffect:
 	and a
 	jr z, .NoEffect
 
+	jp UseDisposableItem
+
+.NoEffect:
+	call WontHaveAnyEffectMessage
+
+.DecidedNotToUse:
+	xor a
+	ld [wItemEffectSucceeded], a
+	ret
+
+ShinyBerryEffect:
+; Turn a party mon shiny (see engine/items/shiny_berry.asm).
+	ld b, PARTYMENUACTION_HEALING_ITEM
+	call UseItem_SelectMon
+	jr c, .DecidedNotToUse
+
+	farcall ShinyBerry_GetNewDVs
+	jr c, .NoEffect
+	farcall ShinyBerry_MakeShiny
 	jp UseDisposableItem
 
 .NoEffect:

@@ -1831,6 +1831,15 @@ SECTION "Shuckle Berry Juice RAM", WRAM0
 wShuckleMadeBerryJuice:: db
 
 
+SECTION "Shiny Berry RAM", WRAM0
+
+; engine/items/shiny_berry.asm
+wShinyBerryActive:: db ; TRUE while its evolution animation plays
+wShinyBerryNewDVs:: dw
+wShinyBerryGender:: db
+wShinyBerryOldAttackDV:: db
+
+
 SECTION "WRAM 1", WRAMX
 
 wGBCOnlyDecompressBuffer:: ; a $540-byte buffer that continues past this SECTION

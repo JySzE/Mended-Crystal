@@ -71,6 +71,23 @@ FruitTreeScript::
 	callasm PickedFruitTree
 	specialsound
 	itemnotify
+; 1 in 256 chance of a Shiny Berry too, only when fruit was picked
+	callasm ShinyBerryChance
+	iffalse .end
+	writetext FruitTreeShinyBerryText
+	promptbutton
+	giveitem SHINY_BERRY ; like verbosegiveitem, but "a SHINY BERRY"
+	writetext FruitTreeGotShinyBerryText
+	iffalse .shiny_berry_pocket_full
+	waitsfx
+	specialsound
+	waitbutton
+	itemnotify
+	sjump .end
+
+.shiny_berry_pocket_full
+	promptbutton
+	pocketisfull
 	sjump .end
 
 .packisfull
@@ -81,6 +98,27 @@ FruitTreeScript::
 .end
 	closetext
 	end
+
+ShinyBerryChance:
+	call Random
+	and a
+	ld a, FALSE
+	jr nz, .done
+	ld a, TRUE
+.done
+	ld [wScriptVar], a
+	ret
+
+FruitTreeShinyBerryText:
+	text "Huh? Something"
+	line "sparkled in the"
+	cont "tree!"
+	done
+
+FruitTreeGotShinyBerryText:
+	text "<PLAYER> found"
+	line "a SHINY BERRY."
+	done
 
 GetFruitTreeCount:
 ; RandomRange returns a random number between 0 and 2
