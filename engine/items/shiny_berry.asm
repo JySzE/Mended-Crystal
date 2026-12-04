@@ -1,6 +1,7 @@
 ; The Shiny Berry turns a party mon shiny, shown on the evolution screen: the
-; mon animates in its old colors, then turns shiny as balls of light fly out
-; (see ShinyBerryEffect and EvolutionAnimation). Found in fruit trees.
+; mon animates in its old colors, then turns shiny as balls of light fly out,
+; then sparkles (see ShinyBerryEffect and EvolutionAnimation). Found in fruit
+; trees.
 
 ShinyBerry_GetNewDVs:
 ; Return carry if the Shiny Berry won't have any effect on wCurPartyMon.
@@ -225,3 +226,198 @@ ShinyBerry_ApplyDVs::
 	ld a, [wShinyBerryNewDVs + 1]
 	ld [hl], a
 	ret
+
+DEF SHINY_SPARKLE_TILE EQU $10 ; in vTiles0, after the balls of light
+DEF SHINY_SPARKLE_FLICKER_PAL EQU PAL_BATTLE_OB_BROWN
+; the middle of the mon's pic, a little high (in OAM coords: x + 8, y + 16)
+DEF SHINY_SPARKLE_X EQU (7 + 7 / 2) * TILE_WIDTH + 4 + 8
+DEF SHINY_SPARKLE_Y EQU (2 + 7 / 2) * TILE_WIDTH + 16
+DEF SHINY_SPARKLE_STAR_FRAMES EQU 5 * 4
+
+ShinyBerry_Sparkle::
+; Called by EvolutionAnimation after the balls of light. The sparkle a shiny
+; mon makes in battle (BattleAnim_SendOutMon.Shiny), without the screen flash:
+; a star appears every 4 frames in a ring around the mon, 8 in all.
+	ld de, ShinySparkleGFX
+	ld hl, vTiles0 tile SHINY_SPARKLE_TILE
+	lb bc, BANK(ShinySparkleGFX), 7
+	call Request2bpp
+
+; The stars flicker between the yellow palette and a lighter one.
+	ld hl, .FlickerPal
+	ld de, wOBPals1 palette SHINY_SPARKLE_FLICKER_PAL
+	ld bc, 1 palettes
+	ld a, BANK(wOBPals1)
+	call FarCopyWRAM
+	ld hl, .FlickerPal
+	ld de, wOBPals2 palette SHINY_SPARKLE_FLICKER_PAL
+	ld bc, 1 palettes
+	ld a, BANK(wOBPals2)
+	call FarCopyWRAM
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+
+	ld c, 0 ; frame
+.loop
+; A new star (with a shine) every 4 frames
+	ld a, c
+	cp 8 * 4
+	jr nc, .no_new_star
+	and %11
+	jr nz, .no_new_star
+	push bc
+	ld de, SFX_SHINE
+	call PlaySFX
+	pop bc
+.no_new_star
+
+; d = palette, which changes every 3 frames
+	ld a, c
+	ld d, -1
+.div3
+	inc d
+	sub 3
+	jr nc, .div3
+	bit 0, d
+	ld d, PAL_BATTLE_OB_YELLOW
+	jr z, .got_pal
+	ld d, SHINY_SPARKLE_FLICKER_PAL
+.got_pal
+
+	push bc
+	push de
+	call ClearSprites
+	pop de
+	pop bc
+	ld hl, wShadowOAM
+	ld b, 0 ; star
+.star_loop
+; a = star's age = frame - 4 * star
+	ld a, b
+	add a
+	add a
+	ld e, a
+	ld a, c
+	sub e
+	jr c, .next_star ; not here yet
+	cp SHINY_SPARKLE_STAR_FRAMES
+	call c, .DrawStar
+.next_star
+	inc b
+	ld a, b
+	cp 8
+	jr c, .star_loop
+
+	push bc
+	call DelayFrame
+	pop bc
+	inc c
+	ld a, c
+	cp 8 * 4 + 32
+	jr c, .loop
+	jp ClearSprites
+
+.DrawStar:
+; a = age, b = star, d = palette, hl = OAM
+	push bc
+	push de
+	srl a
+	srl a
+	ld e, a ; frame of Frameset_Sparkle: big, small, smaller, small, smaller
+	push hl
+	ld a, b
+	add a
+	ld c, a
+	ld b, 0
+	ld hl, .StarOffsets
+	add hl, bc
+	ld a, [hli]
+	add SHINY_SPARKLE_X
+	ld c, a
+	ld a, [hl]
+	add SHINY_SPARKLE_Y
+	ld b, a
+	pop hl
+	ld a, e
+	and a
+	jr z, .big
+
+	and 1
+	xor 1
+	add SHINY_SPARKLE_TILE
+	ld e, a
+	ld a, b
+	sub 4
+	ld [hli], a ; y
+	ld a, c
+	sub 4
+	ld [hli], a ; x
+	ld a, e
+	ld [hli], a ; tile
+	ld a, d
+	ld [hli], a ; attributes
+	pop de
+	pop bc
+	ret
+
+.big
+; four mirrored quarters
+	ld a, b
+	sub 8
+	ld b, a
+	ld a, c
+	sub 8
+	ld c, a
+	ld e, 0
+	call .PutBigQuarter
+	ld a, c
+	add 8
+	ld c, a
+	ld e, X_FLIP
+	call .PutBigQuarter
+	ld a, b
+	add 8
+	ld b, a
+	ld e, X_FLIP | Y_FLIP
+	call .PutBigQuarter
+	ld a, c
+	sub 8
+	ld c, a
+	ld e, Y_FLIP
+	call .PutBigQuarter
+	pop de
+	pop bc
+	ret
+
+.PutBigQuarter:
+	ld a, b
+	ld [hli], a ; y
+	ld a, c
+	ld [hli], a ; x
+	ld a, SHINY_SPARKLE_TILE + 6
+	ld [hli], a ; tile
+	ld a, d
+	or e
+	ld [hli], a ; attributes
+	ret
+
+.StarOffsets:
+; x, y: a circle of radius 16, as an enemy's shiny sparkle in battle
+	db -16,   0
+	db -11,  11
+	db   0,  16
+	db  11,  11
+	db  16,   0
+	db  11, -11
+	db   0, -16
+	db -11, -11
+
+.FlickerPal:
+; PAL_BATTLE_OB_YELLOW, a shade lighter
+	RGB 31, 31, 31
+	RGB 31, 31, 31
+	RGB 31, 31, 07
+	RGB 31, 16, 01
+
+ShinySparkleGFX:
+INCBIN "gfx/battle_anims/speed.2bpp", 0, 7 * LEN_2BPP_TILE

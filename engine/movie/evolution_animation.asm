@@ -167,7 +167,8 @@ EvolutionAnimation:
 
 .ShinyBerryAnimation:
 ; A Shiny Berry's mon (see ShinyBerry_MakeShiny) animates with its cry, then
-; turns shiny as balls of light fly out, then animates again.
+; turns shiny as balls of light fly out, sparkles like a shiny in battle, then
+; animates again.
 ; Its animated pic is the one loaded at tile 0 (the same species).
 	xor a
 	ldh [hGraphicStartTile], a
@@ -217,6 +218,7 @@ EvolutionAnimation:
 	ld [wEvolutionCanceled], a
 	call .PlayEvolvedSFX
 	farcall ClearSpriteAnims
+	farcall ShinyBerry_Sparkle
 
 	call .check_statused
 	ret c
