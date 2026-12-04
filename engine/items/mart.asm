@@ -797,7 +797,13 @@ SellMenu:
 	farcall _CheckTossableItem
 	ld a, [wItemAttributeValue]
 	and a
-	jr z, .okay_to_sell
+	jr nz, .cant_sell
+; Items without a price (the Shiny Berry) can't be sold either.
+	farcall GetItemPrice
+	ld a, d
+	or e
+	jr nz, .okay_to_sell
+.cant_sell
 	ld hl, MartCantBuyText
 	call PrintText
 	and a
