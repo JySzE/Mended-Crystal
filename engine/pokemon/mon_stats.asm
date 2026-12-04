@@ -176,6 +176,51 @@ GetGender:
 	ld a, BANK(sBox)
 	call z, OpenSRAM
 
+; Shiny DVs only leave Attack DV bits 0, 2 and 3 free, so a shiny's gender
+; comes from those instead, letting both genders be shiny at the usual ratio
+; (the Shiny Berry relies on this):
+; ~(Atk DV bit 0 ^ bit 2 ^ bit 3) << 2 | ~(Atk DV bit 2) << 1 | ~(Atk DV bit 3)
+; (an Attack DV of 15 is the most female)
+	call .IsShiny
+	jr nc, .not_shiny
+	ld a, [hl]
+	swap a
+	and $f
+	ld c, a ; Attack DV
+	srl a
+	srl a
+	xor c
+	ld b, a ; bit 0 = bit 0 ^ bit 2
+	ld a, c
+	srl a
+	srl a
+	srl a
+	xor b
+	cpl
+	and 1
+	ld b, a ; ~(bit 0 ^ bit 2 ^ bit 3)
+	ld a, c
+	rrca
+	rrca
+	and 1
+	xor 1
+	sla b
+	or b
+	ld b, a ; ... | ~bit 2
+	ld a, c
+	rrca
+	rrca
+	rrca
+	and 1
+	xor 1
+	sla b
+	or b ; ... | ~bit 3
+	swap a
+	add a
+	ld b, a ; same scale as below
+	jr .got_gender_bits
+
+.not_shiny
 ; Attack DV
 	ld a, [hl]
 	cpl
@@ -201,6 +246,7 @@ GetGender:
 	swap a
 	ld b, a   ; ~(Atk DV & 1) << 1 | (Def DV & 1) << 2 | ~(Spc DV & 1) << 3
 
+.got_gender_bits
 ; Close SRAM if we were dealing with a sBoxMon.
 	ld a, [wMonType]
 	cp BOXMON
@@ -244,6 +290,26 @@ GetGender:
 
 .Genderless:
 	scf
+	ret
+
+.IsShiny:
+; Return carry if the DVs at hl are shiny (see CheckShininess).
+	ld a, [hl]
+	and SHINY_ATK_MASK << 4
+	ret z
+	ld a, [hl]
+	and %1111
+	cp SHINY_DEF_DV
+	jr nz, .not_shiny_dvs
+	inc hl
+	ld a, [hld]
+	cp SHINY_SPD_DV << 4 | SHINY_SPC_DV
+	jr nz, .not_shiny_dvs
+	scf
+	ret
+
+.not_shiny_dvs
+	and a
 	ret
 
 ListMovePP:
