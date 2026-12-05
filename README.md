@@ -26,6 +26,10 @@ Here’s a summary of the features and improvements:
 - [New battle text to clarify status move misses and fails.](https://github.com/pret/pokecrystal/wiki/Make-new-battle-text-to-distinguish-status-move-misses-and-fails)
 - [Modify existing gender formula.](https://github.com/pret/pokecrystal/wiki/Modify-existing-gender-formula)
 - [Link Cord for trade evolutions available at Goldenrod Dept. Store.](https://github.com/UberMedic7/patched-crystal/blob/c0f43e61025627343a8153f11653817ebd9623cc/data/items/marts.asm#L127)
+- Headbutt trees no longer depend on your Trainer ID.
+  - Every tree now has a 60% chance of an encounter, and 1 in 5 encounters use the tree's rare table.
+  - Previously each tree's odds were hidden and set by its location and your Trainer ID, so half of all trees almost never had anything.
+  - See the [Encounters & Evolutions guide](Encounters%20&%20Evolutions.md#headbutt-trees) for every tree's Pokémon and chances.
 - [Smashing rocks now yields items, including fossils.](https://github.com/pret/pokecrystal/wiki/Smashing-rocks-has-a-chance-to-contain-items)
 - [New battle rewards from Battle Tower and Buena’s Password.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/maps/BattleTower1F.asm)
 - Added an opponent taunt after a white out in any battle.
@@ -77,6 +81,7 @@ Here’s a summary of the features and improvements:
 - New item: Shiny Berry.
   - 1 in 256 chance to find one when picking Berries or Apricorns (empty tree never gives one).
   - Use it on a party Pokémon to make it shiny.
+  - A Pokémon that's asleep, frozen or fainted won't move or cry during the Shiny Berry scene (it still turns shiny and sparkles), the same as on its stats screen.
   - The Pokémon keeps its gender, its HP DV becomes 8, and its Attack DV stays as close as possible to what it was.
   - Has no effect on eggs, Unown or Pokémon that are already shiny.
   - Can't be sold.

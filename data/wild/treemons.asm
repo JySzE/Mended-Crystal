@@ -117,12 +117,11 @@ TreeMonSet_Forest:
 	db  5, BEEDRILL,   15
 	db -1
 ; rare
-	db 50, HOOTHOOT,   15
-	db 15, CATERPIE,   15
-	db 15, WEEDLE,     15
-	db 10, HOOTHOOT,   15
-	db  5, METAPOD,    15
-	db  5, KAKUNA,     15
+	db 40, HOOTHOOT,   15
+	db 15, BUTTERFREE, 15
+	db 15, BEEDRILL,   15
+	db 15, HERACROSS,  15
+	db 15, HERACROSS,  15
 	db -1
 
 TreeMonSet_Rock:

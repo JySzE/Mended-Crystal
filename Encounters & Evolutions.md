@@ -39,6 +39,87 @@ Omanyte, Kabuto and Aerodactyl's can be found by collecting their fossils.
 
 Fossils can be found by smashing rocks and revived at the Ruins of Alph Research Center.
 
+## Headbutt Trees
+
+Every Headbutt tree has a 60% chance of an encounter (it no longer depends on your Trainer ID). All tree Pokemon are level 15.
+
+### City / Canyon
+
+**Areas:** New Bark Town, Cherrygrove, Violet, Goldenrod, Olivine, Ecruteak, Mahogany, Blackthorn, Cianwood, Silver Cave Outside, Routes 28, 40, 41, 44, 45, 46
+
+|  **Pokemon**  |  **Chance**  |
+|:-------------:|:------------:|
+|    Spearow    |    44.4%     |
+|     Aipom     |     12%      |
+|   Heracross   |     3.6%     |
+
+### Town
+
+**Areas:** Azalea Town, Routes 33, 42
+
+|  **Pokemon**  |  **Chance**  |
+|:-------------:|:------------:|
+|    Spearow    |    37.2%     |
+|     Aipom     |     12%      |
+|     Ekans     |     7.2%     |
+|   Heracross   |     3.6%     |
+
+### Route
+
+**Areas:** Routes 29, 30, 31, 34, 35, 36, 37, 38, 39
+
+|  **Pokemon**  |  **Chance**  |
+|:-------------:|:------------:|
+|    Hoothoot   |     30%      |
+|   Exeggcute   |     12%      |
+|    Spinarak   |     7.2%     |
+|     Ledyba    |     7.2%     |
+|     Pineco    |     3.6%     |
+
+### Routes 26, 27 & 32
+
+**Areas:** Routes 26, 27, 32
+
+|  **Pokemon**  |  **Chance**  |
+|:-------------:|:------------:|
+|    Hoothoot   |    37.2%     |
+|   Exeggcute   |     12%      |
+|     Ekans     |     7.2%     |
+|     Pineco    |     3.6%     |
+
+### Lake
+
+**Areas:** Lake of Rage, Route 43
+
+|  **Pokemon**  |  **Chance**  |
+|:-------------:|:------------:|
+|    Hoothoot   |    37.2%     |
+|   Exeggcute   |     12%      |
+|    Venonat    |     7.2%     |
+|     Pineco    |     3.6%     |
+
+### Forest
+
+**Areas:** Ilex Forest
+
+|  **Pokemon**  |  **Chance**  |
+|:-------------:|:------------:|
+|    Hoothoot   |    28.8%     |
+|     Pineco    |    14.4%     |
+|    Noctowl    |     4.8%     |
+|   Butterfree  |     4.2%     |
+|    Beedrill   |     4.2%     |
+|   Heracross   |     3.6%     |
+
+## Rock Smash
+
+Smashing a rock has a 40% chance of an encounter in Cianwood City, Route 40, Dark Cave (Violet City Entrance) and Slowpoke Well B1F. Both Pokemon are level 20.
+
+|  **Pokemon**  |  **Chance**  |
+|:-------------:|:------------:|
+|     Krabby    |     36%      |
+|    Shuckle    |      4%      |
+
 ## Kanto Legendaries
 
 | **Pokemon** |   **Route**  | **Requires** |
