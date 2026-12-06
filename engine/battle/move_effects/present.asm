@@ -1,5 +1,4 @@
 BattleCommand_Present:
-; BUG: Present damage is incorrect in link battles (see docs/bugs_and_glitches.md)
 	push bc
 	push de
 
