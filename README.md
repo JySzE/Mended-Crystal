@@ -26,21 +26,25 @@ Here’s a summary of the features and improvements:
 - [New battle text to clarify status move misses and fails.](https://github.com/pret/pokecrystal/wiki/Make-new-battle-text-to-distinguish-status-move-misses-and-fails)
 - [Modify existing gender formula.](https://github.com/pret/pokecrystal/wiki/Modify-existing-gender-formula)
 - [Link Cord for trade evolutions available at Goldenrod Dept. Store.](https://github.com/UberMedic7/patched-crystal/blob/c0f43e61025627343a8153f11653817ebd9623cc/data/items/marts.asm#L127)
-- Headbutt trees no longer depend on your Trainer ID.
-  - Every tree now has a 60% chance of an encounter, and 1 in 5 encounters use the tree's rare table.
-  - Previously each tree's odds were hidden and set by its location and your Trainer ID, so half of all trees almost never had anything.
-  - See the [Encounters & Evolutions guide](Encounters%20&%20Evolutions.md#headbutt-trees) for every tree's Pokémon and chances.
 - [Smashing rocks now yields items, including fossils.](https://github.com/pret/pokecrystal/wiki/Smashing-rocks-has-a-chance-to-contain-items)
 - [New battle rewards from Battle Tower and Buena’s Password.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/maps/BattleTower1F.asm)
-- Added an opponent taunt after a white out in any battle.
+- Opponents now taunt you after a white out in any battle.
 - [New Berry Pocket for Berries and Apricorns.](https://github.com/pret/pokecrystal/wiki/Add-a-new-Pack-pocket#10-update-the-crystal-only-pack-engine)
-- [Move Relearner NPC added.](https://github.com/pret/pokecrystal/wiki/Add-a-Move-Reminder)
+- [Move Relearner NPC.](https://github.com/pret/pokecrystal/wiki/Add-a-Move-Reminder)
 - [Correct grammar for plural trainers like Twins.](https://github.com/pret/pokecrystal/wiki/Correct-grammar-for-plural-trainers-like-Twins)
 - [Show move names when you receive or buy a TM or HM.](https://github.com/pret/pokecrystal/wiki/Show-move-names-for-TMs-and-HMs-when-receiving-or-buying)
 - [Reviving Pokemon from Fossils.](https://github.com/pret/pokecrystal/wiki/Reviving-Pok%C3%A9mon-from-Fossils-(Gen-I))
 - [Lottery Corner generates a lucky number daily instead of weekly.](https://github.com/pret/pokecrystal/wiki/Make-the-Lottery-Corner-generate-a-lucky-number-daily-instead-of-weekly)
 - [Short beeping noise for low HP.](https://github.com/pret/pokecrystal/wiki/Short-beeping-noise-for-low-HP)
 - [Gym Leaders rematchs after you gain access to MT. Silver.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/data/trainers/parties.asm)
+- <details>
+  <summary>Headbutt trees no longer depend on your Trainer ID.</summary>
+  <ul>
+    <li>Every tree now has a 60% chance of an encounter, and 1 in 5 encounters use the tree's rare table.</li>
+    <li>Previously each tree's odds were hidden and set by its location and your Trainer ID, so half of all trees almost never had anything.</li>
+    <li>See the <a href="Encounters%20%26%20Evolutions.md#headbutt-trees">Encounters &amp; Evolutions guide</a> for every tree's Pokémon and chances.</li>
+  </ul>
+  </details>
 
 ### Convenience Features
 
@@ -48,47 +52,70 @@ Here’s a summary of the features and improvements:
 - [Simplified clock reset (Down + B at title screen).](https://github.com/pret/pokecrystal/wiki/Simplify-the-Clock-Reset-Procedure)
 - [Instant text scrolling speed set as new default.](https://github.com/pret/pokecrystal/wiki/Add-a-new-text-scrolling-speed)
 - Optional 2× battle sequence speed setting (1× or 2×), configurable in the Options menu.
-- Type chart in battle (hold Select on the FIGHT / PKMN / PACK / RUN menu).
-  - Shows every type matchup, with attacking types as rows and defending types as columns.
-  - The opponent's types are highlighted as yellow columns.
-  - Your Pokémon's types are highlighted as orange rows.
-  - Where your row meets the opponent's column, any 2×, ½× or 0× cell flashes with a red outline.
-  - Let go of Select to close the chart and return to the battle menu.
 - Press B on the FIGHT / PKMN / PACK / RUN menu to move the cursor straight to RUN.
-- Quick ball throw in wild battles (press Start on the FIGHT / PKMN / PACK / RUN menu).
-  - After you throw a ball, it appears in the bottom-left box with how many you have left.
-  - Press Start to throw another of the same ball without opening the Pack.
-  - If you run out of Poké Balls, Great Balls or Ultra Balls, it moves up to the next better one you have, and never back down or to a Master Ball.
-  - Kurt's balls and the Master Ball are only repeated while you have them; once they run out, the icon goes away until you throw another ball.
-  - The ball is forgotten when the battle ends.
-- Move effectiveness on the move menu.
-  - The move info box shows ×4, ×2, ×1, ×½, ×¼ or ×0 against the opponent, colored green for good, black for neutral and red for bad.
-  - Hidden Power uses its real type.
-  - Fixed-damage moves (Seismic Toss, Night Shade, Dragon Rage, Sonic Boom, Super Fang, Psywave, OHKO moves) show ×1, or ×0 if the opponent is immune.
-  - Nothing is shown for status moves, Counter, Mirror Coat, Future Sight or Beat Up.
 - [Removed save delay (overwrite confirmation retained).](https://github.com/pret/pokecrystal/wiki/Remove-the-artificial-save-delay)
 - [Automatically reuse Repel.](https://github.com/pret/pokecrystal/wiki/Automatically-reuse-Repel)
 - [Change the speed of healing at a Pokemon Center.](https://github.com/pret/pokecrystal/wiki/Speed-up-Pok%C3%A9mon-Center-Healing#2-speed-up-pok%C3%A9ball-animation)
 - Make ALL eggs 30% easier to hatch.
-- The Day Care finds eggs faster, with odds based on later generations (Ditto counts as a different species).
-  - Same species, different trainer: 70% per check (was 31%), about 260 steps per egg (was ~485).
-  - Same species, same trainer, or different species, different trainer: 50% (was 16% / 12%), about 335 steps (was ~895 / ~1,170).
-  - Different species, same trainer: 30% (was 4%), about 505 steps (was ~3,365).
-- Shuckle Berry Juice alert.
-  - When Shuckle turns its held Berry into Berry Juice, you're told once the battle and any event after it are over.
-  - If you have a Berry in the Pack, you're asked whether to give Shuckle another one (the Berry Juice goes to the Pack).
-  - Not shown after beating Lance or Red, since those go to the credits.
-- New item: Shiny Berry.
-  - 1 in 256 chance to find one when picking Berries or Apricorns (empty tree never gives one).
-  - Use it on a party Pokémon to make it shiny.
-  - A Pokémon that's asleep, frozen or fainted won't move or cry during the Shiny Berry scene (it still turns shiny and sparkles), the same as on its stats screen.
-  - The Pokémon keeps its gender, its HP DV becomes 8, and its Attack DV stays as close as possible to what it was.
-  - Has no effect on eggs, Unown or Pokémon that are already shiny.
-  - Can't be sold.
 - Shiny Pokémon can now be either gender.
-- [Pokemon can now use Field moves without learning them.](https://github.com/pret/pokecrystal/wiki/Allow-using-a-field-move-if-the-Pokemon-can-learn-it)
 - <details>
-  <summary>Field move details</summary>
+  <summary>Type chart in battle (hold Select on the FIGHT / PKMN / PACK / RUN menu).</summary>
+  <ul>
+    <li>Shows every type matchup, with attacking types as rows and defending types as columns.</li>
+    <li>The opponent's types are highlighted as yellow columns.</li>
+    <li>Your Pokémon's types are highlighted as orange rows.</li>
+    <li>Where your row meets the opponent's column, any 2×, ½× or 0× cell flashes with a red outline.</li>
+    <li>Let go of Select to close the chart and return to the battle menu.</li>
+  </ul>
+  </details>
+- <details>
+  <summary>Quick ball throw in wild battles (press Start on the FIGHT / PKMN / PACK / RUN menu).</summary>
+  <ul>
+    <li>After you throw a ball, it appears in the bottom-left box with how many you have left.</li>
+    <li>Press Start to throw another of the same ball without opening the Pack.</li>
+    <li>If you run out of Poké Balls, Great Balls or Ultra Balls, it moves up to the next better one you have, and never back down or to a Master Ball.</li>
+    <li>Kurt's balls and the Master Ball are only repeated while you have them; once they run out, the icon goes away until you throw another ball.</li>
+    <li>The ball is forgotten when the battle ends.</li>
+  </ul>
+  </details>
+- <details>
+  <summary>Move effectiveness on the move menu.</summary>
+  <ul>
+    <li>The move info box shows ×4, ×2, ×1, ×½, ×¼ or ×0 against the opponent, colored green for good, black for neutral and red for bad.</li>
+    <li>Hidden Power uses its real type.</li>
+    <li>Fixed-damage moves (Seismic Toss, Night Shade, Dragon Rage, Sonic Boom, Super Fang, Psywave, OHKO moves) show ×1, or ×0 if the opponent is immune.</li>
+    <li>Nothing is shown for status moves, Counter, Mirror Coat, Future Sight or Beat Up.</li>
+  </ul>
+  </details>
+- <details>
+  <summary>The Day Care finds eggs faster, with odds based on later generations (Ditto counts as a different species).</summary>
+  <ul>
+    <li>Same species, different trainer: 70% per check (was 31%), about 260 steps per egg (was ~485).</li>
+    <li>Same species, same trainer, or different species, different trainer: 50% (was 16% / 12%), about 335 steps (was ~895 / ~1,170).</li>
+    <li>Different species, same trainer: 30% (was 4%), about 505 steps (was ~3,365).</li>
+  </ul>
+  </details>
+- <details>
+  <summary>Shuckle Berry Juice alert.</summary>
+  <ul>
+    <li>When Shuckle turns its held Berry into Berry Juice, you're told once the battle and any event after it are over.</li>
+    <li>If you have a Berry in the Pack, you're asked whether to give Shuckle another one (the Berry Juice goes to the Pack).</li>
+    <li>Not shown after beating Lance or Red, since those go to the credits.</li>
+  </ul>
+  </details>
+- <details>
+  <summary>New item: Shiny Berry.</summary>
+  <ul>
+    <li>1 in 256 chance to find one when picking Berries or Apricorns (empty tree never gives one).</li>
+    <li>Use it on a party Pokémon to make it shiny.</li>
+    <li>A Pokémon that's asleep, frozen or fainted won't move or cry during the Shiny Berry scene (it still turns shiny and sparkles), the same as on its stats screen.</li>
+    <li>The Pokémon keeps its gender, its HP DV becomes 8, and its Attack DV stays as close as possible to what it was.</li>
+    <li>Has no effect on eggs, Unown or Pokémon that are already shiny.</li>
+    <li>Can't be sold.</li>
+  </ul>
+  </details>
+- <details>
+  <summary><a href="https://github.com/pret/pokecrystal/wiki/Allow-using-a-field-move-if-the-Pokemon-can-learn-it">Pokemon can now use Field moves without learning them.</a></summary>
   <ul>
     <li>Requires you to have the HM or TM + the required badge and situation to use field moves.</li>
     <li>Requires you to have a Pokémon in the party that can learn the TM or HM.</li>
@@ -98,15 +125,13 @@ Here’s a summary of the features and improvements:
     <li>For example, Headbutt will not show up in the Pokémon submenu and only requires you to have the TM and a Pokémon in the party that can learn it. Simply go up to a tree and press 'A'.</li>
     <li>You are still free to teach your Pokémon any TM or HM field move you want! This feature is simply a nice way to avoid wasting a move slot or keeping an HM slave in your team.</li>
   </ul>
-</details>
+  </details>
 
 ## 3. Cosmetic Changes
 
 - Altered title screen.
 - Updated generic Pokémon sprites (indoor and outdoor).
 - [Color Pokemon pictures shown in overworld.](https://github.com/pret/pokecrystal/wiki/Color-Pok%C3%A9mon-pictures-shown-in-overworld)
-- [New party menu icons.](https://github.com/pret/pokecrystal/wiki/Add-a-new-party-menu-icon)
-  - [Icons from SoupPotato's Sour Crystal.](https://github.com/SoupPotato/Sourcrystal/tree/master/gfx/icons)
 - [Party menu icons colored by species.](https://github.com/pret/pokecrystal/wiki/Color-party-menu-icons-by-species)
 - [New Lapras surfing sprite by DamienDoury.](https://github.com/DamienDoury/pokecrystal/blob/master/gfx/sprites/surf.png)
 - [Unique colors for each Poké Ball thrown.](https://github.com/pret/pokecrystal/wiki/Use-unique-colors-for-each-thrown-Pok%C3%A9-Ball)
@@ -119,6 +144,12 @@ Here’s a summary of the features and improvements:
 - [Tiles are now still animated even if a text box is open.](https://github.com/pret/pokecrystal/wiki/Tips-and-tricks#animate-tiles-even-when-textboxes-are-open)
 - [Display more information on the move screen.](https://github.com/pret/pokecrystal/wiki/Display-more-information-on-the-move-screen)
 - [Add 4th Stats Page [Met, DVs, Hidden Power] Thanks getkosiorekt.](https://github.com/pret/pokecrystal/wiki/Add-a-fourth-stats-page)
+- <details>
+  <summary><a href="https://github.com/pret/pokecrystal/wiki/Add-a-new-party-menu-icon">New party menu icons.</a></summary>
+  <ul>
+    <li><a href="https://github.com/SoupPotato/Sourcrystal/tree/master/gfx/icons">Icons from SoupPotato's Sour Crystal.</a></li>
+  </ul>
+  </details>
 
 ## 4. Balance Adjustments
 
@@ -148,10 +179,12 @@ Here’s a summary of the features and improvements:
     <li>Ditto will not transform if the opponent is already transformed or is in the middle of Fly or Dig. It stays as Ditto and can still use Transform manually.</li>
     <li>Two Dittos cannot transform into each other. Using Transform will fail until it runs out of PP, and then Ditto is forced to use Struggle.</li>
   </ul>
-</details>
+  </details>
 
 ### Wild Levels
 
+- Lapras wild level is now 30.
+- Eevee you receive in goldenrod is now level 15 instead of 20.
 - <details>
   <summary>Johto Grass Mons.</summary>
   <table>
@@ -215,8 +248,7 @@ Here’s a summary of the features and improvements:
       </tr>
     </tbody>
   </table>
-</details>
-
+  </details>
 - <details>
   <summary>Johto Water Mons.</summary>
   <table>
@@ -253,8 +285,7 @@ Here’s a summary of the features and improvements:
       </tr>
     </tbody>
   </table>
-</details>
-
+  </details>
 - <details>
   <summary>Kanto Grass Mons.</summary>
   <table>
@@ -295,8 +326,7 @@ Here’s a summary of the features and improvements:
       </tr>
     </tbody>
   </table>
-</details>
-
+  </details>
 - <details>
   <summary>Kanto Water Mons.</summary>
   <table>
@@ -321,8 +351,7 @@ Here’s a summary of the features and improvements:
       </tr>
     </tbody>
   </table>
-</details>
-
+  </details>
 - <details>
   <summary>Johto Grass Swarm Mons.</summary>
   <table>
@@ -343,8 +372,7 @@ Here’s a summary of the features and improvements:
       </tr>
     </tbody>
   </table>
-</details>
-
+  </details>
 - <details>
   <summary>Johto Tree Mons.</summary>
   <table>
@@ -365,15 +393,11 @@ Here’s a summary of the features and improvements:
       </tr>
     </tbody>
   </table>
-</details>
-
-- Lapras wild level is now 30.
-- Eevee you receive in goldenrod is now level 15 instead of 20.
+  </details>
 
 ### Trainer Levels
 
 - [Johto & Kanto Gyms, Rival, E4, & Red All got level increases, smaller teams were given a new addition to make it more consistent.](/data/trainers/parties.asm)
-
 - <details>
   <summary>All random trainers.</summary>
   <table>
@@ -427,7 +451,7 @@ Here’s a summary of the features and improvements:
       </tr>
     </tbody>
   </table>
-</details>
+  </details>
 
 ## 5. Special Events & Encounters
 
@@ -443,20 +467,17 @@ Here’s a summary of the features and improvements:
 - <details>
   <summary>Where do I find fossil Pokemon?</summary>
   <p>You can find fossils by smashing rocks with Rock Smash! You can then revive said fossils using an NPC inside the Ruins of Alph Research Center!</p>
-</details>
-
+  </details>
 - <details>
   <summary>Is it possible to Trade & Battle in this?</summary>
   <p>Yes! But it requires 2 copies of Mended Crystal to work properly, it will not work with vanilla copies or other ROM hacks.</p>
-</details>
-
+  </details>
 - <details>
   <summary>Are you planning to add more to this ROM hack?</summary>
   <p>I plan to add more features as the pret wiki updates with additional quality of life improvements, but only if they seem worthwhile.</p>
   <p>If you encounter any bugs or have suggestions, feel free to submit a pull request, and I will review it.</p>
   <p>As long as the changes maintain the overall feel of Generation 2, I’m open to adding more!</p>
-</details>
-
+  </details>
 - <details>
   <summary>What item are found from smashing rocks?</summary>
   <ul>
@@ -471,8 +492,7 @@ Here’s a summary of the features and improvements:
     <li>Brick Piece</li>
     <li>Pearl</li>
   </ul>
-</details>
-
+  </details>
 - <details>
   <summary>What rewards can I get from the Battle Tower?</summary>
   <ul>
@@ -496,8 +516,7 @@ Here’s a summary of the features and improvements:
     <li>Normal Box x1</li>
     <li>Gorgeous Box x1</li>
   </ul>
-</details>
-
+  </details>
 - <details>
   <summary>What are Buena's Password Rewards?</summary>
   <ul>
@@ -509,7 +528,7 @@ Here’s a summary of the features and improvements:
     <li>8 Blue Card points: Silver Leaf</li>
     <li>9 Blue Card points: Mysteryberry, Gold Berry, Berry Juice, Lucky Punch, Mirage Mail</li>
   </ul>
-</details>
+  </details>
 
 
 ### Guides
