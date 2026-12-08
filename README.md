@@ -149,6 +149,7 @@ Here’s a summary of the features and improvements:
 - [Display more information on the move screen.](https://github.com/pret/pokecrystal/wiki/Display-more-information-on-the-move-screen)
 - [Add 4th Stats Page [Met, DVs, Hidden Power] Thanks getkosiorekt.](https://github.com/pret/pokecrystal/wiki/Add-a-fourth-stats-page)
 - Restored the original Japanese sprites for Beauty, Fisher, Medium, Sage, and Swimmer♀.
+- Restored the original Japanese Jynx sprites and shiny colors.
 - <details>
   <summary><a href="https://github.com/pret/pokecrystal/wiki/Add-a-new-party-menu-icon">New party menu icons.</a></summary>
   <ul>
