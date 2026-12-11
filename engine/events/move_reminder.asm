@@ -226,10 +226,14 @@ GetRemindableMoves:
 	; and attack address from the "EvosAttacksPointers"
 	; table that is located in another bank. This is the
 	; list of evolutions and learnset of every Pokémon.
+; This repeats for each earlier evolution of the Pokémon, so it
+; can also relearn moves from its pre-evolutions.
+.species_loop
 	ld a, [wCurPartySpecies]
 	dec a
 	push bc
 	ld c, a
+	ld b, 0
 	ld hl, EvosAttacksPointers
 	add hl, bc
 	add hl, bc
@@ -276,6 +280,8 @@ GetRemindableMoves:
 	ld c, a
 	call CheckAlreadyInList
 	jr c, .loop_moves
+	call CheckMoveLearnedLater
+	jr c, .loop_moves
 	call CheckPokemonAlreadyKnowsMove
 	jr c, .loop_moves
 	ld a, c
@@ -293,6 +299,13 @@ GetRemindableMoves:
 ; Which is the move list.
 .done
 	pop bc
+; Move on to the pre-evolution, if there is one.
+	push bc
+	push de
+	callfar GetPreEvolution
+	pop de
+	pop bc
+	jr c, .species_loop
 	pop af
 	ld [wCurPartySpecies], a
 	ld a, b
@@ -319,6 +332,57 @@ CheckAlreadyInList:
 .nope
 	pop hl
 	and a
+	ret
+
+; Checks if the Pokémon's current species learns move c
+; at a higher level than it is now. A pre-evolution's move
+; can't be relearned early this way. Returns carry if so.
+CheckMoveLearnedLater:
+	push bc
+	push de
+	push hl
+	ld e, c
+	ld a, MON_SPECIES
+	call GetPartyParamLocation
+	ld a, [hl]
+	dec a
+	ld c, a
+	ld b, 0
+	ld hl, EvosAttacksPointers
+	add hl, bc
+	add hl, bc
+	ld a, BANK(EvosAttacksPointers)
+	call GetFarWord
+.skip_evos
+	ld a, BANK("Evolutions and Attacks")
+	call GetFarByte
+	inc hl
+	and a
+	jr nz, .skip_evos
+.loop
+	ld a, BANK("Evolutions and Attacks")
+	call GetFarByte
+	inc hl
+	and a
+	jr z, .no ; not in the learnset
+	ld d, a
+	ld a, BANK("Evolutions and Attacks")
+	call GetFarByte
+	inc hl
+	cp e
+	jr nz, .loop
+; learnsets are in level order, so this is the lowest level it's learned at
+	ld a, [wCurPartyLevel]
+	cp d
+	jr nc, .no
+	scf
+	jr .done
+.no
+	and a
+.done
+	pop hl
+	pop de
+	pop bc
 	ret
 
 ; Checks if a Pokémon already knows a move. This
