@@ -32,7 +32,7 @@ SilverCaveRoom1_MapScripts:
 	
 Mewtwo:
 	faceplayer
-	cry PARAS
+	cry MEWTWO
 	opentext
 	writetext MewtwoText
 	pause 15
@@ -44,7 +44,7 @@ Mewtwo:
     disappear SILVERCAVEROOM1_MEWTWO
     reloadmapafterbattle
 	pause 15
-	cry PARAS
+	cry MEW
 	opentext
 	writetext WildMewText
 	pause 30

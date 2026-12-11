@@ -69,7 +69,7 @@ Red:
 	
 Mew:
 	faceplayer
-	cry PARAS
+	cry MEW
 	opentext
 	writetext MewText
 	pause 15
