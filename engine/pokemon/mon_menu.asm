@@ -179,6 +179,10 @@ SwitchPartyMons:
 	call SetPalettes
 	call DelayFrame
 
+; Select also picks where to move the Pokemon
+	ld a, [wMenuJoypadFilter]
+	or SELECT
+	ld [wMenuJoypadFilter], a
 	farcall PartyMenuSelect
 	bit 1, b
 	jr c, .DontSwitch

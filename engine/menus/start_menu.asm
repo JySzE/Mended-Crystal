@@ -516,10 +516,23 @@ StartMenu_Pokemon:
 	call WaitBGMap
 	call SetPalettes ; load regular palettes?
 	call DelayFrame
+; Select on a Pokemon starts moving it, like SWITCH in its submenu
+	ld a, [wMenuJoypadFilter]
+	or SELECT
+	ld [wMenuJoypadFilter], a
 	farcall PartyMenuSelect
 	jr c, .return ; if cancelled or pressed B
 
+	ldh a, [hJoyLast]
+	and A_BUTTON | SELECT
+	cp SELECT
+	jr nz, .submenu
+	call SwitchPartyMons
+	jr .got_action
+
+.submenu
 	call PokemonActionSubmenu
+.got_action
 	cp 3
 	jr z, .menu
 	cp 0

@@ -704,7 +704,7 @@ PartyMenuSelect:
 	ld b, a
 	ld a, [wMenuCursorY] ; menu selection?
 	cp b
-	jr z, .exitmenu ; CANCEL
+	jr z, .cancel
 	ld [wPartyMenuCursor], a
 	ldh a, [hJoyLast]
 	ld b, a
@@ -726,6 +726,12 @@ PartyMenuSelect:
 	and a
 	ret
 
+.cancel
+; Select does nothing on CANCEL
+	ldh a, [hJoyLast]
+	and A_BUTTON | B_BUTTON | SELECT
+	cp SELECT
+	jr z, PartyMenuSelect
 .exitmenu
 	ld de, SFX_READ_TEXT_2
 	call PlaySFX
