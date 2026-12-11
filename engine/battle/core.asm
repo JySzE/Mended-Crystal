@@ -3693,6 +3693,14 @@ TryToRunAwayFromBattle:
 	dec a
 	jp nz, .cant_run_from_trainer
 
+; can't run from a wild shiny Pokemon
+	push hl
+	push de
+	call BattleCheckEnemyShininess
+	pop de
+	pop hl
+	jp c, .cant_escape
+
 	ld a, [wEnemySubStatus5]
 	bit SUBSTATUS_CANT_RUN, a
 	jp nz, .cant_escape
