@@ -200,7 +200,7 @@ CherrygroveEvolutionSpeechHouse_Blocks:
 Route30BerryHouse_Blocks:
 	INCBIN "maps/House1.blk"
 
-SafariZoneFuchsiaGateBeta_Blocks:
+SafariZoneGate_Blocks:
 Route19FuchsiaGate_Blocks:
 Route43MahoganyGate_Blocks:
 Route43Gate_Blocks:
@@ -1045,5 +1045,31 @@ BetaBlank_Blocks: ; unreferenced
 
 GoldenrodDeptStoreRoof_Blocks:
 	INCBIN "maps/GoldenrodDeptStoreRoof.blk"
+
+ENDSECTION
+
+
+SECTION "Map Blocks 4", ROMX
+
+SafariZoneCenter_Blocks:
+	INCBIN "maps/SafariZoneCenter.blk"
+
+SafariZoneEast_Blocks:
+	INCBIN "maps/SafariZoneEast.blk"
+
+SafariZoneNorth_Blocks:
+	INCBIN "maps/SafariZoneNorth.blk"
+
+SafariZoneWest_Blocks:
+	INCBIN "maps/SafariZoneWest.blk"
+
+SafariZoneCenterRestHouse_Blocks:
+SafariZoneEastRestHouse_Blocks:
+SafariZoneNorthRestHouse_Blocks:
+SafariZoneWestRestHouse_Blocks:
+	INCBIN "maps/SafariZoneRestHouse.blk"
+
+SafariZoneSecretHouse_Blocks:
+	INCBIN "maps/SafariZoneSecretHouse.blk"
 
 ENDSECTION

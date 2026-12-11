@@ -35,8 +35,8 @@ SafariZoneOfficeSign:
 WardensHomeSign:
 	jumptext WardensHomeSignText
 
-SafariZoneClosedSign:
-	jumptext SafariZoneClosedSignText
+SafariZoneSign:
+	jumptext SafariZoneSignText
 
 NoLitteringSign:
 	jumptext NoLitteringSignText
@@ -68,12 +68,11 @@ FuchsiaCityPokefanMText:
 	done
 
 FuchsiaCityTeacherText:
-	text "The SAFARI ZONE is"
-	line "closed… It's sad,"
+	text "Did you try the"
+	line "SAFARI GAME? Some"
 
-	para "considering it's"
-	line "FUCHSIA's main"
-	cont "attraction."
+	para "#MON can only"
+	line "be caught there."
 	done
 
 FuchsiaCitySignText:
@@ -93,12 +92,7 @@ FuchsiaGymSignText:
 	done
 
 SafariZoneOfficeSignText:
-	text "There's a notice"
-	line "here…"
-
-	para "SAFARI ZONE OFFICE"
-	line "is closed until"
-	cont "further notice."
+	text "SAFARI ZONE OFFICE"
 	done
 
 WardensHomeSignText:
@@ -106,13 +100,9 @@ WardensHomeSignText:
 	line "WARDEN'S HOME"
 	done
 
-SafariZoneClosedSignText:
-	text "The WARDEN is"
-	line "traveling abroad."
-
-	para "Therefore, the"
-	line "SAFARI ZONE is"
-	cont "closed."
+SafariZoneSignText:
+	text "SAFARI GAME"
+	line "#MON-U-CATCH!"
 	done
 
 NoLitteringSignText:
@@ -132,7 +122,7 @@ FuchsiaCity_MapEvents:
 	warp_event 11, 27, BILLS_BROTHERS_HOUSE, 1
 	warp_event 19, 27, FUCHSIA_POKECENTER_1F, 1
 	warp_event 27, 27, SAFARI_ZONE_WARDENS_HOME, 1
-	warp_event 18,  3, SAFARI_ZONE_FUCHSIA_GATE_BETA, 3 ; inaccessible
+	warp_event 18,  3, SAFARI_ZONE_GATE, 3
 	warp_event 37, 22, ROUTE_15_FUCHSIA_GATE, 1
 	warp_event 37, 23, ROUTE_15_FUCHSIA_GATE, 2
 	warp_event  7, 35, ROUTE_19_FUCHSIA_GATE, 1
@@ -145,7 +135,7 @@ FuchsiaCity_MapEvents:
 	bg_event  5, 29, BGEVENT_READ, FuchsiaGymSign
 	bg_event 25, 15, BGEVENT_READ, SafariZoneOfficeSign
 	bg_event 27, 29, BGEVENT_READ, WardensHomeSign
-	bg_event 17,  5, BGEVENT_READ, SafariZoneClosedSign
+	bg_event 17,  5, BGEVENT_READ, SafariZoneSign
 	bg_event 13, 15, BGEVENT_READ, NoLitteringSign
 	bg_event 20, 27, BGEVENT_READ, FuchsiaCityPokecenterSign
 	bg_event  6, 13, BGEVENT_READ, FuchsiaCityMartSign

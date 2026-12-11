@@ -25,7 +25,8 @@ FuchsiaMartFisherText:
 	line "buy some SAFARI"
 
 	para "ZONE souvenirs,"
-	line "but it's closed…"
+	line "but they're sold"
+	cont "out already!"
 	done
 
 FuchsiaMartCooltrainerFText:

@@ -151,7 +151,7 @@ ENDM
 	map_const UNDERGROUND_PATH,                             3, 14 ; 86
 	map_const ROCK_TUNNEL_1F,                              15, 18 ; 87
 	map_const ROCK_TUNNEL_B1F,                             15, 18 ; 88
-	map_const SAFARI_ZONE_FUCHSIA_GATE_BETA,                5,  4 ; 89
+	map_const SAFARI_ZONE_GATE,                             5,  4 ; 89
 	map_const SAFARI_ZONE_BETA,                            10, 18 ; 90
 	map_const VICTORY_ROAD,                                10, 36 ; 91
 	endgroup
@@ -354,6 +354,15 @@ ENDM
 	map_const FUCHSIA_POKECENTER_2F_BETA,                   8,  4 ; 11
 	map_const SAFARI_ZONE_WARDENS_HOME,                     5,  4 ; 12
 	map_const ROUTE_15_FUCHSIA_GATE,                        5,  4 ; 13
+	map_const SAFARI_ZONE_CENTER,                          15, 13 ; 14
+	map_const SAFARI_ZONE_EAST,                            15, 13 ; 15
+	map_const SAFARI_ZONE_NORTH,                           20, 18 ; 16
+	map_const SAFARI_ZONE_WEST,                            15, 13 ; 17
+	map_const SAFARI_ZONE_CENTER_REST_HOUSE,                4,  4 ; 18
+	map_const SAFARI_ZONE_EAST_REST_HOUSE,                  4,  4 ; 19
+	map_const SAFARI_ZONE_NORTH_REST_HOUSE,                 4,  4 ; 20
+	map_const SAFARI_ZONE_WEST_REST_HOUSE,                  4,  4 ; 21
+	map_const SAFARI_ZONE_SECRET_HOUSE,                     4,  4 ; 22
 	endgroup
 
 	newgroup LAVENDER                                             ; 18

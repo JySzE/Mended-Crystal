@@ -36,26 +36,25 @@ WardensGranddaughterText1:
 	line "SAFARI ZONE WAR-"
 	cont "DEN."
 
-	para "At least he was…"
+	para "He went overseas"
+	line "on a vacation,"
 
-	para "He decided to go"
-	line "on a vacation and"
+	para "but he couldn't"
+	line "stay away from his"
+	cont "#MON for long."
 
-	para "took off overseas"
-	line "all by himself."
-
-	para "He quit running"
-	line "SAFARI ZONE just"
-	cont "like that."
+	para "He's back to"
+	line "running the SAFARI"
+	cont "ZONE again!"
 	done
 
 WardensGranddaughterText2:
-	text "Many people were"
-	line "disappointed that"
+	text "Grandpa is so"
+	line "happy the SAFARI"
 
-	para "SAFARI ZONE closed"
-	line "down, but Grandpa"
-	cont "is so stubborn…"
+	para "ZONE is busy"
+	line "again. He's out"
+	cont "there every day!"
 	done
 
 WardenPhotoText:
