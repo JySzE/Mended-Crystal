@@ -987,14 +987,34 @@ InitPackBuffers:
 DepositSellInitPackBuffers:
 	xor a
 	ldh [hBGMapMode], a
-	ld [wJumptableIndex], a ; PACKSTATE_INITGFX
 	ld [wPackJumptableIndex], a ; PACKSTATE_INITGFX
-	ld [wCurPocket], a ; ITEM_POCKET
 	ld [wPackUsedItem], a
 	ld [wSwitchItem], a
+; open the last pocket used (or the pocket of the last item received)
+	ld a, [wLastPocket]
+	cp NUM_POCKETS
+	jr c, .got_pocket
+	xor a ; ITEM_POCKET
+.got_pocket
+	ld [wCurPocket], a
+	ld e, a
+	ld d, 0
+	ld hl, .PocketTabs
+	add hl, de
+	ld a, [hl]
+	ld [wJumptableIndex], a
 	call Pack_InitGFX
 	call Pack_InitColors
 	ret
+
+.PocketTabs:
+; DepositSellPack.Jumptable index for each *_POCKET constant
+	db 0 ; ITEM_POCKET
+	db 1 ; BALL_POCKET
+	db 3 ; KEY_ITEM_POCKET
+	db 4 ; TM_HM_POCKET
+	db 2 ; BERRY_POCKET
+	assert @ - .PocketTabs == NUM_POCKETS
 
 DepositSellPack:
 .loop

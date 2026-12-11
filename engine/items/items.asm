@@ -8,7 +8,9 @@ _ReceiveItem::
 	dec a
 	ld hl, .Pockets
 	rst JumpTable
-	ret
+	ret nc
+; the item went into the Pack, so open the Pack on it next time
+	jp SetLastReceivedItemCursor
 
 .Pockets:
 ; entries correspond to item types
@@ -43,6 +45,143 @@ _ReceiveItem::
 	ld c, a
 	call GetTMHMNumber
 	jp ReceiveTMHM
+
+SetLastReceivedItemCursor:
+; wCurItem was just added to the Pack. Make it the last pocket opened,
+; with that pocket's cursor on the item. Returns carry.
+	call CheckItemPocket
+	ld a, [wItemAttributeValue]
+	dec a
+	ld hl, .ItemTypes
+	rst JumpTable
+	scf
+	ret
+
+.ItemTypes:
+; entries correspond to item types
+	dw .Item
+	dw .KeyItem
+	dw .Ball
+	dw .TMHM
+	dw .Berry
+
+.Item:
+	ld a, ITEM_POCKET
+	ld hl, wNumItems
+	jr .QuantityPocket
+
+.Ball:
+	ld a, BALL_POCKET
+	ld hl, wNumBalls
+	jr .QuantityPocket
+
+.Berry:
+	ld a, BERRY_POCKET
+	ld hl, wNumBerries
+.QuantityPocket:
+; use the last slot holding the item, since a new stack goes after a full one
+	ld [wLastPocket], a
+	ld a, [wCurItem]
+	ld c, a
+	ld b, -1
+	ld e, 0
+	inc hl
+.quantity_loop
+	ld a, [hli]
+	cp -1
+	jr z, SetPocketCursorAndScroll
+	cp c
+	jr nz, .quantity_next
+	ld b, e
+.quantity_next
+	inc hl
+	inc e
+	jr .quantity_loop
+
+.KeyItem:
+	ld a, KEY_ITEM_POCKET
+	ld [wLastPocket], a
+	ld a, [wCurItem]
+	ld c, a
+	ld b, -1
+	ld e, 0
+	ld hl, wKeyItems
+.key_item_loop
+	ld a, [hli]
+	cp -1
+	jr z, SetPocketCursorAndScroll
+	cp c
+	jr nz, .key_item_next
+	ld b, e
+.key_item_next
+	inc e
+	jr .key_item_loop
+
+.TMHM:
+; the TM/HM pocket only lists the TMs and HMs the player has
+	ld a, TM_HM_POCKET
+	ld [wLastPocket], a
+	ld a, [wCurItem]
+	ld c, a
+	call GetTMHMNumber
+	ld hl, wTMsHMs
+	ld b, 0
+.tmhm_loop
+	dec c
+	jr z, SetPocketCursorAndScroll
+	ld a, [hli]
+	and a
+	jr z, .tmhm_loop
+	inc b
+	jr .tmhm_loop
+
+SetPocketCursorAndScroll:
+; b = position of the item in the [wLastPocket] pocket list (-1 if not found)
+	ld a, b
+	cp -1
+	ret z
+; put the item on the 4th of the 5 visible rows, so the next item shows below it
+	sub 3
+	jr nc, .got_scroll
+	xor a
+.got_scroll
+	ld d, a
+	ld a, b
+	sub d
+	ld e, a
+	push de
+	ld a, [wLastPocket]
+	add a
+	add a
+	ld c, a
+	ld b, 0
+	ld hl, .CursorAndScrollPointers
+	add hl, bc
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	pop bc
+	ld [hl], b
+	ld a, [wLastPocket]
+	cp TM_HM_POCKET
+	ld a, c
+	jr z, .got_cursor ; the TM/HM pocket's cursor starts at 0
+	inc a ; the other pockets' cursors start at 1
+.got_cursor
+	ld [de], a
+	ret
+
+.CursorAndScrollPointers:
+; entries correspond to *_POCKET constants
+	dw wItemsPocketCursor,    wItemsPocketScrollPosition
+	dw wBallsPocketCursor,    wBallsPocketScrollPosition
+	dw wKeyItemsPocketCursor, wKeyItemsPocketScrollPosition
+	dw wTMHMPocketCursor,     wTMHMPocketScrollPosition
+	dw wBerryPocketCursor,    wBerryPocketScrollPosition
 
 _TossItem::
 	call DoesHLEqualNumItems
