@@ -35,6 +35,7 @@ Here’s a summary of the features and improvements:
 - Opponents now taunt you after a white out in any battle.
 - [New Berry Pocket for Berries and Apricorns.](https://github.com/pret/pokecrystal/wiki/Add-a-new-Pack-pocket#10-update-the-crystal-only-pack-engine)
 - [Move Relearner NPC.](https://github.com/pret/pokecrystal/wiki/Add-a-Move-Reminder)
+- The Move Relearner can also teach moves from a Pokémon's earlier evolutions.
 - [Correct grammar for plural trainers like Twins.](https://github.com/pret/pokecrystal/wiki/Correct-grammar-for-plural-trainers-like-Twins)
 - [Show move names when you receive or buy a TM or HM.](https://github.com/pret/pokecrystal/wiki/Show-move-names-for-TMs-and-HMs-when-receiving-or-buying)
 - [Reviving Pokemon from Fossils.](https://github.com/pret/pokecrystal/wiki/Reviving-Pok%C3%A9mon-from-Fossils-(Gen-I))
@@ -63,6 +64,9 @@ Here’s a summary of the features and improvements:
 - Make ALL eggs 30% easier to hatch.
 - Shiny Pokémon can now be either gender.
 - When teaching a TM, HM or Move Tutor move, Pokémon that already know it show "LEARNED" instead of "ABLE".
+- You can't run from a wild shiny Pokémon.
+- The Pack opens on the last item you received, as do the menus for selling, depositing and giving items.
+- Press Select on a Pokémon in the party menu to move it.
 - <details>
   <summary>Type chart in battle (hold Select on the FIGHT / PKMN / PACK / RUN menu).</summary>
   <ul>
