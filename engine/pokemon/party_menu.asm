@@ -300,6 +300,8 @@ PlacePartyMonTMHMCompatibility:
 	and a
 	ret z
 	ld c, a
+	ld a, [wCurPartyMon]
+	push af
 	ld b, 0
 	hlcoord 12, 2
 .loop
@@ -314,6 +316,8 @@ PlacePartyMonTMHMCompatibility:
 	add hl, de
 	ld a, [hl]
 	ld [wCurPartySpecies], a
+	ld a, b
+	ld [wCurPartyMon], a
 	predef CanLearnTMHMMove
 	pop hl
 	call .PlaceAbleNotAble
@@ -327,6 +331,8 @@ PlacePartyMonTMHMCompatibility:
 	inc b
 	dec c
 	jr nz, .loop
+	pop af
+	ld [wCurPartyMon], a
 	ret
 
 .PlaceAbleNotAble:
@@ -337,7 +343,26 @@ PlacePartyMonTMHMCompatibility:
 	ret
 
 .able
+; show LEARNED if the Pokemon already knows the move
+	push hl
+	ld a, MON_MOVES
+	call GetPartyParamLocation
+	ld a, [wPutativeTMHMMove]
+	ld c, a
+	ld b, NUM_MOVES
+.check_known_move
+	ld a, [hli]
+	cp c
+	jr z, .learned
+	dec b
+	jr nz, .check_known_move
+	pop hl
 	ld de, .string_able
+	ret
+
+.learned
+	pop hl
+	ld de, .string_learned
 	ret
 
 .string_able
@@ -345,6 +370,9 @@ PlacePartyMonTMHMCompatibility:
 
 .string_not_able
 	db "NOT ABLE@"
+
+.string_learned
+	db "LEARNED@"
 
 PlacePartyMonEvoStoneCompatibility:
 	ld a, [wPartyCount]

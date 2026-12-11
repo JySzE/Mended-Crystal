@@ -62,6 +62,7 @@ Here’s a summary of the features and improvements:
 - [Change the speed of healing at a Pokemon Center.](https://github.com/pret/pokecrystal/wiki/Speed-up-Pok%C3%A9mon-Center-Healing#2-speed-up-pok%C3%A9ball-animation)
 - Make ALL eggs 30% easier to hatch.
 - Shiny Pokémon can now be either gender.
+- When teaching a TM, HM or Move Tutor move, Pokémon that already know it show "LEARNED" instead of "ABLE".
 - <details>
   <summary>Type chart in battle (hold Select on the FIGHT / PKMN / PACK / RUN menu).</summary>
   <ul>
