@@ -61,4 +61,5 @@ SpriteMons:
 	db FEAROW
 	db ELECTRODE
 	db AMPHAROS
+	db MACHOKE
 	assert_table_length NUM_POKEMON_SPRITES
