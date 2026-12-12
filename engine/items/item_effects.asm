@@ -234,7 +234,10 @@ PokeBallEffect:
 	ld [wWildMon], a
 	ld a, [wBattleType]
 	cp BATTLETYPE_CONTEST
+	jr z, .in_battle_menu
+	cp BATTLETYPE_SAFARI
 	call nz, ReturnToBattle_UseBall
+.in_battle_menu
 
 	ld hl, wOptions
 	res NO_TEXT_SCROLL, [hl]
@@ -511,6 +514,10 @@ PokeBallEffect:
 
 	call ClearSprites
 
+	ld a, [wBattleType]
+	cp BATTLETYPE_SAFARI
+	jr z, .skip_exp ; your party didn't take part
+
 	ld a, [wTempSpecies]
 	ld l, a
 	ld a, [wCurPartyLevel]
@@ -524,6 +531,7 @@ PokeBallEffect:
 	ld a, h
 	ld [wCurPartyLevel], a
 
+.skip_exp
 	ld a, [wTempSpecies]
 	dec a
 	call CheckCaughtMon
@@ -723,8 +731,11 @@ PokeBallEffect:
 	call ClearTilemap
 
 .toss
+	ld a, [wBattleType]
+	cp BATTLETYPE_SAFARI
+	jr z, .used_park_ball ; wSafariBallsRemaining is the same byte
 	ld hl, wNumItems
-	inc a
+	ld a, 1
 	ld [wItemQuantityChange], a
 	jp TossItem
 

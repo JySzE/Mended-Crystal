@@ -679,8 +679,7 @@ FlyFunction:
 	ld de, ENGINE_STORMBADGE
 	call CheckBadge
 	jr c, .nostormbadge
-	call GetMapEnvironment
-	call CheckOutdoorMap
+	call CheckCanFlyOrTeleport
 	jr z, .outdoors
 	jr .indoors
 
@@ -1009,6 +1008,14 @@ EscapeRopeOrDig:
 	return_dig 32
 	step_end
 
+CheckCanFlyOrTeleport:
+; Return z if you can. You have to leave the Safari Game through the gate.
+	ld hl, wStatusFlags2
+	bit STATUSFLAGS2_SAFARI_GAME_F, [hl]
+	ret nz
+	call GetMapEnvironment
+	jp CheckOutdoorMap
+
 TeleportFunction:
 	call FieldMoveJumptableReset
 .loop
@@ -1025,8 +1032,7 @@ TeleportFunction:
 	dw .FailTeleport
 
 .TryTeleport:
-	call GetMapEnvironment
-	call CheckOutdoorMap
+	call CheckCanFlyOrTeleport
 	jr z, .CheckIfSpawnPoint
 	jr .nope
 

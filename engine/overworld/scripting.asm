@@ -1162,10 +1162,23 @@ Script_loadtrainer:
 
 Script_startbattle:
 	call BufferScreen
+	call .CheckSafariGame
 	predef StartBattle
 	ld a, [wBattleResult]
 	and ~BATTLERESULT_BITMASK
 	ld [wScriptVar], a
+	ret
+
+.CheckSafariGame:
+; Every wild battle in the Safari Game is a Safari battle, even fishing.
+	ld a, [wOtherTrainerClass]
+	and a
+	ret nz
+	ld hl, wStatusFlags2
+	bit STATUSFLAGS2_SAFARI_GAME_F, [hl]
+	ret z
+	ld a, BATTLETYPE_SAFARI
+	ld [wBattleType], a
 	ret
 
 Script_catchtutorial:

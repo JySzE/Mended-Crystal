@@ -282,6 +282,8 @@ BattleAnimations::
 	dw BattleAnim_Wobble
 	dw BattleAnim_Shake
 	dw BattleAnim_HitConfusion
+	dw BattleAnim_SafariBait
+	dw BattleAnim_SafariRock
 	assert_table_length NUM_BATTLE_ANIMS + 1
 
 BattleAnim_Dummy:
@@ -604,6 +606,23 @@ BattleAnim_HitConfusion:
 	anim_1gfx BATTLE_ANIM_GFX_HIT
 	anim_sound 0, 0, SFX_POUND
 	anim_obj BATTLE_ANIM_OBJ_HIT, 44, 96, $0
+	anim_wait 16
+	anim_ret
+
+BattleAnim_SafariBait:
+	anim_1gfx BATTLE_ANIM_GFX_EGG
+	anim_sound 6, 2, SFX_THROW_BALL
+	anim_obj BATTLE_ANIM_OBJ_SAFARI_BAIT, 64, 92, $20
+	anim_wait 48
+	anim_ret
+
+BattleAnim_SafariRock:
+	anim_2gfx BATTLE_ANIM_GFX_ROCKS, BATTLE_ANIM_GFX_HIT
+	anim_sound 6, 2, SFX_THROW_BALL
+	anim_obj BATTLE_ANIM_OBJ_SAFARI_ROCK, 64, 92, $20
+	anim_wait 36
+	anim_sound 0, 1, SFX_POUND
+	anim_obj BATTLE_ANIM_OBJ_HIT_YFIX, 136, 56, $0
 	anim_wait 16
 	anim_ret
 

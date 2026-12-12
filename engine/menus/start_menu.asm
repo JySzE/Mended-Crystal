@@ -31,11 +31,11 @@ StartMenu::
 	ld [wMenuCursorPosition], a
 	call .DrawMenuAccount
 	call DrawVariableLengthMenuBox
-	call .DrawBugContestStatusBox
+	call .DrawGameStatusBox
 	call SafeUpdateSprites
 	call _OpenAndCloseMenu_HDMATransferTilemapAndAttrmap
 	farcall LoadFonts_NoOAMUpdate
-	call .DrawBugContestStatus
+	call .DrawGameStatus
 	call UpdateTimePals
 	jr .Select
 
@@ -149,7 +149,7 @@ StartMenu::
 	call ReloadTilesetAndPalettes
 	call .DrawMenuAccount
 	call DrawVariableLengthMenuBox
-	call .DrawBugContestStatus
+	call .DrawGameStatus
 	call UpdateSprites
 	call GSReloadPalettes
 	call FinishExitMenu
@@ -386,20 +386,12 @@ endr
 	and 1 << MENU_ACCOUNT
 	ret
 
-.DrawBugContestStatusBox:
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
-	ret z
-	farcall StartMenu_DrawBugContestStatusBox
+.DrawGameStatusBox:
+	farcall StartMenu_DrawGameStatusBox
 	ret
 
-.DrawBugContestStatus:
-	ld hl, wStatusFlags2
-	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
-	jr nz, .contest
-	ret
-.contest
-	farcall StartMenu_PrintBugContestStatus
+.DrawGameStatus:
+	farcall StartMenu_PrintGameStatus
 	ret
 
 StartMenu_Exit:

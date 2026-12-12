@@ -51,7 +51,7 @@ LoadBattleMenu:
 	farcall ShowTypeChart
 	jr .loop
 
-SafariBattleMenu: ; unreferenced
+SafariBattleMenu:
 	ld hl, SafariBattleMenuHeader
 	call LoadMenuHeader
 	jr CommonBattleMenu
@@ -65,10 +65,17 @@ CommonBattleMenu:
 	ld a, [wBattleMenuCursorPosition]
 	ld [wMenuCursorPosition], a
 	call _2DMenu
+	jr c, .b_button
 	ld a, [wMenuCursorPosition]
 	ld [wBattleMenuCursorPosition], a
 	call ExitMenu
 	ret
+
+.b_button
+; B moves the cursor to RUN, like in LoadBattleMenu.
+	ld a, 4 ; RUN
+	ld [wBattleMenuCursorPosition], a
+	jr CommonBattleMenu
 
 BattleMenuHeader:
 	db MENU_BACKUP_TILES ; flags
@@ -96,20 +103,20 @@ SafariBattleMenuHeader:
 	db 1 ; default option
 
 .MenuData:
-	db STATICMENU_CURSOR | STATICMENU_DISABLE_B ; flags
+	db STATICMENU_CURSOR ; flags (B is handled by CommonBattleMenu)
 	dn 2, 2 ; rows, columns
 	db 11 ; spacing
 	dba .Text
 	dba .PrintSafariBallsRemaining
 
 .Text:
-	db "サファりボール×　　@" ; "SAFARI BALL×  @"
-	db "エサをなげる@" ; "THROW BAIT"
-	db "いしをなげる@" ; "THROW ROCK"
-	db "にげる@" ; "RUN"
+	db "BALL×  @"
+	db "BAIT@"
+	db "THROW ROCK@"
+	db "RUN@"
 
 .PrintSafariBallsRemaining:
-	hlcoord 17, 13
+	hlcoord 7, 14
 	ld de, wSafariBallsRemaining
 	lb bc, PRINTNUM_LEADINGZEROS | 1, 2
 	call PrintNum

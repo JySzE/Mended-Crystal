@@ -262,6 +262,10 @@ PlayerEvents:
 	call CheckShuckleBerryJuice
 	jr c, .ok
 
+	farcall CheckSafariGameOutOfBalls
+	ld a, PLAYEREVENT_MAPSCRIPT
+	jr c, .ok
+
 	call CheckTimeEvents
 	jr c, .ok
 
@@ -884,6 +888,9 @@ CountStep:
 	ld a, [wLinkMode]
 	and a
 	jr nz, .done
+
+	farcall CountSafariGameStep
+	jr c, .doscript
 
 	; If there is a special phone call, don't count the step.
 	farcall CheckSpecialPhoneCall

@@ -130,15 +130,33 @@ CoinString:
 ShowMoney_TerminatorString:
 	db "@"
 
-StartMenu_PrintSafariGameStatus: ; unreferenced
+StartMenu_DrawGameStatusBox:
+; The Bug-Catching Contest and the Safari Game show how they're going.
+	ld hl, wStatusFlags2
+	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
+	jp nz, StartMenu_DrawBugContestStatusBox
+	bit STATUSFLAGS2_SAFARI_GAME_F, [hl]
+	ret z
+StartMenu_DrawSafariGameStatusBox:
+	hlcoord 0, 0
+	ld b, 3
+	ld c, 7
+	jp Textbox
+
+StartMenu_PrintGameStatus:
+	ld hl, wStatusFlags2
+	bit STATUSFLAGS2_BUG_CONTEST_TIMER_F, [hl]
+	jp nz, StartMenu_PrintBugContestStatus
+	bit STATUSFLAGS2_SAFARI_GAME_F, [hl]
+	ret z
+	; fallthrough
+
+StartMenu_PrintSafariGameStatus:
 	ld hl, wOptions
 	ld a, [hl]
 	push af
 	set NO_TEXT_SCROLL, [hl]
-	hlcoord 0, 0
-	ld b, 3
-	ld c, 7
-	call Textbox
+	call StartMenu_DrawSafariGameStatusBox
 	hlcoord 1, 1
 	ld de, wSafariTimeRemaining
 	lb bc, 2, 3
@@ -147,9 +165,9 @@ StartMenu_PrintSafariGameStatus: ; unreferenced
 	ld de, .slash_500
 	call PlaceString
 	hlcoord 1, 3
-	ld de, .booru_ko
+	ld de, .ball
 	call PlaceString
-	hlcoord 5, 3
+	hlcoord 6, 3
 	ld de, wSafariBallsRemaining
 	lb bc, 1, 2
 	call PrintNum
@@ -158,9 +176,9 @@ StartMenu_PrintSafariGameStatus: ; unreferenced
 	ret
 
 .slash_500
-	db "／５００@"
-.booru_ko
-	db "ボール　　　こ@"
+	db "/500@"
+.ball
+	db "BALL×@"
 
 StartMenu_DrawBugContestStatusBox:
 	hlcoord 0, 0

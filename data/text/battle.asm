@@ -372,6 +372,23 @@ BattleText_StringBuffer1GrewToLevel:
 
 	text_end ; unreferenced
 
+BattleText_ThrewBait:
+	text "<PLAYER> threw"
+	line "some BAIT."
+	done
+
+BattleText_ThrewRock:
+	text "<PLAYER> threw a"
+	line "ROCK."
+	done
+
+BattleText_OutOfSafariBalls:
+	text "PA: Ding-dong!"
+
+	para "You are out of"
+	line "SAFARI BALLs!"
+	prompt
+
 BattleText_WildMonIsEating:
 	text "Wild @"
 	text_ram wEnemyMonNickname
