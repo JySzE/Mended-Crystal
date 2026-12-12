@@ -170,4 +170,32 @@ KantoWaterWildMons:
 	db 43, TENTACRUEL
 	end_water_wildmons
 
+	def_water_wildmons SAFARI_ZONE_CENTER
+	db 6 percent ; encounter rate
+	db 42, SLOWBRO
+	db 42, GOLDUCK
+	db 44, LAPRAS
+	end_water_wildmons
+
+	def_water_wildmons SAFARI_ZONE_EAST
+	db 6 percent ; encounter rate
+	db 42, SLOWBRO
+	db 42, GOLDUCK
+	db 44, LAPRAS
+	end_water_wildmons
+
+	def_water_wildmons SAFARI_ZONE_NORTH
+	db 6 percent ; encounter rate
+	db 42, SLOWBRO
+	db 42, GOLDUCK
+	db 44, LAPRAS
+	end_water_wildmons
+
+	def_water_wildmons SAFARI_ZONE_WEST
+	db 6 percent ; encounter rate
+	db 42, SLOWBRO
+	db 42, GOLDUCK
+	db 44, LAPRAS
+	end_water_wildmons
+
 	db -1 ; end

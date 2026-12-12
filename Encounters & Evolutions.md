@@ -120,6 +120,65 @@ Smashing a rock has a 40% chance of an encounter in Cianwood City, Route 40, Dar
 |     Krabby    |     36%      |
 |    Shuckle    |      4%      |
 
+## Safari Zone
+
+Pay 500 at the gate in Fuchsia City for 30 Safari Balls and 500 steps. Morning is the same as day, except for Venusaur.
+
+### Center
+
+| **Chance** | **Morning / Day** | **Night** |
+|:---:|:---:|:---:|
+| 30% | Nidorino | Parasect |
+| 30% | Nidorina | Nidorina |
+| 20% | Exeggutor | Exeggutor |
+| 10% | Tauros | Victreebel |
+| 5% | Nidoking | Nidoqueen |
+| 4% | Nidoqueen | Nidoking |
+| 1% | Blissey | Blissey |
+
+### East
+
+| **Chance** | **Morning / Day** | **Night** |
+|:---:|:---:|:---:|
+| 30% | Dodrio | Marowak |
+| 30% | Marowak | Dodrio |
+| 20% | Kangaskhan | Kangaskhan |
+| 10% | Scyther | Pinsir |
+| 5% | Arcanine | Ninetales |
+| 4% | Pidgeot | Alakazam |
+| 1% | Espeon | Umbreon |
+
+### North
+
+| **Chance** | **Morning / Day** | **Night** |
+|:---:|:---:|:---:|
+| 30% | Donphan | Rhydon |
+| 30% | Rhydon | Ursaring |
+| 20% | Ursaring | Venomoth |
+| 10% | Tauros | Kangaskhan |
+| 5% | Chansey | Chansey |
+| 4% | Machamp | Machamp |
+| 1% | Steelix | Tyranitar |
+
+### West
+
+| **Chance** | **Morning / Day** | **Night** |
+|:---:|:---:|:---:|
+| 30% | Exeggutor | Haunter |
+| 30% | Tauros | Venomoth |
+| 20% | Heracross | Exeggutor |
+| 10% | Kangaskhan | Houndoom |
+| 5% | Ampharos | Gengar |
+| 4% | Venusaur (morning), Charizard (day) | Blastoise |
+| 1% | Snorlax | Snorlax |
+
+### Surfing & Super Rod
+
+| **Method** | **Pokemon** |
+|:---:|:---:|
+| Surfing | Slowbro 60%, Golduck 30%, Lapras 10% |
+| Super Rod | Kingler 40%, Gyarados 30%, Dratini 20%, Dragonair 10% |
+
 ## Kanto Legendaries
 
 | **Pokemon** |   **Route**  | **Requires** |

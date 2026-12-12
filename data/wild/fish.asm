@@ -24,6 +24,7 @@ FishGroups:
 	fishgroup 50 percent + 1, .Qwilfish_Old,         .Qwilfish_Good,         .Qwilfish_Super
 	fishgroup 50 percent + 1, .Remoraid_Old,         .Remoraid_Good,         .Remoraid_Super
 	fishgroup 50 percent + 1, .Qwilfish_NoSwarm_Old, .Qwilfish_NoSwarm_Good, .Qwilfish_NoSwarm_Super
+	fishgroup 50 percent + 1, .Safari_Old,           .Safari_Good,           .Safari_Super
 	assert_table_length NUM_FISHGROUPS
 
 .Shore_Old:
@@ -238,6 +239,18 @@ FishGroups:
 	db  70 percent,     time_group 7
 	db  90 percent + 1, MAGIKARP,   40
 	db 100 percent,     REMORAID,   40
+
+.Safari_Old:
+	db  85 percent + 1, MAGIKARP,   10
+	db 100 percent,     GOLDEEN,    10
+.Safari_Good:
+	db  35 percent,     MAGIKARP,   20
+	db 100 percent,     GOLDEEN,    20
+.Safari_Super:
+	db  40 percent,     KINGLER,    40
+	db  70 percent,     GYARADOS,   40
+	db  90 percent + 1, DRATINI,    40
+	db 100 percent,     DRAGONAIR,  40
 
 TimeFishGroups:
 	;  day              nite

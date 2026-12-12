@@ -842,4 +842,116 @@ KantoGrassWildMons:
 	db 45, GOLBAT
 	end_grass_wildmons
 
+	def_grass_wildmons SAFARI_ZONE_CENTER
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	db 40, NIDORINO
+	db 40, NIDORINA
+	db 42, EXEGGUTOR
+	db 43, TAUROS
+	db 45, NIDOKING
+	db 45, NIDOQUEEN
+	db 46, BLISSEY
+	; day
+	db 40, NIDORINO
+	db 40, NIDORINA
+	db 42, EXEGGUTOR
+	db 43, TAUROS
+	db 45, NIDOKING
+	db 45, NIDOQUEEN
+	db 46, BLISSEY
+	; nite
+	db 40, PARASECT
+	db 40, NIDORINA
+	db 42, EXEGGUTOR
+	db 43, VICTREEBEL
+	db 45, NIDOQUEEN
+	db 45, NIDOKING
+	db 46, BLISSEY
+	end_grass_wildmons
+
+	def_grass_wildmons SAFARI_ZONE_EAST
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	db 41, DODRIO
+	db 40, MAROWAK
+	db 42, KANGASKHAN
+	db 43, SCYTHER
+	db 45, ARCANINE
+	db 45, PIDGEOT
+	db 45, ESPEON
+	; day
+	db 41, DODRIO
+	db 40, MAROWAK
+	db 42, KANGASKHAN
+	db 43, SCYTHER
+	db 45, ARCANINE
+	db 45, PIDGEOT
+	db 45, ESPEON
+	; nite
+	db 41, MAROWAK
+	db 40, DODRIO
+	db 42, KANGASKHAN
+	db 43, PINSIR
+	db 45, NINETALES
+	db 45, ALAKAZAM
+	db 45, UMBREON
+	end_grass_wildmons
+
+	def_grass_wildmons SAFARI_ZONE_NORTH
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	db 41, DONPHAN
+	db 42, RHYDON
+	db 42, URSARING
+	db 43, TAUROS
+	db 44, CHANSEY
+	db 45, MACHAMP
+	db 46, STEELIX
+	; day
+	db 41, DONPHAN
+	db 42, RHYDON
+	db 42, URSARING
+	db 43, TAUROS
+	db 44, CHANSEY
+	db 45, MACHAMP
+	db 46, STEELIX
+	; nite
+	db 42, RHYDON
+	db 41, URSARING
+	db 42, VENOMOTH
+	db 43, KANGASKHAN
+	db 44, CHANSEY
+	db 45, MACHAMP
+	db 55, TYRANITAR
+	end_grass_wildmons
+
+	def_grass_wildmons SAFARI_ZONE_WEST
+	db 10 percent, 10 percent, 10 percent ; encounter rates: morn/day/nite
+	; morn
+	db 41, EXEGGUTOR
+	db 42, TAUROS
+	db 42, HERACROSS
+	db 43, KANGASKHAN
+	db 45, AMPHAROS
+	db 45, VENUSAUR
+	db 46, SNORLAX
+	; day
+	db 41, EXEGGUTOR
+	db 42, TAUROS
+	db 42, HERACROSS
+	db 43, KANGASKHAN
+	db 45, AMPHAROS
+	db 45, CHARIZARD
+	db 46, SNORLAX
+	; nite
+	db 41, HAUNTER
+	db 42, VENOMOTH
+	db 42, EXEGGUTOR
+	db 43, HOUNDOOM
+	db 45, GENGAR
+	db 45, BLASTOISE
+	db 46, SNORLAX
+	end_grass_wildmons
+
 	db -1 ; end
