@@ -1,3 +1,9 @@
+	object_const_def
+	const SAFARIZONEEAST_POKE_BALL1
+	const SAFARIZONEEAST_POKE_BALL2
+	const SAFARIZONEEAST_POKE_BALL3
+	const SAFARIZONEEAST_POKE_BALL4
+
 SafariZoneEast_MapScripts:
 	def_scene_scripts
 
@@ -11,6 +17,18 @@ SafariZoneEastTrainerTipsSign:
 
 SafariZoneEastAreaSign:
 	jumptext SafariZoneEastAreaSignText
+
+SafariZoneEastFullRestore:
+	itemball FULL_RESTORE
+
+SafariZoneEastMaxPotion:
+	itemball MAX_POTION
+
+SafariZoneEastCarbos:
+	itemball CARBOS
+
+SafariZoneEastPPUp:
+	itemball PP_UP
 
 SafariZoneEastRestHouseSignText:
 	text "REST HOUSE"
@@ -47,3 +65,7 @@ SafariZoneEast_MapEvents:
 	bg_event  5, 23, BGEVENT_READ, SafariZoneEastAreaSign
 
 	def_object_events
+	object_event 21, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneEastFullRestore, EVENT_SAFARI_ZONE_EAST_FULL_RESTORE
+	object_event  3,  7, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneEastMaxPotion, EVENT_SAFARI_ZONE_EAST_MAX_POTION
+	object_event 20, 13, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneEastCarbos, EVENT_SAFARI_ZONE_EAST_CARBOS
+	object_event 15, 12, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneEastPPUp, EVENT_SAFARI_ZONE_EAST_PP_UP

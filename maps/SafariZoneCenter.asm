@@ -1,3 +1,6 @@
+	object_const_def
+	const SAFARIZONECENTER_POKE_BALL
+
 SafariZoneCenter_MapScripts:
 	def_scene_scripts
 
@@ -8,6 +11,9 @@ SafariZoneCenterRestHouseSign:
 
 SafariZoneCenterTrainerTipsSign:
 	jumptext SafariZoneCenterTrainerTipsSignText
+
+SafariZoneCenterNugget:
+	itemball NUGGET
 
 SafariZoneCenterRestHouseSignText:
 	text "REST HOUSE"
@@ -42,3 +48,4 @@ SafariZoneCenter_MapEvents:
 	bg_event 14, 22, BGEVENT_READ, SafariZoneCenterTrainerTipsSign
 
 	def_object_events
+	object_event 14, 10, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneCenterNugget, EVENT_SAFARI_ZONE_CENTER_NUGGET

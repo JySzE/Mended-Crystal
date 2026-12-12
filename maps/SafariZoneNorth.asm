@@ -1,3 +1,7 @@
+	object_const_def
+	const SAFARIZONENORTH_POKE_BALL1
+	const SAFARIZONENORTH_POKE_BALL2
+
 SafariZoneNorth_MapScripts:
 	def_scene_scripts
 
@@ -17,6 +21,12 @@ SafariZoneNorthTrainerTips2Sign:
 
 SafariZoneNorthTrainerTips3Sign:
 	jumptext SafariZoneNorthTrainerTips3SignText
+
+SafariZoneNorthProtein:
+	itemball PROTEIN
+
+SafariZoneNorthRareCandy:
+	itemball RARE_CANDY
 
 SafariZoneNorthRestHouseSignText:
 	text "REST HOUSE"
@@ -76,3 +86,5 @@ SafariZoneNorth_MapEvents:
 	bg_event 26, 28, BGEVENT_READ, SafariZoneNorthTrainerTips3Sign
 
 	def_object_events
+	object_event 25,  1, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneNorthProtein, EVENT_SAFARI_ZONE_NORTH_PROTEIN
+	object_event 19,  7, SPRITE_POKE_BALL, SPRITEMOVEDATA_STILL, 0, 0, -1, -1, 0, OBJECTTYPE_ITEMBALL, 0, SafariZoneNorthRareCandy, EVENT_SAFARI_ZONE_NORTH_RARE_CANDY
