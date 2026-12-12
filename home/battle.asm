@@ -191,18 +191,7 @@ MobileTextBorder::
 	ret
 
 BattleTextbox::
-; Open a textbox and print text at hl.
-	push hl
-	call SpeechTextbox
-	call MobileTextBorder
-	call UpdateSprites
-	call ApplyTilemap
-	pop hl
-	call PrintTextboxText
-	ret
-
-StdBattleTextbox::
-; Open a textbox and print battle text at 20:hl.
+; Open a textbox and print text at hl. In 2x, it prints fast.
 	ld a, [wOptions2]
 	bit BATTLE_ANIM_SPEED, a
 	jr z, .print
@@ -216,6 +205,17 @@ StdBattleTextbox::
 	ret
 
 .print
+	push hl
+	call SpeechTextbox
+	call MobileTextBorder
+	call UpdateSprites
+	call ApplyTilemap
+	pop hl
+	call PrintTextboxText
+	ret
+
+StdBattleTextbox::
+; Open a textbox and print battle text at 20:hl.
 	ldh a, [hROMBank]
 	push af
 

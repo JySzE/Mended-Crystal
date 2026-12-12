@@ -1,4 +1,21 @@
 LearnMove:
+; In battle with 2x on, print the messages fast, like the other battle text.
+	ld a, [wBattleMode]
+	and a
+	jr z, _LearnMove
+	ld a, [wOptions2]
+	bit BATTLE_ANIM_SPEED, a
+	jr z, _LearnMove
+	ld a, [wTextboxFlags]
+	push af
+	res FAST_TEXT_DELAY_F, a
+	ld [wTextboxFlags], a
+	call _LearnMove
+	pop af
+	ld [wTextboxFlags], a
+	ret
+
+_LearnMove:
 	call LoadTilemapToTempTilemap
 	ld a, [wCurPartyMon]
 	ld hl, wPartyMonNicknames

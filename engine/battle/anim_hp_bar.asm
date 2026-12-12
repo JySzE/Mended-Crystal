@@ -555,8 +555,13 @@ PlayEnemyMonFrontpicAndCry::
 	farcall CheckBattleScene
 	jr c, .cry_no_anim
 	hlcoord 12, 0
-	ld d, 0
 	ld e, ANIM_MON_SLOW
+	ld a, [wOptions2]
+	bit BATTLE_ANIM_SPEED, a
+	jr z, .animate_frontpic
+	ld e, ANIM_MON_FAST
+.animate_frontpic
+	ld d, 0
 	predef AnimateFrontpic
 	ret
 

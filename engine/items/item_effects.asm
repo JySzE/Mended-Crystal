@@ -1,4 +1,21 @@
 _DoItemEffect::
+; In battle with 2x on, print the messages fast, like the other battle text.
+	ld a, [wBattleMode]
+	and a
+	jr z, UseItemEffect
+	ld a, [wOptions2]
+	bit BATTLE_ANIM_SPEED, a
+	jr z, UseItemEffect
+	ld a, [wTextboxFlags]
+	push af
+	res FAST_TEXT_DELAY_F, a
+	ld [wTextboxFlags], a
+	call UseItemEffect
+	pop af
+	ld [wTextboxFlags], a
+	ret
+
+UseItemEffect:
 	ld a, [wCurItem]
 	ld [wNamedObjectIndex], a
 	call GetItemName

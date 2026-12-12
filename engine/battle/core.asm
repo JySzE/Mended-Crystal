@@ -2074,9 +2074,6 @@ HandleEnemyMonFaint:
 	ld a, $1
 	ldh [hBGMapMode], a
 	ld c, 60
-	ld a, [wBattleMode]
-	cp WILD_BATTLE
-	jr nz, .wait
 	ld a, [wOptions2]
 	bit BATTLE_ANIM_SPEED, a
 	jr z, .wait
