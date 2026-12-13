@@ -10,6 +10,8 @@ Here’s a summary of the features and improvements:
 
 ## 1. Bug Fixes
 
+<dl><dd>
+
 <details>
   <summary><a href="https://github.com/pret/pokecrystal/blob/master/docs/bugs_and_glitches.md">All documented bugs from the pret repo fixed, except:</a></summary>
   <ul>
@@ -17,6 +19,8 @@ Here’s a summary of the features and improvements:
     <li><a href="https://github.com/pret/pokecrystal/blob/master/docs/bugs_and_glitches.md#some-trainer-npcs-have-inconsistent-overworld-sprites">Some trainer NPCs have inconsistent overworld sprites.</a> (Left as is, some of these may be intentional.)</li>
   </ul>
 </details>
+
+</dd></dl>
 
 ## 2. Gameplay Improvements
 
@@ -43,6 +47,8 @@ Here’s a summary of the features and improvements:
 - [Gym Leader rematches after you gain access to Mt. Silver.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/data/trainers/parties.asm)
 - The Eevee you receive in Goldenrod is now level 15 instead of 20.
 - Shiny Pokémon can now be either gender.
+
+<dl><dd>
 
 <details>
   <summary>Altered evolution methods for version exclusives and trade evolutions.</summary>
@@ -83,6 +89,8 @@ Here’s a summary of the features and improvements:
   </ul>
 </details>
 
+</dd></dl>
+
 ### Convenience Features
 
 - [Kurt makes Poké Balls instantly.](https://github.com/pret/pokecrystal/wiki/Kurt-Makes-Pokeballs-Instantly)
@@ -99,6 +107,8 @@ Here’s a summary of the features and improvements:
 - Press Select on a Pokémon in the party menu to move it.
 - [Display more information on the move screen.](https://github.com/pret/pokecrystal/wiki/Display-more-information-on-the-move-screen)
 - [Add 4th Stats Page [Met, DVs, Hidden Power] Thanks getkosiorekt.](https://github.com/pret/pokecrystal/wiki/Add-a-fourth-stats-page)
+
+<dl><dd>
 
 <details>
   <summary>Optional 2× battle sequence speed setting (1× or 2×), configurable in the Options menu.</summary>
@@ -172,6 +182,8 @@ Here’s a summary of the features and improvements:
   </ul>
 </details>
 
+</dd></dl>
+
 ## 3. Cosmetic Changes
 
 - Altered title screen.
@@ -190,12 +202,16 @@ Here’s a summary of the features and improvements:
 - Restored the original Japanese sprites for Beauty, Fisher, Medium, Sage, and Swimmer♀.
 - Restored the original Japanese Jynx sprites and shiny colors.
 
+<dl><dd>
+
 <details>
   <summary><a href="https://github.com/pret/pokecrystal/wiki/Add-a-new-party-menu-icon">New party menu icons.</a></summary>
   <ul>
     <li><a href="https://github.com/SoupPotato/Sourcrystal/tree/master/gfx/icons">Icons from SoupPotato's Sour Crystal.</a></li>
   </ul>
 </details>
+
+</dd></dl>
 
 ## 4. Balance Adjustments
 
@@ -214,6 +230,8 @@ Here’s a summary of the features and improvements:
 - Lapras can learn Waterfall.
 - Quagsire can learn Waterfall
 
+<dl><dd>
+
 <details>
   <summary>Ditto now transforms automatically when it enters battle instead of wasting a turn using Transform.</summary>
   <ul>
@@ -226,9 +244,13 @@ Here’s a summary of the features and improvements:
   </ul>
 </details>
 
+</dd></dl>
+
 ### Wild Levels
 
 - Lapras wild level is now 30.
+
+<dl><dd>
 
 <details>
   <summary>Johto Grass Mons.</summary>
@@ -445,9 +467,13 @@ Here’s a summary of the features and improvements:
   </table>
 </details>
 
+</dd></dl>
+
 ### Trainer Levels
 
 - [Johto & Kanto Gyms, Rival, E4, & Red All got level increases, smaller teams were given a new addition to make it more consistent.](/data/trainers/parties.asm)
+
+<dl><dd>
 
 <details>
   <summary>All random trainers.</summary>
@@ -504,12 +530,16 @@ Here’s a summary of the features and improvements:
   </table>
 </details>
 
+</dd></dl>
+
 ## 5. Special Events & Encounters
 
 - [Celebi event restored with new dialogue.](https://github.com/pret/pokecrystal/wiki/Restore-the-GS-Ball-Celebi-Event)
 - [Kanto Legendary Birds.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/data/wild/flee_mons.asm)
 - Reduced flee chance for Entei and Raikou (100% ~> 10% per turn).
 - Mewtwo appears in Silver Cave after you beat Red, and Mew is hidden somewhere in the game.
+
+<dl><dd>
 
 <details>
   <summary>The Safari Zone is open again, with all four areas from Red and Blue.</summary>
@@ -535,9 +565,13 @@ Here’s a summary of the features and improvements:
   </ul>
 </details>
 
+</dd></dl>
+
 ## Additional Information
 
 ### Questions
+
+<dl><dd>
 
 <details>
   <summary>Where do I find fossil Pokémon?</summary>
@@ -609,6 +643,8 @@ Here’s a summary of the features and improvements:
     <li>9 Blue Card points: Mysteryberry, Gold Berry, Berry Juice, Lucky Punch, Mirage Mail</li>
   </ul>
 </details>
+
+</dd></dl>
 
 
 ### Guides
