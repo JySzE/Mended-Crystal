@@ -366,12 +366,57 @@ CheckTileEvent:
 	ret
 
 .coord_event
+	call CheckFinishedCoordEvent
+	jr c, .coord_events_disabled
 	ld hl, wCurCoordEventScriptAddr
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
 	call GetMapScriptsBank
 	call CallScript
+	ret
+
+CheckFinishedCoordEvent:
+; Return carry if the coord event's script would only check an event that's
+; already set, and end. Running it costs an idle frame, which looks like a stutter.
+	ld hl, wCurCoordEventScriptAddr
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	call .GetByte
+	cp checkevent_command
+	jr nz, .run_script
+	call .GetByte
+	ld e, a
+	call .GetByte
+	ld d, a
+	call .GetByte
+	cp iftrue_command
+	jr nz, .run_script
+	call .GetByte
+	ld c, a
+	call .GetByte
+	ld h, a
+	ld l, c
+	call .GetByte
+	cp end_command
+	jr nz, .run_script
+	ld b, CHECK_FLAG
+	call EventFlagAction
+	ld a, c
+	and a
+	ret z
+	scf
+	ret
+
+.run_script
+	and a
+	ret
+
+.GetByte:
+	call GetMapScriptsBank
+	call GetFarByte
+	inc hl
 	ret
 
 CheckWildEncounterCooldown::
