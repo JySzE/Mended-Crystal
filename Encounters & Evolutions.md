@@ -122,7 +122,7 @@ Smashing a rock has a 40% chance of an encounter in Cianwood City, Route 40, Dar
 
 ## Safari Zone
 
-Pay 500 at the gate in Fuchsia City for 30 Safari Balls and 500 steps. Morning is the same as day, except for Venusaur.
+Pay 500 at the gate in Fuchsia City for 500 steps and 30 Safari Balls, or 1000 for 999 steps and 60 Safari Balls. Morning is the same as day, except for Venusaur.
 
 ### Center
 

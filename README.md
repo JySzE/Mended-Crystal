@@ -56,14 +56,21 @@ Here’s a summary of the features and improvements:
 - [Kurt makes Poké Balls instantly.](https://github.com/pret/pokecrystal/wiki/Kurt-Makes-Pokeballs-Instantly)
 - [Simplified clock reset (Down + B at title screen).](https://github.com/pret/pokecrystal/wiki/Simplify-the-Clock-Reset-Procedure)
 - [Instant text scrolling speed set as new default.](https://github.com/pret/pokecrystal/wiki/Add-a-new-text-scrolling-speed)
-- Optional 2× battle sequence speed setting (1× or 2×), configurable in the Options menu.
+- <details>
+  <summary>Optional 2× battle sequence speed setting (1× or 2×), configurable in the Options menu.</summary>
+  <ul>
+    <li>Speeds up wild battles, trainer battles and Safari Zone battles.</li>
+    <li>All battle text shows quickly in 2×, even with the text speed set to MID or SLOW.</li>
+    <li>Move animations always play at normal speed.</li>
+  </ul>
+  </details>
 - Press B on the FIGHT / PKMN / PACK / RUN menu to move the cursor straight to RUN.
 - [Removed save delay (overwrite confirmation retained).](https://github.com/pret/pokecrystal/wiki/Remove-the-artificial-save-delay)
 - [Automatically reuse Repel.](https://github.com/pret/pokecrystal/wiki/Automatically-reuse-Repel)
 - [Change the speed of healing at a Pokemon Center.](https://github.com/pret/pokecrystal/wiki/Speed-up-Pok%C3%A9mon-Center-Healing#2-speed-up-pok%C3%A9ball-animation)
 - Make ALL eggs 30% easier to hatch.
 - Shiny Pokémon can now be either gender.
-- When teaching a TM, HM or Move Tutor move, Pokémon that already know it show "LEARNED" instead of "ABLE".
+- Teaching a TM, HM or Move Tutor move, Pokémon that already know it show "LEARNED" instead of "ABLE".
 - You can't run from a wild shiny Pokémon.
 - The Pack opens on the last item you received, as do the menus for selling, depositing and giving items.
 - Press Select on a Pokémon in the party menu to move it.
@@ -466,6 +473,28 @@ Here’s a summary of the features and improvements:
 
 ## 5. Special Events & Encounters
 
+- <details>
+  <summary>The Safari Zone is open again, with all four areas from Red and Blue.</summary>
+  <ul>
+    <li>The entrance is at the north end of Fuchsia City, and it's open as soon as you get there.</li>
+    <li>Pay ¥500 for 500 steps and 30 Safari Balls, or ¥1000 for 999 steps and 60 Safari Balls.</li>
+    <li>The wild Pokémon are mostly fully evolved, many aren't found in the wild anywhere else, and they change between day and night. Each area has a rare one with a 1% chance.</li>
+    <li>See the <a href="Encounters%20%26%20Evolutions.md#safari-zone">Encounters &amp; Evolutions guide</a> for every area's Pokémon and chances.</li>
+    <li>There are items to pick up in every area, rest houses where people share tips, and a prize for finding the Secret House.</li>
+  </ul>
+  </details>
+- <details>
+  <summary>How Safari Zone battles work.</summary>
+  <ul>
+    <li>You throw Safari Balls, bait and rocks yourself, like in Red and Blue, but the odds are kinder.</li>
+    <li>Safari Balls catch as well as Great Balls (1.5×).</li>
+    <li>Bait halves the chance of the Pokémon running away for a few turns, and it doesn't make it harder to catch.</li>
+    <li>A rock doubles the catch rate for the rest of the battle, but the Pokémon is more likely to run for a few turns. Throwing more rocks doesn't raise it further.</li>
+    <li>Bait calms down an angry Pokémon and keeps the rock's bonus, so a rock followed by bait works well.</li>
+    <li>Faster Pokémon run away more often.</li>
+    <li>The game ends when you run out of steps or Safari Balls. Press Start to see how many you have left.</li>
+  </ul>
+  </details>
 - [Celebi event restored with new dialogue.](https://github.com/pret/pokecrystal/wiki/Restore-the-GS-Ball-Celebi-Event)
 - [Kanto Legendary Birds.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/data/wild/flee_mons.asm)
 - Reduced flee chance for Entei and Raikou (100% ~> 10% per turn).
