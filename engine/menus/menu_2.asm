@@ -161,8 +161,13 @@ StartMenu_PrintSafariGameStatus:
 	ld de, wSafariTimeRemaining
 	lb bc, 2, 3
 	call PrintNum
-	hlcoord 4, 1
+	ld hl, wStatusFlags2
+	bit STATUSFLAGS2_SAFARI_LONG_GAME_F, [hl]
 	ld de, .slash_500
+	jr z, .got_total_steps
+	ld de, .slash_999
+.got_total_steps
+	hlcoord 4, 1
 	call PlaceString
 	hlcoord 1, 3
 	ld de, .ball
@@ -176,7 +181,9 @@ StartMenu_PrintSafariGameStatus:
 	ret
 
 .slash_500
-	db "/500@"
+	db "/{d:SAFARI_GAME_STEPS}@"
+.slash_999
+	db "/{d:SAFARI_LONG_GAME_STEPS}@"
 .ball
 	db "BALL×@"
 

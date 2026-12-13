@@ -16,28 +16,64 @@ SafariZoneGateLeftDoorScript:
 	opentext
 	writetext SafariZoneGateWelcomeText
 	promptbutton
+	writetext SafariZoneGateFeesText
+	promptbutton
+.ChooseGame:
 	special PlaceMoneyTopRight
-	writetext SafariZoneGateWouldYouLikeToJoinText
-	yesorno
-	iffalse .Declined
+	writetext SafariZoneGateHowLongText
+	loadmenu .MenuHeader
+	verticalmenu
+	closewindow
+	ifequal 1, .RegularGame
+	ifequal 2, .LongGame
+	writetext SafariZoneGatePleaseComeAgainText
+	waitbutton
+	closetext
+	applymovement PLAYER, SafariZoneGateStepBackMovement
+	end
+
+.RegularGame:
 	checkmoney YOUR_MONEY, SAFARI_GAME_FEE
 	ifequal HAVE_LESS, .NotEnoughMoney
 	takemoney YOUR_MONEY, SAFARI_GAME_FEE
+	callasm StartSafariGame
 	special PlaceMoneyTopRight
 	playsound SFX_TRANSACTION
 	waitsfx
-	writetext SafariZoneGateThatllBe500Text
+	writetext SafariZoneGateRegularFeeText
+	promptbutton
+	writetext SafariZoneGateSpecialBallText
 	promptbutton
 	writetext SafariZoneGateReceivedSafariBallsText
+	sjump .ReceivedSafariBalls
+
+.LongGame:
+	checkmoney YOUR_MONEY, SAFARI_LONG_GAME_FEE
+	ifequal HAVE_LESS, .NotEnoughMoney
+	takemoney YOUR_MONEY, SAFARI_LONG_GAME_FEE
+	callasm StartLongSafariGame
+	special PlaceMoneyTopRight
+	playsound SFX_TRANSACTION
+	waitsfx
+	writetext SafariZoneGateLongFeeText
+	promptbutton
+	writetext SafariZoneGateSpecialBallText
+	promptbutton
+	writetext SafariZoneGateReceivedMoreSafariBallsText
+.ReceivedSafariBalls:
 	playsound SFX_ITEM
 	waitsfx
 	promptbutton
 	writetext SafariZoneGateCallYouOnThePAText
 	waitbutton
 	closetext
-	callasm StartSafariGame
 	setflag ENGINE_SAFARI_ZONE
 	sjump .EnterSafariZone
+
+.NotEnoughMoney:
+	writetext SafariZoneGateNotEnoughMoneyText
+	promptbutton
+	sjump .ChooseGame
 
 .LeavingEarly:
 	opentext
@@ -63,17 +99,18 @@ SafariZoneGateLeftDoorScript:
 	warpfacing UP, SAFARI_ZONE_CENTER, 14, 25
 	end
 
-.NotEnoughMoney:
-	writetext SafariZoneGateNotEnoughMoneyText
-	sjump .StepBack
+.MenuHeader:
+	db MENU_BACKUP_TILES ; flags
+	menu_coords 0, 4, SCREEN_WIDTH - 1, TEXTBOX_Y - 1
+	dw .MenuData
+	db 1 ; default option
 
-.Declined:
-	writetext SafariZoneGatePleaseComeAgainText
-.StepBack:
-	waitbutton
-	closetext
-	applymovement PLAYER, SafariZoneGateStepBackMovement
-	end
+.MenuData:
+	db STATICMENU_CURSOR ; flags
+	db 3 ; items
+	db "{d:SAFARI_GAME_STEPS} STEPS    ¥{d:SAFARI_GAME_FEE}@"
+	db "{d:SAFARI_LONG_GAME_STEPS} STEPS   ¥{d:SAFARI_LONG_GAME_FEE}@"
+	db "CANCEL@"
 
 SafariZoneGateOfficer1Script:
 	jumptextfaceplayer SafariZoneGateWelcomeText
@@ -118,21 +155,34 @@ SafariZoneGateWelcomeText:
 	line "SAFARI ZONE!"
 	done
 
-SafariZoneGateWouldYouLikeToJoinText:
+SafariZoneGateFeesText:
 	text "For just ¥500,"
 	line "you can catch all"
 	cont "the #MON you"
 	cont "want in the park!"
 
-	para "Would you like to"
-	line "join the hunt?"
+	para "For ¥1000, you get"
+	line "twice the time"
+	cont "and SAFARI BALLs!"
 	done
 
-SafariZoneGateThatllBe500Text:
+SafariZoneGateHowLongText:
+	text "How long would you"
+	line "like to play?"
+	done
+
+SafariZoneGateRegularFeeText:
 	text "That'll be ¥500"
 	line "please!"
+	done
 
-	para "We only use a"
+SafariZoneGateLongFeeText:
+	text "That'll be ¥1000"
+	line "please!"
+	done
+
+SafariZoneGateSpecialBallText:
+	text "We only use a"
 	line "special # BALL"
 	cont "here."
 	done
@@ -140,6 +190,11 @@ SafariZoneGateThatllBe500Text:
 SafariZoneGateReceivedSafariBallsText:
 	text "<PLAYER> received"
 	line "30 SAFARI BALLs!"
+	done
+
+SafariZoneGateReceivedMoreSafariBallsText:
+	text "<PLAYER> received"
+	line "60 SAFARI BALLs!"
 	done
 
 SafariZoneGateCallYouOnThePAText:

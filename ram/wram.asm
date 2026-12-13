@@ -2989,9 +2989,9 @@ wStatusFlags::
 
 wStatusFlags2::
 ; bit 0: rockets
-; bit 1: safari game (unused)
+; bit 1: safari game
 ; bit 2: bug contest timer
-; bit 3: unused
+; bit 3: long safari game
 ; bit 4: bike shop call
 ; bit 5: can use sweet scent
 ; bit 6: reached goldenrod

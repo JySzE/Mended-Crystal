@@ -1,12 +1,26 @@
-; The Safari Game: 30 SAFARI BALLs and 500 steps, like in Red and Blue.
+; The Safari Game: 30 SAFARI BALLs and 500 steps, like in Red and Blue, or 60
+; SAFARI BALLs and 999 steps for twice the fee.
 ; It starts and ends in maps/SafariZoneGate.asm.
 
 StartSafariGame::
+	ld hl, wStatusFlags2
+	res STATUSFLAGS2_SAFARI_LONG_GAME_F, [hl]
 	ld a, SAFARI_GAME_BALLS
+	ld bc, SAFARI_GAME_STEPS
+	jr StartSafariGameWithBallsAndSteps
+
+StartLongSafariGame::
+	ld hl, wStatusFlags2
+	set STATUSFLAGS2_SAFARI_LONG_GAME_F, [hl]
+	ld a, SAFARI_LONG_GAME_BALLS
+	ld bc, SAFARI_LONG_GAME_STEPS
+	; fallthrough
+
+StartSafariGameWithBallsAndSteps:
 	ld [wSafariBallsRemaining], a
-	ld a, HIGH(SAFARI_GAME_STEPS)
+	ld a, b
 	ld [wSafariTimeRemaining], a ; big-endian, for PrintNum
-	ld a, LOW(SAFARI_GAME_STEPS)
+	ld a, c
 	ld [wSafariTimeRemaining + 1], a
 	ret
 
@@ -92,8 +106,9 @@ SafariGameTimeUpText:
 	prompt
 
 SafariGameOverText:
-	text "PA: Your SAFARI"
-	line "GAME is over!"
+	text "PA: Your time in"
+	line "the SAFARI ZONE is"
+	cont "over!"
 	done
 
 SafariGameGoodHaulText:
