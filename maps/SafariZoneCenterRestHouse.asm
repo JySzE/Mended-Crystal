@@ -15,7 +15,7 @@ SafariZoneCenterRestHouseScientistScript:
 
 SafariZoneCenterRestHouseGirlText:
 	text "SARA: Where did"
-	line "my boy friend,"
+	line "my husband,"
 	cont "ERIK, go?"
 	done
 
