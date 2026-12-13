@@ -18,23 +18,34 @@ SafariZoneWestRestHouseTeacherScript:
 	jumptextfaceplayer SafariZoneWestRestHouseTeacherText
 
 SafariZoneWestRestHouseScientistText:
-	text "Tossing ROCKs at"
-	line "#MON might"
-	cont "make them run,"
-	cont "but they'll be"
-	cont "easier to catch."
+	text "Here's my secret!"
+
+	para "Throw a ROCK, then"
+	line "some BAIT."
+
+	para "The BAIT calms the"
+	line "#MON down, but"
+	cont "it's still easier"
+	cont "to catch!"
 	done
 
 SafariZoneWestRestHouseCooltrainerMText:
-	text "Using BAIT will"
-	line "make #MON"
-	cont "easier to catch."
+	text "Fast #MON run"
+	line "away more often"
+	cont "than slow ones."
+
+	para "If you meet a fast"
+	line "one, try BAIT!"
 	done
 
 SafariZoneWestRestHouseTeacherText:
-	text "I hiked a lot, but"
-	line "I didn't see any"
-	cont "#MON I wanted."
+	text "I once saw a huge"
+	line "SNORLAX asleep in"
+	cont "the tall grass!"
+
+	para "I've hiked all day"
+	line "looking for it"
+	cont "again."
 	done
 
 SafariZoneWestRestHouse_MapEvents:

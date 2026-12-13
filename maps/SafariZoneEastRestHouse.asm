@@ -18,22 +18,37 @@ SafariZoneEastRestHouseSuperNerdScript:
 	jumptextfaceplayer SafariZoneEastRestHouseSuperNerdText
 
 SafariZoneEastRestHouseScientistText:
-	text "How many did you"
-	line "catch? I'm bushed"
-	cont "from the work!"
+	text "Toss some BAIT,"
+	line "and a #MON will"
+	cont "stop to eat it."
+
+	para "While it's eating,"
+	line "it's less likely"
+	cont "to run away!"
 	done
 
 SafariZoneEastRestHouseRockerText:
-	text "I caught a"
-	line "CHANSEY!"
+	text "I once saw an"
+	line "ESPEON here in the"
+	cont "daytime!"
 
-	para "That makes this"
-	line "all worthwhile!"
+	para "My friend came at"
+	line "night and saw an"
+	cont "UMBREON instead!"
+
+	para "We've been looking"
+	line "for them ever"
+	cont "since!"
 	done
 
 SafariZoneEastRestHouseSuperNerdText:
-	text "Whew! I'm tired"
-	line "from all the fun!"
+	text "A ROCK will make a"
+	line "#MON easier to"
+	cont "catch. One is all"
+	cont "you need!"
+
+	para "But it'll get mad,"
+	line "so it might run!"
 	done
 
 SafariZoneEastRestHouse_MapEvents:

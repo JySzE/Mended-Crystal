@@ -20,9 +20,13 @@ SafariZoneCenterRestHouseGirlText:
 	done
 
 SafariZoneCenterRestHouseScientistText:
-	text "I'm catching"
-	line "#MON to take"
-	cont "home as gifts!"
+	text "I once saw a"
+	line "BLISSEY in the"
+	cont "grass out there!"
+
+	para "It was gone before"
+	line "I could throw a"
+	cont "single BALL…"
 	done
 
 SafariZoneCenterRestHouse_MapEvents:

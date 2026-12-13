@@ -36,13 +36,15 @@ SafariZoneNorthRestHouseOfficerText:
 	done
 
 SafariZoneNorthRestHouseGentlemanText:
-	text "My EEVEE evolved"
-	line "into FLAREON!"
+	text "I once ran into a"
+	line "STEELIX here!"
 
-	para "But, a friend's"
-	line "EEVEE turned into"
-	cont "a VAPOREON!"
-	cont "I wonder why?"
+	para "But at night, I"
+	line "saw a TYRANITAR!"
+
+	para "I was so scared, I"
+	line "dropped my SAFARI"
+	cont "BALLs and ran!"
 	done
 
 SafariZoneNorthRestHouse_MapEvents:
