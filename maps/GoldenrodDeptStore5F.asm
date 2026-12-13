@@ -25,7 +25,34 @@ GoldenrodDeptStore5FCheckIfSundayCallback:
 GoldenrodDeptStore5FClerkScript:
 	faceplayer
 	opentext
-	pokemart MARTTYPE_STANDARD, MART_GOLDENROD_5F
+	checkevent EVENT_GOT_TM02_HEADBUTT
+	iftrue .headbutt
+	checkevent EVENT_GOT_TM08_ROCK_SMASH
+	iftrue .onlyrocksmash
+	sjump .neither
+
+.headbutt
+	checkevent EVENT_GOT_TM08_ROCK_SMASH
+	iftrue .both
+	sjump .onlyheadbutt
+
+.neither
+	pokemart MARTTYPE_STANDARD, MART_GOLDENROD_5F_1
+	closetext
+	end
+
+.onlyheadbutt
+	pokemart MARTTYPE_STANDARD, MART_GOLDENROD_5F_2
+	closetext
+	end
+
+.onlyrocksmash
+	pokemart MARTTYPE_STANDARD, MART_GOLDENROD_5F_3
+	closetext
+	end
+
+.both
+	pokemart MARTTYPE_STANDARD, MART_GOLDENROD_5F_4
 	closetext
 	end
 

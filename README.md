@@ -41,7 +41,7 @@ Here’s a summary of the features and improvements:
   <summary>More items sold in shops.</summary>
   <ul>
     <li>Goldenrod Dept. Store 4F: Sun Stone, Moon Stone, Water Stone, Fire Stone, Thunderstone and Leaf Stone.</li>
-    <li>Celadon Dept. Store 3F: TM09 (Psych Up) and the ThunderPunch, Fire Punch and Ice Punch TMs.</li>
+    <li>Celadon Dept. Store 3F: TM09 (Psych Up).</li>
     <li>Saffron Mart: Twisted Spoon and Up-Grade.</li>
   </ul>
   </details>
