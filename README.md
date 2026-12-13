@@ -23,13 +23,28 @@ Here’s a summary of the features and improvements:
 ### General Improvements
 
 - Obtain all 251 Pokémon without trading.
-- Altered evolution methods for version exclusives and trade evolutions.
+- <details>
+  <summary>Altered evolution methods for version exclusives and trade evolutions.</summary>
+  <ul>
+    <li>Use the Link Cord, King's Rock, Metal Coat, Dragon Scale or Up-Grade from the Pack to evolve Pokémon that used to need a trade.</li>
+    <li>Eevee evolves into Espeon with a Sun Stone and Umbreon with a Moon Stone.</li>
+    <li>See the <a href="Encounters%20%26%20Evolutions.md#evolutions">Encounters &amp; Evolutions guide</a> for the full list.</li>
+  </ul>
+  </details>
 - [Unlimited TM usage.](https://github.com/pret/pokecrystal/wiki/Infinitely-reusable-TMs)
 - [Generation 6 Experience System implemented.](https://github.com/pret/pokecrystal/wiki/Generation-6-Experience-System#1-rework-the-exp-share-item)
 - [Gain experience from catching Pokémon.](https://github.com/pret/pokecrystal/wiki/Gain-experience-from-catching-Pok%C3%A9mon)
 - [New battle text to clarify status move misses and fails.](https://github.com/pret/pokecrystal/wiki/Make-new-battle-text-to-distinguish-status-move-misses-and-fails)
 - [Modify existing gender formula.](https://github.com/pret/pokecrystal/wiki/Modify-existing-gender-formula)
 - [Link Cord for trade evolutions available at Goldenrod Dept. Store.](https://github.com/UberMedic7/patched-crystal/blob/c0f43e61025627343a8153f11653817ebd9623cc/data/items/marts.asm#L127)
+- <details>
+  <summary>More items sold in shops.</summary>
+  <ul>
+    <li>Goldenrod Dept. Store 4F: Sun Stone, Moon Stone, Water Stone, Fire Stone, Thunderstone and Leaf Stone.</li>
+    <li>Celadon Dept. Store 3F: TM09 (Psych Up) and the ThunderPunch, Fire Punch and Ice Punch TMs.</li>
+    <li>Saffron Mart: Twisted Spoon and Up-Grade.</li>
+  </ul>
+  </details>
 - [Smashing rocks now yields items, including fossils.](https://github.com/pret/pokecrystal/wiki/Smashing-rocks-has-a-chance-to-contain-items)
 - [New battle rewards from Battle Tower and Buena’s Password.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/maps/BattleTower1F.asm)
 - Opponents now taunt you after a white out in any battle.
@@ -38,16 +53,29 @@ Here’s a summary of the features and improvements:
 - The Move Relearner can also teach moves from a Pokémon's earlier evolutions.
 - [Correct grammar for plural trainers like Twins.](https://github.com/pret/pokecrystal/wiki/Correct-grammar-for-plural-trainers-like-Twins)
 - [Show move names when you receive or buy a TM or HM.](https://github.com/pret/pokecrystal/wiki/Show-move-names-for-TMs-and-HMs-when-receiving-or-buying)
-- [Reviving Pokemon from Fossils.](https://github.com/pret/pokecrystal/wiki/Reviving-Pok%C3%A9mon-from-Fossils-(Gen-I))
+- [Reviving Pokémon from Fossils.](https://github.com/pret/pokecrystal/wiki/Reviving-Pok%C3%A9mon-from-Fossils-(Gen-I))
 - [Lottery Corner generates a lucky number daily instead of weekly.](https://github.com/pret/pokecrystal/wiki/Make-the-Lottery-Corner-generate-a-lucky-number-daily-instead-of-weekly)
 - [Short beeping noise for low HP.](https://github.com/pret/pokecrystal/wiki/Short-beeping-noise-for-low-HP)
-- [Gym Leaders rematchs after you gain access to MT. Silver.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/data/trainers/parties.asm)
+- [Gym Leader rematches after you gain access to Mt. Silver.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/data/trainers/parties.asm)
+- The Eevee you receive in Goldenrod is now level 15 instead of 20.
+- Shiny Pokémon can now be either gender.
 - <details>
   <summary>Headbutt trees no longer depend on your Trainer ID.</summary>
   <ul>
     <li>Every tree now has a 60% chance of an encounter, and 1 in 5 encounters use the tree's rare table.</li>
     <li>Previously each tree's odds were hidden and set by its location and your Trainer ID, so half of all trees almost never had anything.</li>
     <li>See the <a href="Encounters%20%26%20Evolutions.md#headbutt-trees">Encounters &amp; Evolutions guide</a> for every tree's Pokémon and chances.</li>
+  </ul>
+  </details>
+- <details>
+  <summary>New item: Shiny Berry.</summary>
+  <ul>
+    <li>1 in 256 chance to find one when picking Berries or Apricorns (empty tree never gives one).</li>
+    <li>Use it on a party Pokémon to make it shiny.</li>
+    <li>A Pokémon that's asleep, frozen or fainted won't move or cry during the Shiny Berry scene (it still turns shiny and sparkles), the same as on its stats screen.</li>
+    <li>The Pokémon keeps its gender, its HP DV becomes 8, and its Attack DV stays as close as possible to what it was.</li>
+    <li>Has no effect on eggs, Unown or Pokémon that are already shiny.</li>
+    <li>Can't be sold.</li>
   </ul>
   </details>
 
@@ -67,13 +95,14 @@ Here’s a summary of the features and improvements:
 - Press B on the FIGHT / PKMN / PACK / RUN menu to move the cursor straight to RUN.
 - [Removed save delay (overwrite confirmation retained).](https://github.com/pret/pokecrystal/wiki/Remove-the-artificial-save-delay)
 - [Automatically reuse Repel.](https://github.com/pret/pokecrystal/wiki/Automatically-reuse-Repel)
-- [Change the speed of healing at a Pokemon Center.](https://github.com/pret/pokecrystal/wiki/Speed-up-Pok%C3%A9mon-Center-Healing#2-speed-up-pok%C3%A9ball-animation)
+- [Change the speed of healing at a Pokémon Center.](https://github.com/pret/pokecrystal/wiki/Speed-up-Pok%C3%A9mon-Center-Healing#2-speed-up-pok%C3%A9ball-animation)
 - Make ALL eggs 30% easier to hatch.
-- Shiny Pokémon can now be either gender.
 - Teaching a TM, HM or Move Tutor move, Pokémon that already know it show "LEARNED" instead of "ABLE".
 - You can't run from a wild shiny Pokémon.
 - The Pack opens on the last item you received, as do the menus for selling, depositing and giving items.
 - Press Select on a Pokémon in the party menu to move it.
+- [Display more information on the move screen.](https://github.com/pret/pokecrystal/wiki/Display-more-information-on-the-move-screen)
+- [Add 4th Stats Page [Met, DVs, Hidden Power] Thanks getkosiorekt.](https://github.com/pret/pokecrystal/wiki/Add-a-fourth-stats-page)
 - <details>
   <summary>Type chart in battle (hold Select on the FIGHT / PKMN / PACK / RUN menu).</summary>
   <ul>
@@ -120,18 +149,7 @@ Here’s a summary of the features and improvements:
   </ul>
   </details>
 - <details>
-  <summary>New item: Shiny Berry.</summary>
-  <ul>
-    <li>1 in 256 chance to find one when picking Berries or Apricorns (empty tree never gives one).</li>
-    <li>Use it on a party Pokémon to make it shiny.</li>
-    <li>A Pokémon that's asleep, frozen or fainted won't move or cry during the Shiny Berry scene (it still turns shiny and sparkles), the same as on its stats screen.</li>
-    <li>The Pokémon keeps its gender, its HP DV becomes 8, and its Attack DV stays as close as possible to what it was.</li>
-    <li>Has no effect on eggs, Unown or Pokémon that are already shiny.</li>
-    <li>Can't be sold.</li>
-  </ul>
-  </details>
-- <details>
-  <summary><a href="https://github.com/pret/pokecrystal/wiki/Allow-using-a-field-move-if-the-Pokemon-can-learn-it">Pokemon can now use Field moves without learning them.</a></summary>
+  <summary><a href="https://github.com/pret/pokecrystal/wiki/Allow-using-a-field-move-if-the-Pokemon-can-learn-it">Pokémon can now use Field moves without learning them.</a></summary>
   <ul>
     <li>Requires you to have the HM or TM + the required badge and situation to use field moves.</li>
     <li>Requires you to have a Pokémon in the party that can learn the TM or HM.</li>
@@ -147,7 +165,7 @@ Here’s a summary of the features and improvements:
 
 - Altered title screen.
 - Updated generic Pokémon sprites (indoor and outdoor).
-- [Color Pokemon pictures shown in overworld.](https://github.com/pret/pokecrystal/wiki/Color-Pok%C3%A9mon-pictures-shown-in-overworld)
+- [Color Pokémon pictures shown in overworld.](https://github.com/pret/pokecrystal/wiki/Color-Pok%C3%A9mon-pictures-shown-in-overworld)
 - [Party menu icons colored by species.](https://github.com/pret/pokecrystal/wiki/Color-party-menu-icons-by-species)
 - [New Lapras surfing sprite by DamienDoury.](https://github.com/DamienDoury/pokecrystal/blob/master/gfx/sprites/surf.png)
 - [Unique colors for each Poké Ball thrown.](https://github.com/pret/pokecrystal/wiki/Use-unique-colors-for-each-thrown-Pok%C3%A9-Ball)
@@ -158,8 +176,6 @@ Here’s a summary of the features and improvements:
 - [Show the tops of leaders heads on the trainer card for Johto and Kanto.](https://github.com/pret/pokecrystal/wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card)
 - [Option to show shiny colors in Pokedex. (press select)](https://github.com/pret/pokecrystal/wiki/Option-to-show-shiny-colors-in-Pok%C3%A9dex)
 - [Tiles are now still animated even if a text box is open.](https://github.com/pret/pokecrystal/wiki/Tips-and-tricks#animate-tiles-even-when-textboxes-are-open)
-- [Display more information on the move screen.](https://github.com/pret/pokecrystal/wiki/Display-more-information-on-the-move-screen)
-- [Add 4th Stats Page [Met, DVs, Hidden Power] Thanks getkosiorekt.](https://github.com/pret/pokecrystal/wiki/Add-a-fourth-stats-page)
 - Restored the original Japanese sprites for Beauty, Fisher, Medium, Sage, and Swimmer♀.
 - Restored the original Japanese Jynx sprites and shiny colors.
 - <details>
@@ -175,18 +191,16 @@ Here’s a summary of the features and improvements:
 
 - [Ghost type attacks are now special and Dark type attacks are now physical.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/constants/type_constants.asm)
 - Chikorita, Bayleef and Meganium all got very minor buffs to defense and special defense.
-- Chikorita, Bayleef and Meganium all got revised evolution movesets and egg moves.
 
 ### Moves
 
+- Chikorita, Bayleef and Meganium all got revised evolution movesets and egg moves.
 - [Lugia and Ho-Oh now have signature moves instead of Gust.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/data/pokemon/evos_attacks.asm)
 - [Tri-Attack can no longer inflict BRN on FIRE types and FRZ on ICE types.](https://github.com/pret/pokecrystal/wiki/Prevent-Steel%E2%80%90types-from-being-poisoned-by-Twineedle)
 - Entei and Raikou both now learn Roar at 41.
 - [Gyarados can learn Fly.](https://i.imgur.com/5t4irK1.jpeg)
 - Lapras can learn Waterfall.
 - Quagsire can learn Waterfall
-- TM09 (Psych Up) sold in the 3F Celadon Store.
-- Twisted Spoons can be found in the Saffron Mart.
 - <details>
   <summary>Ditto now transforms automatically when it enters battle instead of wasting a turn using Transform.</summary>
   <ul>
@@ -202,7 +216,6 @@ Here’s a summary of the features and improvements:
 ### Wild Levels
 
 - Lapras wild level is now 30.
-- Eevee you receive in goldenrod is now level 15 instead of 20.
 - <details>
   <summary>Johto Grass Mons.</summary>
   <table>
@@ -331,7 +344,7 @@ Here’s a summary of the features and improvements:
         <td>42 - 44</td>
       </tr>
       <tr>
-        <td>31 - 45</td>
+        <td>31 - 35</td>
         <td>42 - 44</td>
       </tr>
       <tr>
@@ -392,7 +405,7 @@ Here’s a summary of the features and improvements:
   </table>
   </details>
 - <details>
-  <summary>Johto Tree Mons.</summary>
+  <summary>Johto Tree &amp; Rock Smash Mons.</summary>
   <table>
     <thead>
       <tr>
@@ -402,11 +415,11 @@ Here’s a summary of the features and improvements:
     </thead>
     <tbody>
       <tr>
-        <td>10</td>
+        <td>10 (trees)</td>
         <td>15</td>
       </tr>
       <tr>
-        <td>15</td>
+        <td>15 (Rock Smash)</td>
         <td>20</td>
       </tr>
     </tbody>
@@ -498,14 +511,14 @@ Here’s a summary of the features and improvements:
 - [Celebi event restored with new dialogue.](https://github.com/pret/pokecrystal/wiki/Restore-the-GS-Ball-Celebi-Event)
 - [Kanto Legendary Birds.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/data/wild/flee_mons.asm)
 - Reduced flee chance for Entei and Raikou (100% ~> 10% per turn).
-- Mewtwo and Mew.
+- Mewtwo appears in Silver Cave after you beat Red, and Mew is hidden somewhere in the game.
 
 ## Additional Information
 
 ### Questions
 
 - <details>
-  <summary>Where do I find fossil Pokemon?</summary>
+  <summary>Where do I find fossil Pokémon?</summary>
   <p>You can find fossils by smashing rocks with Rock Smash! You can then revive said fossils using an NPC inside the Ruins of Alph Research Center!</p>
   </details>
 - <details>
@@ -519,7 +532,7 @@ Here’s a summary of the features and improvements:
   <p>As long as the changes maintain the overall feel of Generation 2, I’m open to adding more!</p>
   </details>
 - <details>
-  <summary>What item are found from smashing rocks?</summary>
+  <summary>What items are found from smashing rocks?</summary>
   <ul>
     <li>Metal Coat</li>
     <li>Thick Club</li>
@@ -573,6 +586,6 @@ Here’s a summary of the features and improvements:
 
 ### Guides
 
-- [Pokemon location and Evolution Guide.](Encounters%20&%20Evolutions.md)
+- [Pokémon location and Evolution Guide.](Encounters%20&%20Evolutions.md)
 - [Build Instructions.](INSTALL.md) 
 
