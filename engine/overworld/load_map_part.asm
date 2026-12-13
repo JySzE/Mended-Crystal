@@ -17,13 +17,11 @@ _LoadMapPart::
 	decoord 0, 0
 	ld b, SCREEN_HEIGHT
 .loop
-	ld c, SCREEN_WIDTH
-.loop2
+rept SCREEN_WIDTH
 	ld a, [hli]
 	ld [de], a
 	inc de
-	dec c
-	jr nz, .loop2
+endr
 	ld a, l
 	add METATILE_WIDTH
 	ld l, a
