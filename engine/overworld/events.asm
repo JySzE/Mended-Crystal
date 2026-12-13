@@ -183,11 +183,22 @@ ResetOverworldDelay:
 	ret
 
 NextOverworldFrame:
+; Wait until VBlank has counted wOverworldDelay down to 0.
+; Interrupts are off between reading the delay and halting, so VBlank can't count
+; it down in between and leave us waiting for a frame that has already passed.
+; halt still wakes up for a pending interrupt, which runs after the ei.
+	di
 	ld a, [wOverworldDelay]
 	and a
-	ret z
-	ld c, a
-	call DelayFrames
+	jr z, .done
+	halt
+	nop
+	ei
+	nop
+	jr NextOverworldFrame
+
+.done
+	ei
 	ret
 
 HandleMapTimeAndJoypad:
