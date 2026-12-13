@@ -1,12 +1,12 @@
 	object_const_def
-	const SAFARIZONESECRETHOUSE_FISHING_GURU
+	const SAFARIZONESECRETHOUSE_WARDEN
 
 SafariZoneSecretHouse_MapScripts:
 	def_scene_scripts
 
 	def_callbacks
 
-SafariZoneSecretHouseFishingGuruScript:
+SafariZoneSecretHouseWardenScript:
 	faceplayer
 	opentext
 	checkevent EVENT_GOT_LEFTOVERS_FROM_SAFARI_ZONE
@@ -29,35 +29,31 @@ SafariZoneSecretHouseFishingGuruScript:
 	end
 
 SafariZoneSecretHouseYouHaveWonText:
-	text "Ah! Finally!"
+	text "WARDEN: Ah! You"
+	line "found the SECRET"
+	cont "HOUSE!"
 
-	para "You're the first"
-	line "person to reach"
-	cont "the SECRET HOUSE!"
-
-	para "I was getting"
-	line "worried that no"
-
-	para "one would win our"
-	line "campaign prize."
+	para "The last one to"
+	line "get here was a boy"
+	cont "named RED, three"
+	cont "years ago!"
 
 	para "Congratulations!"
-	line "You have won!"
+	line "You've won our"
+	cont "campaign prize!"
 	done
 
 SafariZoneSecretHouseLeftoversText:
-	text "Let a #MON hold"
-	line "those LEFTOVERS."
+	text "I was saving those"
+	line "LEFTOVERS for"
+	cont "lunch, but you"
+	cont "earned them!"
 
-	para "It will nibble on"
-	line "them and regain a"
-
-	para "little HP each"
-	line "turn in battle."
-
-	para "They're very rare,"
-	line "so take good care"
-	cont "of them!"
+	para "Let a #MON hold"
+	line "them, and it will"
+	cont "regain a little HP"
+	cont "each turn in"
+	cont "battle."
 	done
 
 SafariZoneSecretHouseNoRoomText:
@@ -78,4 +74,4 @@ SafariZoneSecretHouse_MapEvents:
 	def_bg_events
 
 	def_object_events
-	object_event  3,  3, SPRITE_FISHING_GURU, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, SafariZoneSecretHouseFishingGuruScript, -1
+	object_event  3,  3, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SafariZoneSecretHouseWardenScript, -1
