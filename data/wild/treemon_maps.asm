@@ -41,8 +41,8 @@ TreeMonMaps:
 	db -1
 
 RockMonMaps:
-	treemon_map CIANWOOD_CITY,             TREEMON_SET_ROCK
-	treemon_map ROUTE_40,                  TREEMON_SET_ROCK
-	treemon_map DARK_CAVE_VIOLET_ENTRANCE, TREEMON_SET_ROCK
-	treemon_map SLOWPOKE_WELL_B1F,         TREEMON_SET_ROCK
+	treemon_map CIANWOOD_CITY,             TREEMON_SET_ROCK_BEACH
+	treemon_map ROUTE_40,                  TREEMON_SET_ROCK_BEACH
+	treemon_map DARK_CAVE_VIOLET_ENTRANCE, TREEMON_SET_ROCK_CAVE
+	treemon_map SLOWPOKE_WELL_B1F,         TREEMON_SET_ROCK_CAVE ; no rocks to smash here
 	db -1

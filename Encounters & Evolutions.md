@@ -113,12 +113,33 @@ Every Headbutt tree has a 60% chance of an encounter (it no longer depends on yo
 
 ## Rock Smash
 
-Smashing a rock has a 40% chance of an encounter in Cianwood City, Route 40, Dark Cave (Violet City Entrance) and Slowpoke Well B1F. Both Pokemon are level 20.
+Every smashed rock gives either a wild Pokemon or an item.
 
-|  **Pokemon**  |  **Chance**  |
-|:-------------:|:------------:|
-|     Krabby    |     36%      |
-|    Shuckle    |      4%      |
+Smashing a rock has a 25% chance of an encounter in Cianwood City, Route 40 and Dark Cave (Violet City Entrance). All of them are level 20.
+
+| **Chance** | **Cianwood City, Route 40** | **Dark Cave (Violet City Entrance)** |
+|:----------:|:---------------------------:|:------------------------------------:|
+|    10%     |           Krabby            |               Geodude                |
+|    10%     |           Corsola           |               Diglett                |
+|     5%     |          Sudowoodo          |               Shuckle                |
+
+If no Pokemon appears, you get an item. The rocks in Burned Tower 1F, Ice Path B3F and Mt. Moon Square never have Pokemon, so they always give an item.
+
+| **Item** | **Cianwood City, Route 40, Dark Cave** | **Burned Tower 1F, Ice Path B3F, Mt. Moon Square** |
+|:-------------:|:------------:|:------------:|
+|   Hard Stone  |    13.5%     |     18% |
+|   Everstone   |    10.5%     |     14% |
+|    Stardust   |    10.5%     |     14% |
+|     Pearl     |    10.5%     |     14% |
+|  Brick Piece  |      9%      |     12% |
+|  Dome Fossil  |    3.75%     |      5% |
+|  Helix Fossil |    3.75%     |      5% |
+|   Old Amber   |    3.75%     |      5% |
+|   Thick Club  |      3%      |      4% |
+|   Metal Coat  |    2.25%     |      3% |
+|     Nugget    |     1.5%     |      2% |
+|   Star Piece  |     1.5%     |      2% |
+|   Big Pearl   |     1.5%     |      2% |
 
 ## Safari Zone
 

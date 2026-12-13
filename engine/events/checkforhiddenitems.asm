@@ -83,8 +83,10 @@ CheckForHiddenItems:
 	ret
 
 RockItemEncounter:
+; Every smashed rock without a wild Pokemon gives an item.
 	ld hl, .RockItems
-	call Random
+	ld a, 100
+	call RandomRange
 .loop
 	sub [hl]
 	jr c, .ok
@@ -93,23 +95,23 @@ RockItemEncounter:
 	jr .loop
 
 .ok
-	ld a, [hli]
-	inc a
-	jr z, .done
-	ld a, [hli]
-.done
+	inc hl
+	ld a, [hl]
 	ld [wScriptVar], a
 	ret
-	
+
 .RockItems:
-	db 1, METAL_COAT
-	db 2, THICK_CLUB
-	db 4, NUGGET
-	db 4, STAR_PIECE
-	db 4, BIG_PEARL
-	db 8, DOME_FOSSIL
-	db 8, HELIX_FOSSIL
-	db 8, OLD_AMBER
-	db 10, BRICK_PIECE
-	db 10, PEARL
-	db -1
+; %, item (must add up to 100)
+	db 18, HARD_STONE
+	db 14, EVERSTONE
+	db 14, STARDUST
+	db 14, PEARL
+	db 12, BRICK_PIECE
+	db  5, DOME_FOSSIL
+	db  5, HELIX_FOSSIL
+	db  5, OLD_AMBER
+	db  4, THICK_CLUB
+	db  3, METAL_COAT
+	db  2, NUGGET
+	db  2, STAR_PIECE
+	db  2, BIG_PEARL

@@ -38,11 +38,11 @@ RockMonEncounter:
 	call GetTreeMons
 	jr nc, .no_battle
 
-	; 40% chance of an encounter
-	ld a, 10
+	; 25% chance of an encounter
+	ld a, 4
 	call RandomRange
-	cp 4
-	jr nc, .no_battle
+	and a
+	jr nz, .no_battle
 
 	call SelectTreeMon
 	jr nc, .no_battle

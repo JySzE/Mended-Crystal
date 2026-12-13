@@ -34,6 +34,7 @@ Here’s a summary of the features and improvements:
 - [Modify existing gender formula.](https://github.com/pret/pokecrystal/wiki/Modify-existing-gender-formula)
 - [Link Cord for trade evolutions available at Goldenrod Dept. Store.](https://github.com/UberMedic7/patched-crystal/blob/c0f43e61025627343a8153f11653817ebd9623cc/data/items/marts.asm#L127)
 - [Smashing rocks now yields items, including fossils.](https://github.com/pret/pokecrystal/wiki/Smashing-rocks-has-a-chance-to-contain-items)
+- Every smashed rock gives either a wild Pokémon or an item. [See the chance table.](Encounters%20%26%20Evolutions.md#rock-smash)
 - [New battle rewards from Battle Tower and Buena’s Password.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/maps/BattleTower1F.asm)
 - Opponents now taunt you after a white out in any battle.
 - [New Berry Pocket for Berries and Apricorns.](https://github.com/pret/pokecrystal/wiki/Add-a-new-Pack-pocket#10-update-the-crystal-only-pack-engine)
@@ -593,16 +594,19 @@ Here’s a summary of the features and improvements:
 <details>
   <summary>What items are found from smashing rocks?</summary>
   <ul>
-    <li>Metal Coat</li>
-    <li>Thick Club</li>
-    <li>Nugget</li>
-    <li>Star Piece</li>
-    <li>Big Pearl</li>
+    <li>Hard Stone</li>
+    <li>Everstone</li>
+    <li>Stardust</li>
+    <li>Pearl</li>
+    <li>Brick Piece</li>
     <li>Dome Fossil</li>
     <li>Helix Fossil</li>
     <li>Old Amber</li>
-    <li>Brick Piece</li>
-    <li>Pearl</li>
+    <li>Thick Club</li>
+    <li>Metal Coat</li>
+    <li>Nugget</li>
+    <li>Star Piece</li>
+    <li>Big Pearl</li>
   </ul>
 </details>
 

@@ -188,7 +188,8 @@ DEF NUM_ROAMMON_MAPS EQU 16 ; RoamMaps table size (see data/wild/roammon_maps.as
 	const TREEMON_SET_KANTO
 	const TREEMON_SET_LAKE
 	const TREEMON_SET_FOREST
-	const TREEMON_SET_ROCK
+	const TREEMON_SET_ROCK_BEACH
+	const TREEMON_SET_ROCK_CAVE
 DEF NUM_TREEMON_SETS EQU const_value
 
 ; ChangeHappiness arguments (see data/events/happiness_changes.asm)

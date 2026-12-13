@@ -8,7 +8,8 @@ TreeMons:
 	dw TreeMonSet_Kanto
 	dw TreeMonSet_Lake
 	dw TreeMonSet_Forest
-	dw TreeMonSet_Rock
+	dw TreeMonSet_RockBeach
+	dw TreeMonSet_RockCave
 	assert_table_length NUM_TREEMON_SETS
 	dw TreeMonSet_City ; unused
 
@@ -124,7 +125,14 @@ TreeMonSet_Forest:
 	db 15, HERACROSS,  15
 	db -1
 
-TreeMonSet_Rock:
-	db 90, KRABBY,     20
-	db 10, SHUCKLE,    20
+TreeMonSet_RockBeach:
+	db 40, KRABBY,     20
+	db 40, CORSOLA,    20
+	db 20, SUDOWOODO,  20
+	db -1
+
+TreeMonSet_RockCave:
+	db 40, GEODUDE,    20
+	db 40, DIGLETT,    20
+	db 20, SHUCKLE,    20
 	db -1
