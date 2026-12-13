@@ -69,7 +69,7 @@ FuchsiaCityPokefanMText:
 
 FuchsiaCityTeacherText:
 	text "Did you try the"
-	line "SAFARI GAME? Some"
+	line "SAFARI ZONE? Some"
 
 	para "#MON can only"
 	line "be caught there."
@@ -101,7 +101,7 @@ WardensHomeSignText:
 	done
 
 SafariZoneSignText:
-	text "SAFARI GAME"
+	text "SAFARI ZONE"
 	line "#MON-U-CATCH!"
 	done
 

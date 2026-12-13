@@ -937,7 +937,7 @@ SquirtBottleDesc:
 	next "watering plants.@"
 
 SafariBallDesc:
-	db   "The SAFARI GAME's"
+	db   "The SAFARI ZONE's"
 	next "special BALL.@"
 
 ParkBallDesc:
