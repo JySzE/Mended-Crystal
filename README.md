@@ -241,6 +241,7 @@ Here’s a summary of the features and improvements:
 - [Colored trainer card badges for both Johto and Kanto.](https://github.com/pret/pokecrystal/wiki/Colored-trainer-card-badges)
 - [Show the tops of leaders heads on the trainer card for Johto and Kanto.](https://github.com/pret/pokecrystal/wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card)
 - [Option to show shiny colors in Pokedex. (press select)](https://github.com/pret/pokecrystal/wiki/Option-to-show-shiny-colors-in-Pok%C3%A9dex)
+- Most shiny Pokémon now have colors closer to HeartGold and SoulSilver.
 - [Tiles are now still animated even if a text box is open.](https://github.com/pret/pokecrystal/wiki/Tips-and-tricks#animate-tiles-even-when-textboxes-are-open)
 - Restored the original Japanese sprites for Beauty, Fisher, Medium, Sage, and Swimmer♀.
 - Restored the original Japanese Jynx sprites and shiny colors.
