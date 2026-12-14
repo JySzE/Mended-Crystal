@@ -94,6 +94,7 @@ DoBattleAnimFrame:
 	dw BattleAnimFunc_AncientPower
 	dw BattleAnimFunc_RockSmash
 	dw BattleAnimFunc_Cotton
+	dw BattleAnimFunc_CaughtStar
 	assert_table_length NUM_BATTLE_ANIM_FUNCS
 
 BattleAnimFunc_Null:
@@ -4164,6 +4165,52 @@ BattleAnimFunc_PsychUp:
 	ld a, [hl]
 	inc [hl]
 	call BattleAnim_StepCircle
+	ret
+
+BattleAnimFunc_CaughtStar:
+; Object hops up and to the side, then disappears.
+; Obj Param: bits 0-3 are how far sideways it goes, bit 4 makes that left
+; instead of right, and bits 5-7 are how high it goes, in 4-pixel steps.
+	ld hl, BATTLEANIMSTRUCT_VAR1
+	add hl, bc
+	ld a, [hl]
+	inc [hl]
+	cp 24
+	jp nc, DeinitBattleAnimation
+	ld e, a
+	ld hl, BATTLEANIMSTRUCT_PARAM
+	add hl, bc
+	ld a, [hl]
+	push af
+	swap a
+	rrca
+	and %111
+	add a
+	add a
+	ld d, a
+	ld a, e
+	add 32 ; the negative half of the sine wave is up
+	push de
+	call BattleAnim_Sine
+	pop de
+	ld hl, BATTLEANIMSTRUCT_YOFFSET
+	add hl, bc
+	ld [hl], a
+	pop af
+	ld d, a
+	srl e
+	and %10000
+	add a ; 32 if going left
+	add e
+	ld e, a
+	ld a, d
+	and $f
+	ld d, a
+	ld a, e
+	call BattleAnim_Sine
+	ld hl, BATTLEANIMSTRUCT_XOFFSET
+	add hl, bc
+	ld [hl], a
 	ret
 
 BattleAnimFunc_Cotton:

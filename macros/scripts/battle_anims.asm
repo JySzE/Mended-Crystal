@@ -236,9 +236,10 @@ MACRO anim_keepsprites
 	db anim_keepsprites_command
 ENDM
 
-	const anim_0xf5_command ; $f5
-MACRO anim_0xf5
-	db anim_0xf5_command
+	const anim_ballcolor_command ; $f5
+MACRO anim_ballcolor
+	db anim_ballcolor_command
+	db \1 ; BALL_COLOR_*
 ENDM
 
 	const anim_0xf6_command ; $f6

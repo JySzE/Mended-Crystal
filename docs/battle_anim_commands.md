@@ -199,14 +199,16 @@ Sets `rOBP1` to *colors*.
 
 ## `$F4`: `anim_keepsprites`
 
-Causes only the palettes to be cleared from the OAM memory when the animation ends, instead of clearing all of the OAM memory. This causes all objects to start using palette 0 (monochrome) when the animation script ends, and whatever objects were on the screen before the last `anim_ret` will stay on the screen.
+Keeps the OAM memory and the object palettes as they are when the animation ends, instead of clearing them. Whatever objects were on the screen before the last `anim_ret` will stay on the screen, in the same colors.
 
 This is only used for the Poke Ball animation.
 
 
-## `$F5`: `anim_0xf5`
+## `$F5`: `anim_ballcolor` *color*
 
-Does nothing. Unused.
+Darkens the thrown Poké Ball, or puts its own colors back. *color* is a `BALL_COLOR_*` constant.
+
+This is only used for the Poke Ball animation.
 
 
 ## `$F6`: `anim_0xf6`

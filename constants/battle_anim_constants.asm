@@ -220,7 +220,15 @@ DEF BATTLEANIM_BASE_TILE EQU 7 * 7  ; Maximum size of a pokemon picture
 	const BATTLE_ANIM_OBJ_PLAYERHEAD_2ROW     ; bb
 	const BATTLE_ANIM_OBJ_SAFARI_BAIT         ; bc
 	const BATTLE_ANIM_OBJ_SAFARI_ROCK         ; bd
+	const BATTLE_ANIM_OBJ_CAUGHT_STAR         ; be
 DEF NUM_BATTLE_ANIM_OBJS EQU const_value
+
+; anim_ballcolor arguments
+	const_def
+	const BALL_COLOR_NORMAL   ; 0
+	const BALL_COLOR_DARK_1   ; 1
+	const BALL_COLOR_DARK_2   ; 2
+	const BALL_COLOR_DARK_3   ; 3
 
 ; DoBattleAnimFrame arguments (see engine/battle_anims/functions.asm)
 	const_def
@@ -304,6 +312,7 @@ DEF NUM_BATTLE_ANIM_OBJS EQU const_value
 	const BATTLE_ANIM_FUNC_ANCIENT_POWER             ; 4d
 	const BATTLE_ANIM_FUNC_ROCK_SMASH                ; 4e
 	const BATTLE_ANIM_FUNC_COTTON                    ; 4f
+	const BATTLE_ANIM_FUNC_CAUGHT_STAR               ; 50
 DEF NUM_BATTLE_ANIM_FUNCS EQU const_value
 
 ; BattleAnimFrameData indexes (see data/battle_anims/framesets.asm)

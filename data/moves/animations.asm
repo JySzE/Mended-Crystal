@@ -309,7 +309,7 @@ BattleAnim_ThrowPokeBall:
 	anim_if_param_equal ULTRA_BALL, .UltraBall
 	anim_if_param_equal GREAT_BALL, .GreatBall
 	; any other ball
-	anim_2gfx BATTLE_ANIM_GFX_POKE_BALL, BATTLE_ANIM_GFX_SMOKE
+	anim_3gfx BATTLE_ANIM_GFX_POKE_BALL, BATTLE_ANIM_GFX_SMOKE, BATTLE_ANIM_GFX_SPEED
 	anim_sound 6, 2, SFX_THROW_BALL
 	anim_obj BATTLE_ANIM_OBJ_POKE_BALL, 68, 92, $40
 	anim_wait 36
@@ -331,7 +331,7 @@ BattleAnim_ThrowPokeBall:
 	anim_ret
 
 .UltraBall:
-	anim_2gfx BATTLE_ANIM_GFX_POKE_BALL, BATTLE_ANIM_GFX_SMOKE
+	anim_3gfx BATTLE_ANIM_GFX_POKE_BALL, BATTLE_ANIM_GFX_SMOKE, BATTLE_ANIM_GFX_SPEED
 	anim_sound 6, 2, SFX_THROW_BALL
 	anim_obj BATTLE_ANIM_OBJ_POKE_BALL, 68, 92, $40
 	anim_wait 36
@@ -344,7 +344,7 @@ BattleAnim_ThrowPokeBall:
 	anim_jump .Shake
 
 .GreatBall:
-	anim_2gfx BATTLE_ANIM_GFX_POKE_BALL, BATTLE_ANIM_GFX_SMOKE
+	anim_3gfx BATTLE_ANIM_GFX_POKE_BALL, BATTLE_ANIM_GFX_SMOKE, BATTLE_ANIM_GFX_SPEED
 	anim_sound 6, 2, SFX_THROW_BALL
 	anim_obj BATTLE_ANIM_OBJ_POKE_BALL, 68, 92, $40
 	anim_wait 36
@@ -401,6 +401,19 @@ BattleAnim_ThrowPokeBall:
 	anim_jump .Loop
 
 .Click:
+; The ball locks: it darkens, stars hop off it, and its colors fade back in.
+	anim_sound 0, 1, SFX_BALL_CLICK
+	anim_ballcolor BALL_COLOR_DARK_3
+	anim_obj BATTLE_ANIM_OBJ_CAUGHT_STAR, 136, 60, (3 << 5) | %10000 | 14
+	anim_obj BATTLE_ANIM_OBJ_CAUGHT_STAR, 136, 56, (4 << 5)
+	anim_obj BATTLE_ANIM_OBJ_CAUGHT_STAR, 136, 60, (3 << 5) | 14
+	anim_wait 18
+	anim_ballcolor BALL_COLOR_DARK_2
+	anim_wait 5
+	anim_ballcolor BALL_COLOR_DARK_1
+	anim_wait 5
+	anim_ballcolor BALL_COLOR_NORMAL
+	anim_wait 6
 	anim_keepsprites
 	anim_ret
 

@@ -283,3 +283,13 @@ Sfx_Twinkle_Ch5:
 	octave 5
 	note G_, 6
 	sound_ret
+
+Sfx_BallClick:
+	channel_count 1
+	channel 8, Sfx_BallClick_Ch8
+
+Sfx_BallClick_Ch8:
+	noise_note 2, 15, 1, 65
+	noise_note 1, 0, 8, 0
+	noise_note 6, 15, 1, 34
+	sound_ret

@@ -247,31 +247,15 @@ PlaceWindowOverBattleTextbox: ; unreferenced
 BattleAnim_ClearOAM:
 	ld a, [wBattleAnimFlags]
 	bit BATTLEANIM_KEEPSPRITES_F, a
-	jr z, .delete
+	ret nz ; the caught ball stays on screen in its own colors
 
-	; Instead of deleting the sprites, make them all use PAL_BATTLE_OB_ENEMY
-	ld hl, wShadowOAMSprite00Attributes
-	ld c, NUM_SPRITE_OAM_STRUCTS
-.loop
-	ld a, [hl]
-	and ~(PALETTE_MASK | VRAM_BANK_1) ; zeros out the palette bits
-	assert PAL_BATTLE_OB_ENEMY == 0
-	ld [hli], a
-rept SPRITEOAMSTRUCT_LENGTH - 1
-	inc hl
-endr
-	dec c
-	jr nz, .loop
-	ret
-
-.delete
 	ld hl, wShadowOAM
 	ld c, wShadowOAMEnd - wShadowOAM
 	xor a
-.loop2
+.loop
 	ld [hli], a
 	dec c
-	jr nz, .loop2
+	jr nz, .loop
 	ret
 
 RunBattleAnimCommand:
@@ -412,7 +396,7 @@ BattleAnimCommands::
 	dw BattleAnimCmd_OBP0
 	dw BattleAnimCmd_OBP1
 	dw BattleAnimCmd_KeepSprites
-	dw BattleAnimCmd_F5
+	dw BattleAnimCmd_BallColor
 	dw BattleAnimCmd_F6
 	dw BattleAnimCmd_F7
 	dw BattleAnimCmd_IfParamEqual
@@ -1219,7 +1203,67 @@ BattleAnimCmd_KeepSprites:
 	set BATTLEANIM_KEEPSPRITES_F, [hl]
 	ret
 
-BattleAnimCmd_F5:
+BattleAnimCmd_BallColor:
+; Darken the thrown ball, or put its own colors back.
+	call GetBattleAnimByte
+	push af
+	call LoadBattleAnimGFX.LoadBallPalette
+	pop af
+	and a ; BALL_COLOR_NORMAL
+	ret z
+	ld c, a
+	xor a
+	ldh [hCGBPalUpdate], a ; wait until the colors are ready
+	ld hl, wOBPals2 palette PAL_BATTLE_OB_RED color 1
+	ld b, 2
+.color
+	ld a, [hli]
+	ld d, [hl]
+	dec hl
+	ld e, a
+	call .Darken
+	ld a, e
+	ld [hli], a
+	ld a, d
+	ld [hli], a
+	dec b
+	jr nz, .color
+	ld a, TRUE
+	ldh [hCGBPalUpdate], a
+	ret
+
+.Darken:
+; Multiply each part of color de by (8 - c) / 8, which is 1/2 plus 1/4 and/or 1/8.
+	push hl
+	call .Half
+	ld h, d
+	ld l, e ; 1/2
+	call .Half ; 1/4
+	ld a, c
+	cp BALL_COLOR_DARK_3
+	jr z, .no_quarter
+	add hl, de
+.no_quarter
+	call .Half ; 1/8
+	ld a, c
+	cp BALL_COLOR_DARK_2
+	jr z, .no_eighth
+	add hl, de
+.no_eighth
+	ld d, h
+	ld e, l
+	pop hl
+	ret
+
+.Half:
+	srl d
+	rr e
+	ld a, d
+	and %00111101
+	ld d, a
+	ld a, e
+	and %11101111
+	ld e, a
 	ret
 
 BattleAnimCmd_F6:
@@ -1433,8 +1477,13 @@ BattleAnim_RevertPals:
 	ld [wOBP0], a
 	ld [wOBP1], a
 	call DmgToCgbBGPals
+; If the sprites are still on screen, so are their colors.
+	ld a, [wBattleAnimFlags]
+	bit BATTLEANIM_KEEPSPRITES_F, a
+	jr nz, .keep_obj_pals
 	lb de, %11100100, %11100100
 	call DmgToCgbObjPals
+.keep_obj_pals
 	xor a
 	ldh [hSCX], a
 	ldh [hSCY], a

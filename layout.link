@@ -142,7 +142,6 @@ ROMX $32
 	"The End"
 ROMX $33
 	"Move Animations"
-	"Extra Songs 2"
 ROMX $34
 	"Pic Animations 1"
 ROMX $35
@@ -246,6 +245,7 @@ ROMX $5d
 ROMX $5e
 	"UpdateBattleHUDs"
 	"Songs 5"
+	"Extra Songs 2"
 	"Crystal Sound Effects"
 	"mobile5E"
 	"Pics 23"
