@@ -52,6 +52,13 @@ PlayBattleMusic:
 	and a
 	jr nz, .trainermusic
 
+	ld a, [wTempWildMonSpecies]
+	ld hl, LegendaryBattleMusicMons
+	ld de, 1
+	call IsInArray
+	ld de, MUSIC_SUICUNE_BATTLE
+	jp c, .done
+
 	farcall RegionCheck
 	ld a, e
 	and a
@@ -134,6 +141,18 @@ PlayBattleMusic:
 	pop de
 	pop hl
 	ret
+
+LegendaryBattleMusicMons:
+; Suicune, Raikou and Entei are handled by their battle types.
+	db ARTICUNO
+	db ZAPDOS
+	db MOLTRES
+	db MEWTWO
+	db MEW
+	db LUGIA
+	db HO_OH
+	db CELEBI
+	db -1 ; end
 
 ClearBattleRAM:
 	xor a
