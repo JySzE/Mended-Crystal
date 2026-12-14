@@ -3,6 +3,11 @@ _TitleScreen:
 	call ClearSprites
 	call ClearTilemap
 
+; This screen loads faster in double speed mode. Make up the difference, so the
+; title screen starts when it used to.
+	ld c, 6
+	call DelayFrames
+
 ; Turn BG Map update off
 	xor a
 	ldh [hBGMapMode], a

@@ -129,6 +129,8 @@ IntroScene1:
 	call CopyBytes
 	pop af
 	ldh [rSVBK], a
+	ld a, 66
+	call Intro_WaitForSceneLength
 	xor a
 	ldh [hSCX], a
 	ldh [hSCY], a
@@ -202,6 +204,8 @@ IntroScene3:
 	call CopyBytes
 	pop af
 	ldh [rSVBK], a
+	ld a, 45
+	call Intro_WaitForSceneLength
 	xor a
 	ldh [hSCX], a
 	ldh [hSCY], a
@@ -268,6 +272,8 @@ IntroScene5:
 	call CopyBytes
 	pop af
 	ldh [rSVBK], a
+	ld a, 66
+	call Intro_WaitForSceneLength
 	xor a
 	ldh [hSCX], a
 	ldh [hSCY], a
@@ -377,6 +383,8 @@ IntroScene7:
 
 	pop af
 	ldh [rSVBK], a
+	ld a, 104
+	call Intro_WaitForSceneLength
 
 	xor a
 	ldh [hSCX], a
@@ -533,6 +541,8 @@ IntroScene11:
 	call CopyBytes
 	pop af
 	ldh [rSVBK], a
+	ld a, 49
+	call Intro_WaitForSceneLength
 	xor a
 	ldh [hSCX], a
 	ldh [hSCY], a
@@ -659,6 +669,8 @@ IntroScene13:
 	call CopyBytes
 	pop af
 	ldh [rSVBK], a
+	ld a, 84
+	call Intro_WaitForSceneLength
 	xor a
 	ldh [hSCX], a
 	ldh [hSCY], a
@@ -768,6 +780,8 @@ IntroScene15:
 	call CopyBytes
 	pop af
 	ldh [rSVBK], a
+	ld a, 68
+	call Intro_WaitForSceneLength
 	xor a
 	ldh [hSCX], a
 	ld a, SCREEN_HEIGHT_PX
@@ -842,6 +856,8 @@ IntroScene17:
 	call CopyBytes
 	pop af
 	ldh [rSVBK], a
+	ld a, 67
+	call Intro_WaitForSceneLength
 	xor a
 	ldh [hSCX], a
 	ldh [hSCY], a
@@ -916,6 +932,8 @@ IntroScene19:
 	call CopyBytes
 	pop af
 	ldh [rSVBK], a
+	ld a, 72
+	call Intro_WaitForSceneLength
 	xor a
 	ldh [hSCX], a
 	ld a, -5 * TILE_WIDTH
@@ -989,7 +1007,7 @@ IntroScene20:
 IntroScene21:
 ; Suicune gets more distant and turns black.
 	call Intro_ColoredSuicuneFrameSwap
-	ld c, 3
+	ld c, 4 ; one more than in normal speed mode, where the swap takes a frame
 	call DelayFrames
 	xor a
 	ldh [hBGMapMode], a
@@ -1054,6 +1072,8 @@ IntroScene25:
 
 IntroScene26:
 ; Load the final scene.
+	xor a
+	ldh [hVBlankCounter], a ; for Intro_WaitForSceneLength
 	call ClearBGPalettes
 	call ClearSprites
 	call ClearTilemap
@@ -1086,6 +1106,8 @@ IntroScene26:
 	call CopyBytes
 	pop af
 	ldh [rSVBK], a
+	ld a, 47
+	call Intro_WaitForSceneLength
 	xor a
 	ldh [hSCX], a
 	ldh [hSCY], a
@@ -1486,10 +1508,18 @@ Intro_LoadTilemap:
 Intro_Scene16_AnimateSuicune:
 	ld a, [wIntroSceneFrameCounter]
 	and $3
-	jr z, Intro_ColoredSuicuneFrameSwap
+	jr z, .SwapSuicune
 	cp $3
 	jr z, .PrepareForSuicuneSwap
 	ret
+
+.SwapSuicune:
+; The later swaps used to take an extra frame. Keep it in double speed mode, so
+; the scene still lasts as long as its music.
+	ld a, [wIntroSceneFrameCounter]
+	cp $34
+	call nc, DelayFrame
+	jr Intro_ColoredSuicuneFrameSwap
 
 .PrepareForSuicuneSwap:
 	xor a
@@ -1551,6 +1581,9 @@ Intro_SetCGBPalUpdate:
 	ret
 
 Intro_ClearBGPals:
+	xor a
+	ldh [hVBlankCounter], a ; for Intro_WaitForSceneLength
+
 	ldh a, [rSVBK]
 	push af
 	ld a, BANK(wBGPals2)
@@ -1568,6 +1601,19 @@ Intro_ClearBGPals:
 	call DelayFrame
 	call DelayFrame
 	ret
+
+Intro_WaitForSceneLength:
+; Wait until this setup scene has lasted a frames, counting the one that
+; CrystalIntro waits after it. Scenes load faster in double speed mode, which
+; made the intro run ahead of its music.
+	dec a
+	ld c, a
+.loop
+	ldh a, [hVBlankCounter]
+	cp c
+	ret nc
+	call DelayFrame
+	jr .loop
 
 Intro_DecompressRequest2bpp_128Tiles:
 	ldh a, [rSVBK]
