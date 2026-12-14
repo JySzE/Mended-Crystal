@@ -1,4 +1,4 @@
-![Image of Pokémon Mended Crystal Title Screen](https://github.com/JySzE/Mended-Crystal/assets/70117278/8c78b3e2-d2bc-47f0-b3a3-fceb3b7b0c1e)
+![Image of Pokémon Mended Crystal Title Screen](screenshots/title-screen.webp)
 
 Mended Crystal is inspired by **UberMedic7's Patched-Crystal**.
 
