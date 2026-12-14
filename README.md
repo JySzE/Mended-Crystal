@@ -6,6 +6,45 @@ While differences are notable, both projects enhance Pokémon Crystal while pres
 
 This ROM hack includes numerous quality of life changes without altering the original story. 
 
+<table align="center">
+  <tr>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/catch.webp" width="260" alt="Throwing a Love Ball and catching Eevee"><br>Quick ball throw and catch effect</td>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/type-chart.webp" width="260" alt="The type chart opened during a battle"><br>Hold Select for type chart in battle</td>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/overworld.webp" width="260" alt="Walking down a beach and surfing on Lapras"><br>60fps overworld + custom Lapras</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/shiny-berry.webp" width="260" alt="Dragonite turning shiny after using a Shiny Berry"><br>Shiny Berry</td>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/party-icons.webp" width="260" alt="The party menu with custom icons in their own colors"><br>Custom and colored party icons</td>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/ditto.webp" width="260" alt="A wild Ditto turning into Typhlosion as the battle starts"><br>Ditto transforms automatically</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/safari-zone.webp" width="260" alt="Walking in the Safari Zone and catching Chansey"><br>Safari Zone</td>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/celebi.webp" width="260" alt="Celebi appearing at the Ilex Forest shrine"><br>Celebi event</td>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/rock-smash.webp" width="260" alt="Finding a Pearl by smashing a rock"><br>Items from smashed rocks</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/effectiveness.webp" width="260" alt="The move menu showing how well each move works against Scizor"><br>Move effectiveness</td>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/weather-icons.webp" width="260" alt="The rain icon showing in battle after using Rain Dance"><br>Weather and time of day icons</td>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/shiny-dex.webp" width="260" alt="Switching Gyarados between normal and shiny colors in the Pokédex"><br>Shiny colors in the Pokédex</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/stats-page.webp" width="260" alt="Flipping to the stats page with where Dragonite was met, its DVs and Hidden Power type"><br>4th stats page</td>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/badges.webp" width="260" alt="The Trainer Card showing the Johto and Kanto badges"><br>Colored Johto and Kanto badges</td>
+    <td align="center" colspan="2" width="33%"><img src="screenshots/party-swap.webp" width="260" alt="Moving Dragonite to the front of the party with Select"><br>Press Select to move Pokémon</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3" width="50%"><img src="screenshots/field-moves.webp" width="320" alt="Cutting a tree with a Typhlosion that does not know Cut"><br>Use HM moves without teaching them</td>
+    <td align="center" colspan="3" width="50%"><img src="screenshots/legendary-birds.webp" width="320" alt="Finding Articuno, Zapdos and Moltres"><br>Kanto Legendary Birds</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="3" width="50%"><img src="screenshots/trainer-sprites.webp" width="320" alt="Beauty, Fisher, Medium, Sage and Swimmer with their original Japanese sprites"><br>Restored Japanese trainer sprites</td>
+    <td align="center" colspan="3" width="50%"><img src="screenshots/jynx.webp" width="320" alt="A battle between two Jynx showing the front and back sprites"><br>Restored Japanese Jynx sprites</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="6"><img src="screenshots/battle-speed.webp" width="656" alt="The same wild battle at 1× and 2× speed, from walking in the grass to being back on the map"><br>Battle sequence at 1× (left) and 2× (right)<br><sub>Really about 1.5× overall, since move animations and sounds stay at normal speed to keep them complete and in pitch.</sub></td>
+  </tr>
+</table>
+
 Here’s a summary of the features and improvements:
 
 ## 1. Bug Fixes
@@ -27,6 +66,7 @@ Here’s a summary of the features and improvements:
 ### General Improvements
 
 - Obtain all 251 Pokémon without trading.
+- The overworld runs at 60fps instead of 30fps, so walking and scrolling are smoother.
 - [Unlimited TM usage.](https://github.com/pret/pokecrystal/wiki/Infinitely-reusable-TMs)
 - [Generation 6 Experience System implemented.](https://github.com/pret/pokecrystal/wiki/Generation-6-Experience-System#1-rework-the-exp-share-item)
 - [Gain experience from catching Pokémon.](https://github.com/pret/pokecrystal/wiki/Gain-experience-from-catching-Pok%C3%A9mon)
@@ -116,7 +156,8 @@ Here’s a summary of the features and improvements:
   <ul>
     <li>Speeds up wild battles, trainer battles and Safari Zone battles.</li>
     <li>All battle text shows quickly in 2×, even with the text speed set to MID or SLOW.</li>
-    <li>Move animations always play at normal speed.</li>
+    <li>HP bars drain and refill twice as fast in 2×.</li>
+    <li>Move animations and their sounds always play at normal speed.</li>
   </ul>
 </details>
 
@@ -193,6 +234,7 @@ Here’s a summary of the features and improvements:
 - [Party menu icons colored by species.](https://github.com/pret/pokecrystal/wiki/Color-party-menu-icons-by-species)
 - [New Lapras surfing sprite by DamienDoury.](https://github.com/DamienDoury/pokecrystal/blob/master/gfx/sprites/surf.png)
 - [Unique colors for each Poké Ball thrown.](https://github.com/pret/pokecrystal/wiki/Use-unique-colors-for-each-thrown-Pok%C3%A9-Ball)
+- When catching, balls have new colors to better match each one, with a new animation and sound.
 - [Current weather icons shown in battle.](https://github.com/pret/pokecrystal/wiki/Show-an-icon-for-the-current-weather)
 - [Time of day icons shown in battle.](https://github.com/pret/pokecrystal/wiki/Show-an-icon-for-the-current-Time-of-Day)
 - [Added a third trainer card page for Kanto badges.](https://github.com/pret/pokecrystal/wiki/Add-a-third-trainer-card-page-for-Kanto-badges)
@@ -538,6 +580,7 @@ Here’s a summary of the features and improvements:
 - [Celebi event restored with new dialogue.](https://github.com/pret/pokecrystal/wiki/Restore-the-GS-Ball-Celebi-Event)
 - [Kanto Legendary Birds.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/data/wild/flee_mons.asm)
 - Reduced flee chance for Entei and Raikou (100% ~> 10% per turn).
+- All legendary Pokémon now use the battle music that Suicune, Raikou and Entei have.
 - Mewtwo appears in Silver Cave after you beat Red, and Mew is hidden somewhere in the game.
 
 <dl><dd>
