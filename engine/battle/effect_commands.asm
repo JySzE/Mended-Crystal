@@ -1643,7 +1643,7 @@ BattleCommand_CheckHit:
 	ret z
 
 	ld c, 40
-	call DelayFrames
+	call BattleDelayFrames
 
 ; 'protecting itself!'
 	ld hl, ProtectingItselfText
@@ -5060,12 +5060,12 @@ BattleCommand_ForceSwitch:
 	ld [wBattleAnimParam], a
 	call AnimateCurrentMove
 	ld c, $14
-	call DelayFrames
+	call BattleDelayFrames
 	hlcoord 1, 0
 	lb bc, 4, 10
 	call ClearBox
 	ld c, 20
-	call DelayFrames
+	call BattleDelayFrames
 	ld a, [wOTPartyCount]
 	ld b, a
 	ld a, [wCurOTMon]
@@ -5159,12 +5159,12 @@ BattleCommand_ForceSwitch:
 	ld [wBattleAnimParam], a
 	call AnimateCurrentMove
 	ld c, 20
-	call DelayFrames
+	call BattleDelayFrames
 	hlcoord 9, 7
 	lb bc, 5, 11
 	call ClearBox
 	ld c, 20
-	call DelayFrames
+	call BattleDelayFrames
 	ld a, [wPartyCount]
 	ld b, a
 	ld a, [wCurBattleMon]
@@ -5216,7 +5216,7 @@ BattleCommand_ForceSwitch:
 	ld [wBattleAnimParam], a
 	call AnimateCurrentMove
 	ld c, 20
-	call DelayFrames
+	call BattleDelayFrames
 	pop af
 
 	ld hl, FledInFearText
@@ -5932,7 +5932,7 @@ BattleCommand_Paralyze:
 	call CheckSubstituteOpp
 	jr nz, .failed
 	ld c, 30
-	call DelayFrames
+	call BattleDelayFrames
 	call AnimateCurrentMove
 	ld a, $1
 	ldh [hBGMapMode], a
@@ -6729,9 +6729,9 @@ AnimateFailedMove:
 	jp BattleCommand_RaiseSub
 
 BattleCommand_MoveDelay:
-; Wait 40 frames.
+; Wait 40 frames, or 20 in 2x.
 	ld c, 40
-	jp DelayFrames
+	jp BattleDelayFrames
 
 BattleCommand_ClearText:
 ; Used in multi-hit moves.

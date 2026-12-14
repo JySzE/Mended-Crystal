@@ -12,6 +12,14 @@ DelayFrame::
 	jr nz, .halt
 	ret
 
+BattleDelayFrames::
+; Wait c frames, or half as many in 2x. c must be at least 2.
+	ld a, [wOptions2]
+	bit BATTLE_ANIM_SPEED, a
+	jr z, DelayFrames
+	srl c
+	; fallthrough
+
 DelayFrames::
 ; Wait c frames
 	call DelayFrame

@@ -25,18 +25,24 @@ _AnimateHPBar:
 	push bc
 	push hl
 	call LongAnim_UpdateVariables
+	jr c, .long_done
+; In 2x, move by two pixels instead of one.
+	ld a, [wOptions2]
+	bit BATTLE_ANIM_SPEED, a
+	call nz, LongAnim_UpdateVariables
 	pop hl
 	pop bc
-	ret c
-	push af
 	push bc
 	push hl
 	call LongHPBarAnim_UpdateTiles
 	call HPBarAnim_BGMapUpdate
 	pop hl
 	pop bc
-	pop af
-	jr nc, .LongAnimLoop
+	jr .LongAnimLoop
+
+.long_done
+	pop hl
+	pop bc
 	ret
 
 .IsMaximumMoreThan48Pixels:
@@ -178,9 +184,17 @@ LongAnim_UpdateVariables:
 	ld [wCurHPAnimOldHP], a
 	ld a, h
 	ld [wCurHPAnimOldHP + 1], a
+; In 2x, count in steps of two to save time, if that can't skip a pixel.
 	ld a, [wOptions2]
 	bit BATTLE_ANIM_SPEED, a
 	jr z, .updated
+	ld a, [wCurHPAnimMaxHP + 1]
+	and a
+	jr nz, .check_end
+	ld a, [wCurHPAnimMaxHP]
+	cp 2 * HP_BAR_LENGTH_PX
+	jr c, .updated
+.check_end
 	ld hl, wCurHPAnimOldHP + 2
 	ld a, [wCurHPAnimOldHP]
 	cp [hl]

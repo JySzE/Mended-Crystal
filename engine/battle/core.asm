@@ -1186,7 +1186,7 @@ ResidualDamage:
 .fainted
 	call RefreshBattleHuds
 	ld c, 20
-	call DelayFrames
+	call BattleDelayFrames
 	xor a
 	ret
 
@@ -2369,7 +2369,7 @@ WinTrainerBattle:
 
 	call BattleWinSlideInEnemyTrainerFrontpic
 	ld c, 40
-	call DelayFrames
+	call BattleDelayFrames
 
 	ld a, [wBattleType]
 	cp BATTLETYPE_CANLOSE
@@ -2396,7 +2396,7 @@ WinTrainerBattle:
 .battle_tower
 	call BattleWinSlideInEnemyTrainerFrontpic
 	ld c, 40
-	call DelayFrames
+	call BattleDelayFrames
 	call EmptyBattleTextbox
 	ld c, BATTLETOWERTEXT_LOSS_TEXT
 	farcall BattleTowerText
@@ -2932,7 +2932,7 @@ LostBattle:
 	call BattleWinSlideInEnemyTrainerFrontpic
 
 	ld c, 40
-	call DelayFrames
+	call BattleDelayFrames
 
 	ld a, [wDebugFlags]
 	bit DEBUG_BATTLE_F, a
@@ -2949,7 +2949,7 @@ LostBattle:
 	call BattleWinSlideInEnemyTrainerFrontpic
 
 	ld c, 40
-	call DelayFrames
+	call BattleDelayFrames
 
 	call EmptyBattleTextbox
 	ld c, BATTLETOWERTEXT_WIN_TEXT
@@ -5296,7 +5296,7 @@ BattleMonEntrance:
 	call WithdrawMonText
 
 	ld c, 50
-	call DelayFrames
+	call BattleDelayFrames
 
 	ld hl, wPlayerSubStatus4
 	res SUBSTATUS_RAGE, [hl]
@@ -5330,7 +5330,7 @@ BattleMonEntrance:
 
 PassedBattleMonEntrance:
 	ld c, 50
-	call DelayFrames
+	call BattleDelayFrames
 
 	hlcoord 9, 7
 	lb bc, 5, 11
@@ -7353,7 +7353,7 @@ GiveExperiencePoints:
 	ld bc, 4
 	predef PrintTempMonStats
 	ld c, 30
-	call DelayFrames
+	call BattleDelayFrames
 	call WaitPressAorB_BlinkCursor
 	call SafeLoadTempTilemapToTilemap
 	xor a ; PARTYMON
