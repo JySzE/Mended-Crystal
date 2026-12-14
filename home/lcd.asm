@@ -18,6 +18,12 @@ LCD::
 ; At this point it's assumed we're in BANK(wLYOverrides)!
 	push bc
 	ldh a, [rLY]
+; During VBlank, set up the first line of the next frame.
+; Otherwise its override is skipped in double speed mode.
+	cp SCREEN_HEIGHT_PX
+	jr c, .got_line
+	xor a
+.got_line
 	ld c, a
 	ld b, HIGH(wLYOverrides)
 	ld a, [bc]

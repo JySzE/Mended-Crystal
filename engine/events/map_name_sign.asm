@@ -1,4 +1,5 @@
 DEF MAP_NAME_SIGN_START EQU $60
+DEF MAP_NAME_SIGN_DURATION EQU 120
 
 InitMapNameSign::
 	xor a
@@ -39,8 +40,8 @@ InitMapNameSign::
 	call .CheckSpecialMap
 	jr z, .dont_do_map_sign
 
-; Display for 60 frames
-	ld a, 60
+; Display for 2 seconds (120 updates at 60fps)
+	ld a, MAP_NAME_SIGN_DURATION
 	ld [wLandmarkSignTimer], a
 	call LoadMapNameSignGFX
 	call InitMapNameFrame
@@ -102,9 +103,9 @@ PlaceMapNameSign::
 	and a
 	jr z, .disappear
 	dec [hl]
-	cp 60
+	cp MAP_NAME_SIGN_DURATION
 	ret z
-	cp 59
+	cp MAP_NAME_SIGN_DURATION - 1
 	jr nz, .already_initialized
 	call InitMapNameFrame
 	call PlaceMapNameCenterAlign

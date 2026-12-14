@@ -175,7 +175,8 @@ MapEvents:
 	ret
 
 MaxOverworldDelay:
-	db 2
+; frames per overworld update (1 = 60fps, 2 = 30fps)
+	db 1
 
 ResetOverworldDelay:
 	ld a, [MaxOverworldDelay]
@@ -1112,7 +1113,7 @@ EdgeWarpScript:
 	reloadend MAPSETUP_CONNECTION
 
 ChangeDirectionScript:
-	deactivatefacing 3
+	deactivatefacing 6
 	callasm EnableWildEncounters
 	end
 

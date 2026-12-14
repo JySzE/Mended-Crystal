@@ -128,6 +128,7 @@ Movement_step_dig:
 	add hl, bc
 	ld [hl], OBJECT_ACTION_SPIN
 	call JumpMovementPointer
+	add a ; 2 updates per unit at 60fps
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], a
@@ -147,6 +148,7 @@ Movement_return_dig:
 	add hl, bc
 	ld [hl], a
 	call JumpMovementPointer
+	add a ; 2 updates per unit at 60fps
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], a
@@ -169,6 +171,7 @@ Movement_fish_got_bite:
 
 Movement_rock_smash:
 	call JumpMovementPointer
+	add a ; 2 updates per unit at 60fps
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], a
@@ -224,6 +227,7 @@ Movement_48:
 	ld [hl], $0
 
 	call JumpMovementPointer
+	add a ; 2 updates per unit at 60fps
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], a
@@ -263,7 +267,12 @@ Movement_4b:
 	ret
 
 Movement_step_sleep_1:
+; The player also uses this as the idle movement, every update.
+; Keep that at 1 update so that it does not delay the input.
+	ldh a, [hMapObjectIndex]
+	and a ; player
 	ld a, 1
+	jr z, Movement_step_sleep_set
 	jr Movement_step_sleep_common
 
 Movement_step_sleep_2:
@@ -302,6 +311,10 @@ Movement_step_sleep:
 	jr Movement_step_sleep_common
 
 Movement_step_sleep_common:
+	add a ; 2 updates per unit at 60fps
+	; fallthrough
+
+Movement_step_sleep_set:
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], a
@@ -339,7 +352,7 @@ Movement_step_bump:
 	ret
 
 Movement_tree_shake:
-	ld a, 24
+	ld a, 48
 	ld hl, OBJECT_STEP_DURATION
 	add hl, bc
 	ld [hl], a
