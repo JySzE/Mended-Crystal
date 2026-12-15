@@ -61,6 +61,8 @@ Here’s a summary of the features and improvements:
 
 </dd></dl>
 
+- The Youngster on Route 40 next to Olivine City no longer pops into view as you walk in.
+
 ## 2. Gameplay Improvements
 
 ### General Improvements
@@ -88,6 +90,7 @@ Here’s a summary of the features and improvements:
 - [Gym Leader rematches after you gain access to Mt. Silver.](https://github.com/UberMedic7/patched-crystal/blob/Version3.0/data/trainers/parties.asm)
 - The Eevee you receive in Goldenrod is now level 15 instead of 20.
 - Shiny Pokémon can now be either gender.
+- Fishing gets a bite 75% of the time instead of 50%.
 
 <dl><dd>
 
@@ -139,6 +142,7 @@ Here’s a summary of the features and improvements:
 - [Instant text scrolling speed set as new default.](https://github.com/pret/pokecrystal/wiki/Add-a-new-text-scrolling-speed)
 - Press B on the FIGHT / PKMN / PACK / RUN menu to move the cursor straight to RUN.
 - [Removed save delay (overwrite confirmation retained).](https://github.com/pret/pokecrystal/wiki/Remove-the-artificial-save-delay)
+- Removed the blank pause after choosing CONTINUE.
 - [Automatically reuse Repel.](https://github.com/pret/pokecrystal/wiki/Automatically-reuse-Repel)
 - [Change the speed of healing at a Pokémon Center.](https://github.com/pret/pokecrystal/wiki/Speed-up-Pok%C3%A9mon-Center-Healing#2-speed-up-pok%C3%A9ball-animation)
 - Make ALL eggs 30% easier to hatch.
