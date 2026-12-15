@@ -144,6 +144,7 @@ Here’s a summary of the features and improvements:
 - Make ALL eggs 30% easier to hatch.
 - Teaching a TM, HM or Move Tutor move, Pokémon that already know it show "LEARNED" instead of "ABLE".
 - You can't run from a wild shiny Pokémon.
+- Talking to a Pokémon in the Day-Care yard tells you how many levels it has grown.
 - The Pack opens on the last item you received, as do the menus for selling, depositing and giving items.
 - Press Select on a Pokémon in the party menu to move it.
 - [Display more information on the move screen.](https://github.com/pret/pokecrystal/wiki/Display-more-information-on-the-move-screen)
@@ -241,7 +242,7 @@ Here’s a summary of the features and improvements:
 - [Colored trainer card badges for both Johto and Kanto.](https://github.com/pret/pokecrystal/wiki/Colored-trainer-card-badges)
 - [Show the tops of leaders heads on the trainer card for Johto and Kanto.](https://github.com/pret/pokecrystal/wiki/Show-the-tops-of-leaders-heads-on-the-trainer-card)
 - [Option to show shiny colors in Pokedex. (press select)](https://github.com/pret/pokecrystal/wiki/Option-to-show-shiny-colors-in-Pok%C3%A9dex)
-- Most shiny Pokémon now have colors closer to HeartGold and SoulSilver.
+- [Most shiny Pokémon now have colors closer to HeartGold and SoulSilver.](docs/shiny_colors.md)
 - [Tiles are now still animated even if a text box is open.](https://github.com/pret/pokecrystal/wiki/Tips-and-tricks#animate-tiles-even-when-textboxes-are-open)
 - Restored the original Japanese sprites for Beauty, Fisher, Medium, Sage, and Swimmer♀.
 - Restored the original Japanese Jynx sprites and shiny colors.
