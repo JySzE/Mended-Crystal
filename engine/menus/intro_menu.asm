@@ -370,8 +370,6 @@ Continue:
 	call Continue_MobileAdapterMenu
 	call CloseWindow
 	call ClearTilemap
-	ld c, 20
-	call DelayFrames
 	farcall JumpRoamMons
 	farcall CopyMysteryGiftReceivedDecorationsToPC
 	farcall ClockContinue
