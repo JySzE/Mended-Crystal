@@ -868,6 +868,8 @@ DayCareMon1:
 	call PrintText
 	ld a, [wBreedMon1Species]
 	call PlayMonCry
+	farcall GetBreedMon1LevelGrowth
+	call DayCareMonGrowthText
 	ld a, [wDayCareLady]
 	bit DAYCARELADY_HAS_MON_F, a
 	jr z, DayCareMonCursor
@@ -881,6 +883,8 @@ DayCareMon2:
 	call PrintText
 	ld a, [wBreedMon2Species]
 	call PlayMonCry
+	farcall GetBreedMon2LevelGrowth
+	call DayCareMonGrowthText
 	ld a, [wDayCareMan]
 	bit DAYCAREMAN_HAS_MON_F, a
 	jr z, DayCareMonCursor
@@ -891,6 +895,18 @@ DayCareMon2:
 
 DayCareMonCursor:
 	jp WaitPressAorB_BlinkCursor
+
+DayCareMonGrowthText:
+; d = how many levels the Pokémon has gained at the Day-Care
+	ld a, d
+	ld [wStringBuffer2 + 1], a
+	call PromptButton
+	ld hl, .GrownText
+	jp PrintText
+
+.GrownText:
+	text_far _DayCareMonGrownText
+	text_end
 
 LeftWithDayCareLadyText:
 	text_far _LeftWithDayCareLadyText

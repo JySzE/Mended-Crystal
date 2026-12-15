@@ -821,6 +821,13 @@ _LeftWithDayCareManText::
 	cont "the DAY-CARE MAN."
 	done
 
+_DayCareMonGrownText::
+	text "By level, it's"
+	line "grown by @"
+	text_decimal wStringBuffer2 + 1, 1, 3
+	text "."
+	done
+
 _BreedBrimmingWithEnergyText::
 	text "It's too similar"
 	line "to @"
